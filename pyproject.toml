@@ -33,8 +33,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/YOUR-USERNAME/weightscan"
-Issues = "https://github.com/YOUR-USERNAME/weightscan/issues"
+Homepage = "https://github.com/burkesquires/weightscan"
+Issues = "https://github.com/burkesquires/weightscan/issues"
 
 [project.scripts]
 weightscan = "weightscan.cli:main"

@@ -1,6 +1,6 @@
 # weightscan
 
-[![CI](https://github.com/YOUR-USERNAME/weightscan/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/weightscan/actions/workflows/ci.yml)
+[![CI](https://github.com/burkesquires/weightscan/actions/workflows/ci.yml/badge.svg)](https://github.com/burkesquires/weightscan/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
 
@@ -134,7 +134,7 @@ promising direction than reviving the per-file noise floor.
 ## Install
 
 ```
-git clone https://github.com/YOUR-USERNAME/weightscan.git
+git clone https://github.com/burkesquires/weightscan.git
 cd weightscan
 pip install -e .
 weightscan scan model.safetensors
