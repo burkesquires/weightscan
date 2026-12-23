@@ -4,7 +4,7 @@ Weightscan checks **safetensors and GGUF** files offline. Use it to verify a dow
 
 The command-line tool reads files and **never runs the model**. The optional [research recorder](tools/record_llama_math.py) runs a trusted local GGUF to collect answers separately.
 
-**Alpha · 0.2.0** · [Quick start](#quick-start) · [Integrity checks](#inspect-and-compare) · [Research results](#what-the-arithmetic-pilot-found) · [Roadmap](#roadmap) · [Format support](docs/FORMAT_SUPPORT.md)
+**Alpha · 0.2.0** · [Quick start](#quick-start) · [Integrity checks](#inspect-and-compare) · [Research results](#what-the-arithmetic-pilot-found) · [Roadmap](#roadmap) · [Charts](#the-experiments-in-pictures) · [Format support](docs/FORMAT_SUPPORT.md)
 
 > A scan with no findings cannot certify safety or publisher identity. Use a reference or digest from a trusted source to verify integrity. Weightscan does not open pickle checkpoints.
 
@@ -86,7 +86,7 @@ On the first set, both gates fixed the same three mistakes. On the new set, the 
 
 The first two sets informed the choice of gates. We fixed the 120 new questions before testing the pair on them. The sets differ in difficulty, so compare models within a row. These results describe one model, conversion and prompting protocol. They cannot establish how the model reasons.
 
-[See each changed answer](docs/pilot/interaction/interaction.png) · [Read the interaction study](docs/pilot/interaction/README.md) · [Explore the sensitivity map](docs/pilot/sensitivity/map.png) · [Understand the original 20/60 score](docs/pilot/calibration.md)
+[Read the interaction study](docs/pilot/interaction/README.md) · [Understand the original 20/60 score](docs/pilot/calibration.md)
 
 ## Roadmap
 
@@ -98,6 +98,20 @@ These proposed priorities focus first on validating the results. Release dates a
 | Next | Measure false alarms in the scanner | Expand the [pinned corpus](docs/corpus.json) across formats and quantizers. Report false positives per model and per GiB alongside detection rates on controlled changes. |
 | Then | Extend the sensitivity map | Test the remaining 126 converted matrices in the pilot. Compare promising pairs with pairs that add the same number of bytes. Validate selections on fresh questions. |
 | Later | Broaden local file support | Add numerical comparisons for more packed GGUF layouts and resolve local Ollama manifests. Test each against known files, malformed inputs and unsupported layouts. |
+
+## The experiments in pictures
+
+### Which matrices mattered most?
+
+[![Sensitivity heatmap. Restoring the gate in block 0 or 11 added three correct answers. Restoring the token embedding lost four.](docs/pilot/sensitivity/map.png)](docs/pilot/sensitivity/map.png)
+
+*Each cell shows the change from 12 correct answers on the 90-question set. A zero with an asterisk marks a gain and a loss that canceled out.* [Explore the single-tensor results](docs/pilot/sensitivity/README.md)
+
+### When did the two gates work better together?
+
+[![Answer comparison across the four runs. The pair solved five additions missed by the baseline and both single gates, but lost the correct answer to 46 × 4 from gate 11.](docs/pilot/interaction/interaction.png)](docs/pilot/interaction/interaction.png)
+
+*These 13 questions out of 120 changed between correct and incorrect across the four runs. Green cells show correct answers. Gray cells show the actual wrong answers.* [Explore the paired results](docs/pilot/interaction/README.md)
 
 ## Audit recorded arithmetic
 
