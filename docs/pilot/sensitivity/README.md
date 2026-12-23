@@ -24,6 +24,8 @@ Across all 44 trials, 14 scores rose, 13 fell and 17 stayed flat. Four flat scor
 
 ## Did the gains carry over?
 
+The [two-gate study](../interaction/README.md) tests the combined restoration on both sets and on 120 additional questions.
+
 We chose the two gates with the highest net score, then froze a separate set of 60 new problems in the three categories where we observed recoveries. No problem repeats an earlier operation and operand pair, even in reverse order. The new set differs in difficulty and contains no square roots. Compare models **within** each column.
 
 | Checkpoint | Single-digit sums /20 | Single-digit products /20 | Four-digit sums with carrying /20 | Total /60 |

@@ -8,14 +8,50 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from weightscan.arithmetic import template
+from weightscan.arithmetic import expression, template
+
+
+def check_interactions(report, group, ids):
+    """Recompute the contrast from four individual correctness flags per question."""
+    pair = report["pair"]
+    a, b = report["variants"].values()
+    events = {k: [] for k in ("shared_single_gains", "retained_single_gains", "lost_single_gains",
+                              "pair_only_gains", "shared_single_losses", "avoided_single_losses",
+                              "pair_only_losses")}
+    contrast = 0
+    for i, case in enumerate(report["cases"]):
+        if case["id"] not in ids:
+            continue
+        correct = case["expected"]
+        base = case["baseline"] == correct
+        x, y, joint = (row["answers"][i] == correct for row in (a, b, pair))
+        contrast += joint - x - y + base
+        flags = (not base and x and y, not base and (x or y) and joint,
+                 not base and (x or y) and not joint, not base and not x and not y and joint,
+                 base and not x and not y, base and (not x or not y) and joint,
+                 base and x and y and not joint)
+        for label, flag in zip(events, flags):
+            if flag:
+                events[label].append(case["id"])
+    best = max(item["scores"][group]["variant_correct"] for item in (a, b))
+    expected = dict(events, interaction_correct=contrast,
+                    vs_best_single=pair["scores"][group]["variant_correct"] - best)
+    if expected != pair["interactions"][group]:
+        raise ValueError(f"Interaction mismatch for {group}")
 
 
 def check(report, destination):
     if report["analysis_status"] != "complete" or report["tested_tensors"] != len(report["variants"]):
         raise ValueError("Incomplete report")
     cases = report["cases"]
-    variants = report["variants"]
+    variants = report["variants"].copy()
+    if "pair" in report:
+        pair = report["pair"]
+        if (len(variants) != 2 or pair["tensors"] != sorted(variants)
+                or pair["repeat"]["record_sha256"] != pair["record_sha256"]
+                or pair["tensor_bytes_added"] != sum(v["tensor_bytes_added"] for v in variants.values())):
+            raise ValueError("Pair inputs or repeat differ from the experiment")
+        variants["pair"] = pair
     if destination:
         destination.mkdir(parents=True)
     for name, item in [("fp16", report["source"]), ("q4", report["baseline"]), *variants.items()]:
@@ -25,7 +61,8 @@ def check(report, destination):
         for i, (question, row) in enumerate(zip(run["cases"], cases)):
             a = question["operands"]
             answer = {"add": sum, "multiply": prod, "sqrt": lambda x: isqrt(x[0])}[question["operation"]](a)
-            if row["id"] != question["id"] or answer != row["expected"]:
+            if (row["id"] != question["id"] or answer != row["expected"]
+                    or row["question"] != expression(question)):
                 raise ValueError(f"Incorrect answer key for {question['id']}")
             if name in variants:
                 observed = item["answers"][i]
@@ -42,6 +79,8 @@ def check(report, destination):
                 stream.write(raw)
             if name == "q4":
                 (destination / "repeat.json").write_bytes(raw)
+            elif name == "pair":
+                (destination / "pair-repeat.json").write_bytes(raw)
     if report["baseline_repeat"]["record_sha256"] != report["baseline"]["record_sha256"]:
         raise ValueError("This pilot expects identical baseline and repeat records")
     for name, item in variants.items():
@@ -50,6 +89,9 @@ def check(report, destination):
                 key = case["id"]
                 return {"all": True, "easy": key.startswith("easy-"), "original": not key.startswith("easy-"),
                         "holdout_add": key.startswith("holdout-add-"), "holdout_carry": key.startswith("holdout-carry-"),
+                        "interaction_plain": key.startswith("interaction-plain-"),
+                        "interaction_carry": key.startswith("interaction-carry-"),
+                        "interaction_long": key.startswith("interaction-long-"),
                         "multiply": " * " in case["question"], "add": " + " in case["question"],
                         "sqrt": case["question"].startswith("sqrt(")}[group]
 
@@ -67,6 +109,8 @@ def check(report, destination):
             if (any(scores[k] != v for k, v in counts.items())
                     or any(sorted(scores[k]) != sorted(v) for k, v in events.items())):
                 raise ValueError(f"Score mismatch for {name}, {group}")
+            if name == "pair":
+                check_interactions(report, group, ids)
     print(f"{report['suite']}  {len(variants)} restorations checked against {len(cases)} answers each")
 
 
@@ -77,3 +121,7 @@ if __name__ == "__main__":
     for study in ("map", "holdout"):
         path = ROOT / "docs" / "pilot" / "sensitivity" / f"{study}.json"
         check(json.loads(path.read_text(encoding="utf-8")), args.export / study if args.export else None)
+    for study in ("controls", "holdout", "interaction"):
+        path = ROOT / "docs" / "pilot" / "interaction" / f"{study}.json"
+        destination = args.export / "pairs" / study if args.export else None
+        check(json.loads(path.read_text(encoding="utf-8")), destination)

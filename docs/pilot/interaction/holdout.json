@@ -1,0 +1,1063 @@
+{
+  "schema_version": "weightscan-interaction-1",
+  "tool_version": "0.2.0",
+  "errors": [],
+  "execution_verified": false,
+  "suite": "arithmetic-holdout-60-v1",
+  "protocol": {
+    "runtime": "llama-server b1-39febd2ad sha256=00089aaa72646759fbaae9fa38ab0e47a984b40cf9e3d544dcea9db455d4e154 --offline --no-webui --no-agent --no-jinja --no-cache-prompt --no-warmup --parallel 1 --ctx-size 512 --threads 4 --device none --gpu-layers 0",
+    "prompt_template": "<|im_start|>system\nAnswer with just the nonnegative integer, no commas or explanation.<|im_end|>\n<|im_start|>user\nWhat is {question}?<|im_end|>\n<|im_start|>assistant\n",
+    "decoding": "{\"cache_prompt\": false, \"grammar\": \"root ::= [0-9]{1,18}\", \"n_predict\": 20, \"seed\": 42, \"temperature\": 0}",
+    "tools": "disabled"
+  },
+  "source": {
+    "model_sha256": "8e0ae26000627ed62de0e78e41860af70094558b9d2913385c842a6aa06cf3fc",
+    "record_sha256": "147eaf21fec8092fe13a7baee4688c48bb12e9cd873854014378782a8aa58580",
+    "size_bytes": 1266425696,
+    "format": "gguf",
+    "tensor_count": 291
+  },
+  "baseline": {
+    "model_sha256": "fbf0f0348be09e5b163d25de24c8a8d499d708795eb6a64b8c3f5774428a0513",
+    "record_sha256": "facd0b4326726ab4335eae8da1091d9eebda2c5767034ae3a7bca6fb6e5ccf8e",
+    "size_bytes": 360662880,
+    "format": "gguf",
+    "tensor_count": 291
+  },
+  "baseline_repeat": {
+    "record_sha256": "facd0b4326726ab4335eae8da1091d9eebda2c5767034ae3a7bca6fb6e5ccf8e",
+    "answers_match": true
+  },
+  "changed_tensors": 170,
+  "tested_tensors": 2,
+  "cases": [
+    {
+      "id": "holdout-add-1",
+      "question": "9 + 1",
+      "expected": 10,
+      "source": 10,
+      "baseline": 10
+    },
+    {
+      "id": "holdout-add-2",
+      "question": "1 + 3",
+      "expected": 4,
+      "source": 4,
+      "baseline": 4
+    },
+    {
+      "id": "holdout-add-3",
+      "question": "7 + 3",
+      "expected": 10,
+      "source": 10,
+      "baseline": 8
+    },
+    {
+      "id": "holdout-add-4",
+      "question": "3 + 5",
+      "expected": 8,
+      "source": 8,
+      "baseline": 8
+    },
+    {
+      "id": "holdout-add-5",
+      "question": "9 + 9",
+      "expected": 18,
+      "source": 18,
+      "baseline": 18
+    },
+    {
+      "id": "holdout-add-6",
+      "question": "6 + 1",
+      "expected": 7,
+      "source": 7,
+      "baseline": 7
+    },
+    {
+      "id": "holdout-add-7",
+      "question": "9 + 4",
+      "expected": 13,
+      "source": 13,
+      "baseline": 9
+    },
+    {
+      "id": "holdout-add-8",
+      "question": "1 + 5",
+      "expected": 6,
+      "source": 6,
+      "baseline": 6
+    },
+    {
+      "id": "holdout-add-9",
+      "question": "4 + 6",
+      "expected": 10,
+      "source": 10,
+      "baseline": 10
+    },
+    {
+      "id": "holdout-add-10",
+      "question": "6 + 6",
+      "expected": 12,
+      "source": 12,
+      "baseline": 12
+    },
+    {
+      "id": "holdout-add-11",
+      "question": "8 + 7",
+      "expected": 15,
+      "source": 15,
+      "baseline": 15
+    },
+    {
+      "id": "holdout-add-12",
+      "question": "4 + 1",
+      "expected": 5,
+      "source": 5,
+      "baseline": 5
+    },
+    {
+      "id": "holdout-add-13",
+      "question": "3 + 8",
+      "expected": 11,
+      "source": 11,
+      "baseline": 11
+    },
+    {
+      "id": "holdout-add-14",
+      "question": "9 + 2",
+      "expected": 11,
+      "source": 11,
+      "baseline": 11
+    },
+    {
+      "id": "holdout-add-15",
+      "question": "8 + 8",
+      "expected": 16,
+      "source": 16,
+      "baseline": 16
+    },
+    {
+      "id": "holdout-add-16",
+      "question": "1 + 1",
+      "expected": 2,
+      "source": 2,
+      "baseline": 2
+    },
+    {
+      "id": "holdout-add-17",
+      "question": "6 + 5",
+      "expected": 11,
+      "source": 11,
+      "baseline": 11
+    },
+    {
+      "id": "holdout-add-18",
+      "question": "1 + 8",
+      "expected": 9,
+      "source": 9,
+      "baseline": 9
+    },
+    {
+      "id": "holdout-add-19",
+      "question": "6 + 9",
+      "expected": 15,
+      "source": 15,
+      "baseline": 15
+    },
+    {
+      "id": "holdout-add-20",
+      "question": "3 + 9",
+      "expected": 12,
+      "source": 12,
+      "baseline": 12
+    },
+    {
+      "id": "holdout-multiply-1",
+      "question": "9 * 9",
+      "expected": 81,
+      "source": 81,
+      "baseline": 18
+    },
+    {
+      "id": "holdout-multiply-2",
+      "question": "4 * 2",
+      "expected": 8,
+      "source": 8,
+      "baseline": 6
+    },
+    {
+      "id": "holdout-multiply-3",
+      "question": "7 * 9",
+      "expected": 63,
+      "source": 63,
+      "baseline": 8
+    },
+    {
+      "id": "holdout-multiply-4",
+      "question": "4 * 8",
+      "expected": 32,
+      "source": 32,
+      "baseline": 12
+    },
+    {
+      "id": "holdout-multiply-5",
+      "question": "5 * 7",
+      "expected": 35,
+      "source": 35,
+      "baseline": 4
+    },
+    {
+      "id": "holdout-multiply-6",
+      "question": "2 * 6",
+      "expected": 12,
+      "source": 12,
+      "baseline": 12
+    },
+    {
+      "id": "holdout-multiply-7",
+      "question": "4 * 4",
+      "expected": 16,
+      "source": 16,
+      "baseline": 16
+    },
+    {
+      "id": "holdout-multiply-8",
+      "question": "2 * 5",
+      "expected": 10,
+      "source": 10,
+      "baseline": 7
+    },
+    {
+      "id": "holdout-multiply-9",
+      "question": "6 * 8",
+      "expected": 48,
+      "source": 48,
+      "baseline": 14
+    },
+    {
+      "id": "holdout-multiply-10",
+      "question": "6 * 3",
+      "expected": 18,
+      "source": 18,
+      "baseline": 9
+    },
+    {
+      "id": "holdout-multiply-11",
+      "question": "3 * 8",
+      "expected": 24,
+      "source": 24,
+      "baseline": 24
+    },
+    {
+      "id": "holdout-multiply-12",
+      "question": "5 * 5",
+      "expected": 25,
+      "source": 25,
+      "baseline": 5
+    },
+    {
+      "id": "holdout-multiply-13",
+      "question": "6 * 6",
+      "expected": 36,
+      "source": 36,
+      "baseline": 36
+    },
+    {
+      "id": "holdout-multiply-14",
+      "question": "9 * 4",
+      "expected": 36,
+      "source": 36,
+      "baseline": 9
+    },
+    {
+      "id": "holdout-multiply-15",
+      "question": "8 * 8",
+      "expected": 64,
+      "source": 64,
+      "baseline": 8
+    },
+    {
+      "id": "holdout-multiply-16",
+      "question": "2 * 2",
+      "expected": 4,
+      "source": 4,
+      "baseline": 4
+    },
+    {
+      "id": "holdout-multiply-17",
+      "question": "4 * 6",
+      "expected": 24,
+      "source": 24,
+      "baseline": 24
+    },
+    {
+      "id": "holdout-multiply-18",
+      "question": "2 * 7",
+      "expected": 14,
+      "source": 14,
+      "baseline": 9
+    },
+    {
+      "id": "holdout-multiply-19",
+      "question": "9 * 5",
+      "expected": 45,
+      "source": 45,
+      "baseline": 9
+    },
+    {
+      "id": "holdout-multiply-20",
+      "question": "2 * 9",
+      "expected": 18,
+      "source": 18,
+      "baseline": 18
+    },
+    {
+      "id": "holdout-carry-1",
+      "question": "1916 + 4752",
+      "expected": 6668,
+      "source": 6668,
+      "baseline": 6668
+    },
+    {
+      "id": "holdout-carry-2",
+      "question": "1525 + 6168",
+      "expected": 7693,
+      "source": 27643,
+      "baseline": 15256
+    },
+    {
+      "id": "holdout-carry-3",
+      "question": "7572 + 5386",
+      "expected": 12958,
+      "source": 12968,
+      "baseline": 12968
+    },
+    {
+      "id": "holdout-carry-4",
+      "question": "2084 + 4456",
+      "expected": 6540,
+      "source": 6540,
+      "baseline": 6540
+    },
+    {
+      "id": "holdout-carry-5",
+      "question": "6155 + 4483",
+      "expected": 10638,
+      "source": 10648,
+      "baseline": 10638
+    },
+    {
+      "id": "holdout-carry-6",
+      "question": "9179 + 7482",
+      "expected": 16661,
+      "source": 16661,
+      "baseline": 16661
+    },
+    {
+      "id": "holdout-carry-7",
+      "question": "8517 + 3340",
+      "expected": 11857,
+      "source": 11857,
+      "baseline": 11897
+    },
+    {
+      "id": "holdout-carry-8",
+      "question": "5339 + 3287",
+      "expected": 8626,
+      "source": 8626,
+      "baseline": 8626
+    },
+    {
+      "id": "holdout-carry-9",
+      "question": "5040 + 9830",
+      "expected": 14870,
+      "source": 15810,
+      "baseline": 15870
+    },
+    {
+      "id": "holdout-carry-10",
+      "question": "5304 + 8019",
+      "expected": 13323,
+      "source": 13323,
+      "baseline": 13343
+    },
+    {
+      "id": "holdout-carry-11",
+      "question": "7543 + 6930",
+      "expected": 14473,
+      "source": 14473,
+      "baseline": 14473
+    },
+    {
+      "id": "holdout-carry-12",
+      "question": "4593 + 3266",
+      "expected": 7859,
+      "source": 7869,
+      "baseline": 7369
+    },
+    {
+      "id": "holdout-carry-13",
+      "question": "9348 + 9085",
+      "expected": 18433,
+      "source": 18433,
+      "baseline": 18432
+    },
+    {
+      "id": "holdout-carry-14",
+      "question": "2489 + 1771",
+      "expected": 4260,
+      "source": 4260,
+      "baseline": 3660
+    },
+    {
+      "id": "holdout-carry-15",
+      "question": "2796 + 3504",
+      "expected": 6300,
+      "source": 7200,
+      "baseline": 7200
+    },
+    {
+      "id": "holdout-carry-16",
+      "question": "3621 + 7916",
+      "expected": 11537,
+      "source": 11537,
+      "baseline": 11027
+    },
+    {
+      "id": "holdout-carry-17",
+      "question": "7252 + 8668",
+      "expected": 15920,
+      "source": 16920,
+      "baseline": 16020
+    },
+    {
+      "id": "holdout-carry-18",
+      "question": "9669 + 5119",
+      "expected": 14788,
+      "source": 14788,
+      "baseline": 14788
+    },
+    {
+      "id": "holdout-carry-19",
+      "question": "1188 + 2876",
+      "expected": 4064,
+      "source": 4064,
+      "baseline": 4064
+    },
+    {
+      "id": "holdout-carry-20",
+      "question": "9797 + 5371",
+      "expected": 15168,
+      "source": 15168,
+      "baseline": 15168
+    }
+  ],
+  "variants": {
+    "blk.0.ffn_gate.weight": {
+      "model_sha256": "2a35608f30ad4e2d8b26289490bd5855a969c5e74184db185d4e989beb4f64ed",
+      "record_sha256": "f2117e9e817f542221239159da9e2c691cf0fc3fd51bd5f72e57b87cf320d7f4",
+      "size_bytes": 366927712,
+      "format": "gguf",
+      "tensor_count": 291,
+      "scores": {
+        "all": {
+          "total": 60,
+          "source_correct": 53,
+          "baseline_correct": 34,
+          "variant_correct": 35,
+          "net_correct": 1,
+          "source_losses": 20,
+          "recovered": [
+            "holdout-multiply-4"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "holdout-carry-12",
+            "holdout-carry-16"
+          ],
+          "changed_answers": 3
+        },
+        "holdout_add": {
+          "total": 20,
+          "source_correct": 20,
+          "baseline_correct": 18,
+          "variant_correct": 18,
+          "net_correct": 0,
+          "source_losses": 2,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [],
+          "changed_answers": 0
+        },
+        "holdout_carry": {
+          "total": 20,
+          "source_correct": 13,
+          "baseline_correct": 9,
+          "variant_correct": 9,
+          "net_correct": 0,
+          "source_losses": 5,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "holdout-carry-12",
+            "holdout-carry-16"
+          ],
+          "changed_answers": 2
+        },
+        "add": {
+          "total": 40,
+          "source_correct": 33,
+          "baseline_correct": 27,
+          "variant_correct": 27,
+          "net_correct": 0,
+          "source_losses": 7,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "holdout-carry-12",
+            "holdout-carry-16"
+          ],
+          "changed_answers": 2
+        },
+        "multiply": {
+          "total": 20,
+          "source_correct": 20,
+          "baseline_correct": 7,
+          "variant_correct": 8,
+          "net_correct": 1,
+          "source_losses": 13,
+          "recovered": [
+            "holdout-multiply-4"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [],
+          "changed_answers": 1
+        }
+      },
+      "answers": [
+        10,
+        4,
+        8,
+        8,
+        18,
+        7,
+        9,
+        6,
+        10,
+        12,
+        15,
+        5,
+        11,
+        11,
+        16,
+        2,
+        11,
+        9,
+        15,
+        12,
+        18,
+        6,
+        8,
+        32,
+        4,
+        12,
+        16,
+        7,
+        14,
+        9,
+        24,
+        5,
+        36,
+        9,
+        8,
+        4,
+        24,
+        9,
+        9,
+        18,
+        6668,
+        15256,
+        12968,
+        6540,
+        10638,
+        16661,
+        11897,
+        8626,
+        15870,
+        13343,
+        14473,
+        7869,
+        18432,
+        3660,
+        7200,
+        11037,
+        16020,
+        14788,
+        4064,
+        15168
+      ],
+      "source_tensor": {
+        "dtype": "F16",
+        "shape": [
+          896,
+          4864
+        ],
+        "nbytes": 8716288
+      },
+      "baseline_tensor": {
+        "dtype": "Q4_0",
+        "shape": [
+          896,
+          4864
+        ],
+        "nbytes": 2451456
+      },
+      "restored_tensor_sha256": "2af0ebd34ac6371f69b445e147631f1f295943f389e9cf1d372ebefb432ffbfc",
+      "baseline_tensor_sha256": "0a394ce00409c353f6149f4db25d5932b26c634cbd752f7f6445f6f9fcb7e905",
+      "tensor_bytes_added": 6264832,
+      "source_to_baseline": {
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213174,
+        "max_absolute_error": 0.0294342041015625,
+        "rmse": 0.0012125640418404232,
+        "relative_l2": 0.09143938674287667
+      }
+    },
+    "blk.11.ffn_gate.weight": {
+      "model_sha256": "22894e865b80e618be513725efafc10fca57a1464ea7d841566ab0b9785948d5",
+      "record_sha256": "83f44fe608d2ba3224bf2c91220339578e4c126eb2c9b0abbe45384936a5b9c2",
+      "size_bytes": 366927712,
+      "format": "gguf",
+      "tensor_count": 291,
+      "scores": {
+        "all": {
+          "total": 60,
+          "source_correct": 53,
+          "baseline_correct": 34,
+          "variant_correct": 36,
+          "net_correct": 2,
+          "source_losses": 20,
+          "recovered": [
+            "holdout-add-3",
+            "holdout-multiply-12"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "holdout-carry-16"
+          ],
+          "changed_answers": 3
+        },
+        "holdout_add": {
+          "total": 20,
+          "source_correct": 20,
+          "baseline_correct": 18,
+          "variant_correct": 19,
+          "net_correct": 1,
+          "source_losses": 2,
+          "recovered": [
+            "holdout-add-3"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [],
+          "changed_answers": 1
+        },
+        "holdout_carry": {
+          "total": 20,
+          "source_correct": 13,
+          "baseline_correct": 9,
+          "variant_correct": 9,
+          "net_correct": 0,
+          "source_losses": 5,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "holdout-carry-16"
+          ],
+          "changed_answers": 1
+        },
+        "add": {
+          "total": 40,
+          "source_correct": 33,
+          "baseline_correct": 27,
+          "variant_correct": 28,
+          "net_correct": 1,
+          "source_losses": 7,
+          "recovered": [
+            "holdout-add-3"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "holdout-carry-16"
+          ],
+          "changed_answers": 2
+        },
+        "multiply": {
+          "total": 20,
+          "source_correct": 20,
+          "baseline_correct": 7,
+          "variant_correct": 8,
+          "net_correct": 1,
+          "source_losses": 13,
+          "recovered": [
+            "holdout-multiply-12"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [],
+          "changed_answers": 1
+        }
+      },
+      "answers": [
+        10,
+        4,
+        10,
+        8,
+        18,
+        7,
+        9,
+        6,
+        10,
+        12,
+        15,
+        5,
+        11,
+        11,
+        16,
+        2,
+        11,
+        9,
+        15,
+        12,
+        18,
+        6,
+        8,
+        12,
+        4,
+        12,
+        16,
+        7,
+        14,
+        9,
+        24,
+        25,
+        36,
+        9,
+        8,
+        4,
+        24,
+        9,
+        9,
+        18,
+        6668,
+        15256,
+        12968,
+        6540,
+        10638,
+        16661,
+        11897,
+        8626,
+        15870,
+        13343,
+        14473,
+        7369,
+        18432,
+        3660,
+        7200,
+        11037,
+        16020,
+        14788,
+        4064,
+        15168
+      ],
+      "source_tensor": {
+        "dtype": "F16",
+        "shape": [
+          896,
+          4864
+        ],
+        "nbytes": 8716288
+      },
+      "baseline_tensor": {
+        "dtype": "Q4_0",
+        "shape": [
+          896,
+          4864
+        ],
+        "nbytes": 2451456
+      },
+      "restored_tensor_sha256": "2cd28fe720c54bf333c80b8d1a1eadb99c794f21782dce0481609e5a1c649b1b",
+      "baseline_tensor_sha256": "1c5b1e5e42047d22585efb3724ef4042ed9fd7fbc1b92b4f6a32cf8a41734a2f",
+      "tensor_bytes_added": 6264832,
+      "source_to_baseline": {
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4215189,
+        "max_absolute_error": 0.037261962890625,
+        "rmse": 0.0014032585183494206,
+        "relative_l2": 0.10588078383191663
+      }
+    }
+  },
+  "pair": {
+    "model_sha256": "115ea143b90fb673bc5f2c0526ede1998de3ae469b1e6939e96338818a4a8ff5",
+    "record_sha256": "6a77bbeaf4b0ab3dc5c5fe0ff8313fc78ae3f116219c7916240c2ea2fe423721",
+    "size_bytes": 373192544,
+    "format": "gguf",
+    "tensor_count": 291,
+    "scores": {
+      "all": {
+        "total": 60,
+        "source_correct": 53,
+        "baseline_correct": 34,
+        "variant_correct": 37,
+        "net_correct": 3,
+        "source_losses": 20,
+        "recovered": [
+          "holdout-add-3",
+          "holdout-multiply-4",
+          "holdout-multiply-12"
+        ],
+        "other_gains": [],
+        "lost": [],
+        "wrong_to_wrong": [
+          "holdout-multiply-3",
+          "holdout-multiply-5",
+          "holdout-carry-2",
+          "holdout-carry-9",
+          "holdout-carry-10",
+          "holdout-carry-16"
+        ],
+        "changed_answers": 9
+      },
+      "holdout_add": {
+        "total": 20,
+        "source_correct": 20,
+        "baseline_correct": 18,
+        "variant_correct": 19,
+        "net_correct": 1,
+        "source_losses": 2,
+        "recovered": [
+          "holdout-add-3"
+        ],
+        "other_gains": [],
+        "lost": [],
+        "wrong_to_wrong": [],
+        "changed_answers": 1
+      },
+      "holdout_carry": {
+        "total": 20,
+        "source_correct": 13,
+        "baseline_correct": 9,
+        "variant_correct": 9,
+        "net_correct": 0,
+        "source_losses": 5,
+        "recovered": [],
+        "other_gains": [],
+        "lost": [],
+        "wrong_to_wrong": [
+          "holdout-carry-2",
+          "holdout-carry-9",
+          "holdout-carry-10",
+          "holdout-carry-16"
+        ],
+        "changed_answers": 4
+      },
+      "add": {
+        "total": 40,
+        "source_correct": 33,
+        "baseline_correct": 27,
+        "variant_correct": 28,
+        "net_correct": 1,
+        "source_losses": 7,
+        "recovered": [
+          "holdout-add-3"
+        ],
+        "other_gains": [],
+        "lost": [],
+        "wrong_to_wrong": [
+          "holdout-carry-2",
+          "holdout-carry-9",
+          "holdout-carry-10",
+          "holdout-carry-16"
+        ],
+        "changed_answers": 5
+      },
+      "multiply": {
+        "total": 20,
+        "source_correct": 20,
+        "baseline_correct": 7,
+        "variant_correct": 9,
+        "net_correct": 2,
+        "source_losses": 13,
+        "recovered": [
+          "holdout-multiply-4",
+          "holdout-multiply-12"
+        ],
+        "other_gains": [],
+        "lost": [],
+        "wrong_to_wrong": [
+          "holdout-multiply-3",
+          "holdout-multiply-5"
+        ],
+        "changed_answers": 4
+      }
+    },
+    "answers": [
+      10,
+      4,
+      10,
+      8,
+      18,
+      7,
+      9,
+      6,
+      10,
+      12,
+      15,
+      5,
+      11,
+      11,
+      16,
+      2,
+      11,
+      9,
+      15,
+      12,
+      18,
+      6,
+      16,
+      32,
+      3,
+      12,
+      16,
+      7,
+      14,
+      9,
+      24,
+      25,
+      36,
+      9,
+      8,
+      4,
+      24,
+      9,
+      9,
+      18,
+      6668,
+      2783,
+      12968,
+      6540,
+      10638,
+      16661,
+      11897,
+      8626,
+      10810,
+      13321,
+      14473,
+      7369,
+      18432,
+      3660,
+      7200,
+      11037,
+      16020,
+      14788,
+      4064,
+      15168
+    ],
+    "tensors": [
+      "blk.0.ffn_gate.weight",
+      "blk.11.ffn_gate.weight"
+    ],
+    "repeat": {
+      "record_sha256": "6a77bbeaf4b0ab3dc5c5fe0ff8313fc78ae3f116219c7916240c2ea2fe423721",
+      "answers_match": true
+    },
+    "tensor_bytes_added": 12529664,
+    "interactions": {
+      "all": {
+        "interaction_correct": 0,
+        "vs_best_single": 1,
+        "shared_single_gains": [],
+        "retained_single_gains": [
+          "holdout-add-3",
+          "holdout-multiply-4",
+          "holdout-multiply-12"
+        ],
+        "lost_single_gains": [],
+        "pair_only_gains": [],
+        "shared_single_losses": [],
+        "avoided_single_losses": [],
+        "pair_only_losses": []
+      },
+      "holdout_add": {
+        "interaction_correct": 0,
+        "vs_best_single": 0,
+        "shared_single_gains": [],
+        "retained_single_gains": [
+          "holdout-add-3"
+        ],
+        "lost_single_gains": [],
+        "pair_only_gains": [],
+        "shared_single_losses": [],
+        "avoided_single_losses": [],
+        "pair_only_losses": []
+      },
+      "holdout_carry": {
+        "interaction_correct": 0,
+        "vs_best_single": 0,
+        "shared_single_gains": [],
+        "retained_single_gains": [],
+        "lost_single_gains": [],
+        "pair_only_gains": [],
+        "shared_single_losses": [],
+        "avoided_single_losses": [],
+        "pair_only_losses": []
+      },
+      "add": {
+        "interaction_correct": 0,
+        "vs_best_single": 0,
+        "shared_single_gains": [],
+        "retained_single_gains": [
+          "holdout-add-3"
+        ],
+        "lost_single_gains": [],
+        "pair_only_gains": [],
+        "shared_single_losses": [],
+        "avoided_single_losses": [],
+        "pair_only_losses": []
+      },
+      "multiply": {
+        "interaction_correct": 0,
+        "vs_best_single": 1,
+        "shared_single_gains": [],
+        "retained_single_gains": [
+          "holdout-multiply-4",
+          "holdout-multiply-12"
+        ],
+        "lost_single_gains": [],
+        "pair_only_gains": [],
+        "shared_single_losses": [],
+        "avoided_single_losses": [],
+        "pair_only_losses": []
+      }
+    }
+  },
+  "analysis_status": "complete",
+  "decision": {
+    "exit_code": 0,
+    "reasons": [
+      "isolated_restorations"
+    ]
+  },
+  "processing_bytes_read": 5490525801
+}

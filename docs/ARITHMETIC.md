@@ -106,6 +106,7 @@ Use the same paired suite throughout an experiment. These templates also work wi
 | `--expanded` | `arithmetic-60-v1` | Original 60 |
 | `--controls` | `arithmetic-90-v1` | Original 60 followed by 30 easier controls |
 | `--holdout` | `arithmetic-holdout-60-v1` | 20 single-digit sums, 20 single-digit products and 20 four-digit sums with carrying |
+| `--interaction` | `arithmetic-interaction-120-v1` | 30 each of two-digit sums without and with carrying, four-digit sums with carrying, and two-digit by single-digit products |
 
 The holdout questions were separate from the first [pilot map](pilot/sensitivity/README.md). They are public now. Use fresh questions for future validation if you select tensors or tune settings on these results.
 
@@ -130,6 +131,29 @@ The holdout questions were separate from the first [pilot map](pilot/sensitivity
 | `net_correct` | Recoveries plus other gains minus losses |
 
 The `all` group counts each item once. The operation and difficulty groups are overlapping views. Compare recoveries with the available source losses and inspect losses even if the total score is unchanged. An untested tensor has no entry.
+
+## Test two tensors together
+
+Use two distinct single-tensor variants and a separate checkpoint containing both restorations. Any supported paired suite works. All records must use the same suite and settings.
+
+```sh
+weightscan map-sensitivity fp16.gguf q4.gguf \
+  --source-run fp16.json --baseline-run q4.json --repeat-run repeat.json \
+  --variant gate0.gguf gate0.json --variant gate11.gguf gate11.json \
+  --pair both.gguf both.json --pair-repeat-run both-repeat.json --json
+```
+
+The paired checkpoint must reproduce both single targets exactly from the source, preserve the baseline metadata and leave all other tensors unchanged. Weightscan identifies both targets by comparing tensors. Both repeat records are optional. Each supplied repeat must match its corresponding checkpoint digest, protocol and answers. An invalid pair invalidates the entire report.
+
+With `--pair` the JSON schema is `weightscan-interaction-1`. The two single trials remain in `variants`. The `pair` entry includes its own answers, digests, tensor names, repeat status and scores. Its `interactions` section reports the following for each question group.
+
+- `vs_best_single` measures how many more questions the pair answered correctly than the better of the two single runs.
+- `interaction_correct` equals the pair's correct count minus both single correct counts plus the baseline correct count. A positive number means the combined gain exceeded the sum of the individual gains. A negative value can arise when the same question was fixed twice. Zero can hide offsetting changes.
+- `shared_single_gains` and `shared_single_losses` identify questions that both single trials fixed or broke relative to baseline.
+- `pair_only_gains` identifies questions that only the pair got right among the baseline, both singles and the pair. `pair_only_losses` identifies the reverse. The FP16 source is a separate reference.
+- `retained_single_gains` and `lost_single_gains` partition the questions fixed by at least one single trial. `avoided_single_losses` lists baseline successes lost in at least one single run and kept by the pair.
+
+These counts can overlap. Inspect the question IDs before drawing conclusions. A score interaction is specific to the chosen measurement and questions. See the [worked example](pilot/interaction/README.md).
 
 ## What the evidence can support
 

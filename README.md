@@ -1,19 +1,39 @@
 # Weightscan
 
-Offline integrity verification and experimental inspection of **safetensors and GGUF model artifacts**. Weightscan validates file structure, hashes files and tensors, reports exact checkpoint differences, and searches selected byte layouts for recognizable headers. The CLI works offline without running a model. An optional research script runs a local GGUF to collect arithmetic records.
+Weightscan checks **safetensors and GGUF** files offline. Use it to verify a download against a trusted copy, find which tensors changed between checkpoints, or check how those changes affected recorded arithmetic answers.
 
-Version 0.2.0 is alpha software. A completed scan with no indicators **does not establish safety**, absence of hidden data, or publisher authenticity. Hidden data, unsafe deserialization, and trained behavioral backdoors are different threats. Weightscan can check externally recorded arithmetic. It cannot infer how a model reasoned from a weight file or inspect pickle formats.
+The command-line tool reads files and **never runs the model**. The optional [research recorder](tools/record_llama_math.py) runs a trusted local GGUF to collect answers separately.
 
-## Install
+**Alpha · 0.2.0** · [Quick start](#quick-start) · [Integrity checks](#inspect-and-compare) · [Research results](#what-the-arithmetic-pilot-found) · [Roadmap](#roadmap) · [Format support](docs/FORMAT_SUPPORT.md)
 
-Python 3.9+ and NumPy are required. From this repository:
+> A scan with no findings cannot certify safety or publisher identity. Use a reference or digest from a trusted source to verify integrity. Weightscan does not open pickle checkpoints.
+
+## Quick start
+
+From a checkout with Python 3.9 or later, install Weightscan and its NumPy dependency.
 
 ```sh
 python -m pip install .
 weightscan --version
 ```
 
-Development tools are available through `python -m pip install '.[dev]'`.
+**Try it without downloading a model.** These examples use a temporary fixture and the recorded answers included in the repository.
+
+```sh
+python tools/demo_arithmetic.py
+python tools/check_sensitivity_pilot.py
+```
+
+The first demo shows why a correct answer can still fail an audit. Both `512 × 252` and `504 × 256` give `129024`. Weightscan flags the calculator call that used the wrong inputs. The second command checks the published answer keys, record hashes and score changes. Rechecking the model bytes requires the [original checkpoints](docs/pilot/interaction/README.md#reproduce-the-runs-locally).
+
+| What do you want to check? | Command | What to look for |
+| --- | --- | --- |
+| Does a file match a trusted digest? | [`scan`](#inspect-and-compare) | SHA-256, structural validity and findings |
+| Which tensors changed? | [`diff`](#inspect-and-compare) | Missing names, layout differences and changed bytes |
+| Does a model directory still match an approved snapshot? | [`inventory` and `verify`](#inventories-shards-and-manifests) | Exact sizes and hashes for listed files and indexes |
+| Does a recorded calculation answer the question? | [`audit-math`](#audit-recorded-arithmetic) | Final answer, written steps and calculator inputs |
+| Which questions changed after conversion? | [`compare-math`](#compare-checkpoints-and-arithmetic-regressions) | Gains and regressions by question ID |
+| What changes when one or two tensors are restored? | [`map-sensitivity`](#map-sensitivity-to-one-restored-tensor) | Verified restorations and their effects on recorded answers |
 
 ## Inspect and compare
 
@@ -21,55 +41,22 @@ Development tools are available through `python -m pip install '.[dev]'`.
 weightscan scan model.safetensors --json
 weightscan scan model.gguf --verbose
 weightscan diff approved.gguf candidate.gguf --json
-weightscan scan candidate.safetensors --expected-sha256 YOUR_TRUSTED_64_HEX_DIGEST
 ```
 
-`diff` and `scan --reference` use **exact file integrity** by default. Any file-byte difference is a policy violation, even if the tensor bytes are unchanged. Added, removed, renamed, reshaped, retyped and byte-modified tensors are reported separately. Packed GGUF tensors support exact raw comparison without decoding their quantized values.
-
-Use `--integrity-policy tensors` to permit container reserialization and metadata changes while requiring identical tensor names, dtypes, shapes, lengths and bytes. Metadata equality and file hashes remain visible. This policy deliberately excludes GGUF padding and other non-tensor bytes. `--exploratory` reports reference differences without failing policy on those differences; configured suspicious indicators still return 1. A supplied expected SHA-256 remains an exact requirement.
-
-Obtain reference files and expected digests through a trusted channel. Computing a hash of an untrusted download identifies those bytes; it does not authenticate their publisher.
-
-## Audit recorded arithmetic
-
-A calculator can return the correct number for a different expression. Both `512 × 252` and `504 × 256` give `129024`. The experimental `audit-math` command checks the recorded inputs, arithmetic and final answer separately. It also compares the local file's SHA-256 with the digest in the run record.
+If you have a trusted SHA-256 digest, set `EXPECTED_SHA256` to its 64 hexadecimal characters before running this check.
 
 ```sh
-# Run a synthetic example from the repository without downloading a model
-python tools/demo_arithmetic.py
-
-# Create a blank six-question record for a specific model
-weightscan audit-math model.gguf --template > run.json
-
-# Fill in observed answers and any recorded equations or calculator calls first
-weightscan audit-math model.gguf run.json
-weightscan audit-math model.gguf run.json --require-calculator --json
+weightscan scan candidate.safetensors --expected-sha256 "$EXPECTED_SHA256"
 ```
 
-An answer alone leaves its method unknown. Weightscan checks what the record says and cannot establish that a particular model or tool ran. Use [the arithmetic audit guide](docs/ARITHMETIC.md) for the input format, examples, supported derivations and limits.
+Without a reference or expected digest, a scan can report both `no_indicators` and `no_reference`. The configured checks found nothing suspicious and file identity remains unverified.
 
-## Compare checkpoints and arithmetic regressions
+`diff` and `scan --reference` compare the entire file by default. A change to any byte fails the integrity policy. Weightscan matches tensors by name, so a rename appears as a removal and an addition. For matching names, the report identifies changes to shape, storage type or bytes. It compares packed GGUF bytes directly.
 
-```sh
-weightscan compare-math before.gguf after.gguf \
-  --before-run before.json --after-run after.json --json
-```
-
-Compare two model files with their recorded answers after quantization or fine-tuning. Weightscan verifies both digests, pairs the same questions by ID and lists changed tensors. An improvement on one question cannot conceal a regression on another. For supported layouts it measures the numerical difference across each changed tensor.
-
-In the [Qwen2.5 pilot](docs/pilot/README.md), FP16 and eight-bit weights each answered the same 20 of 60 questions correctly. Eleven wrong answers changed. Four-bit weights lost 17 of those correct answers. The pilot includes the recorded answers, two single-tensor controls, and reproduction commands. The [comparison guide](docs/ARITHMETIC.md#compare-two-checkpoints) covers input requirements and exit codes.
-
-## Map sensitivity to one restored tensor
-
-Which weights matter for a particular set of answers? Restore one named tensor from the source in each copy of the converted model, record the answers externally, then run the offline check.
-
-```sh
-weightscan map-sensitivity fp16.gguf q4.gguf \
-  --source-run fp16.json --baseline-run q4.json --repeat-run repeat.json \
-  --variant gate0.gguf gate0.json --variant gate11.gguf gate11.json
-```
-
-The [Qwen sensitivity map](docs/pilot/sensitivity/README.md) covers 44 individual restorations and a separate test of the two leading matrices on fresh questions. The [command guide](docs/ARITHMETIC.md#map-single-tensor-sensitivity) explains the checks, score changes and limits. This experimental command exits 0 for a valid experiment even if a restoration hurts accuracy.
+| Option | When to use it |
+| --- | --- |
+| `--integrity-policy tensors` | Allow metadata, padding and container changes while requiring identical tensor names, types, shapes, lengths and bytes. The report still shows file hashes and metadata equality. |
+| `--exploratory` | Inspect expected differences without failing on the reference difference alone. Configured indicators and a mismatched expected digest still fail the check. |
 
 ## Inventories, shards and manifests
 
@@ -79,23 +66,91 @@ weightscan inventory ./model.safetensors.index.json > shard-manifest.json
 weightscan verify approved-manifest.json --root ./approved-models --json
 ```
 
-`inventory` accepts a model file, a directory, or a sharded safetensors index. Directories recursively include `.safetensors` and `.gguf` files and validate all `.safetensors.index.json` files. Every indexed shard must exist; shard tensor names and optional `total_size` must match the index. Paths are local and relative, and traversal or symlinks escaping the root are rejected. Network retrieval and Ollama manifest resolution are not implemented.
+`inventory` accepts a model file, directory or sharded safetensors index. It recursively discovers supported files, validates shard names and optional total sizes, and records file and tensor hashes, layouts, findings and errors. Index files are hashed too. Members must stay within the local root, including when paths contain symlinks.
 
-Inventories contain file and per-tensor hashes, shapes, types, indicator reports and errors. Index files are also hashed. Save an approved manifest through your trusted process; `verify` requires every listed file and checks its exact size and SHA-256. Verification checks listed members and does not reject additional files in the directory. By default, member paths resolve relative to the manifest's directory; use `--root` when storing the manifest elsewhere. An incomplete inventory cannot serve as an approved manifest.
+Keep the approved manifest in a trusted location. `verify` requires a complete manifest and checks the exact size and SHA-256 of each listed file. Extra files in the directory are allowed. Paths resolve relative to the manifest's directory unless you supply `--root`.
+
+## What the arithmetic pilot found
+
+A tensor is a named array of numbers. In this experiment, each restored tensor was one matrix of learned weights. We started with a four-bit copy of **Qwen2.5-0.5B-Instruct** and restored selected matrices from the original FP16 checkpoint. Weightscan checked that every other tensor matched the four-bit baseline.
+
+The [single-tensor study](docs/pilot/sensitivity/README.md) tested **44 of 170** matrices changed by quantization. We then tested the feed-forward gates in blocks 0 and 11 separately and together. Each entry below counts correct direct answers with calculator access disabled.
+
+| Question set | FP16 source | Q4_0 baseline | Gate 0 | Gate 11 | Both gates |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Original questions and easier controls](docs/pilot/interaction/controls.json) | 46/90 | 12/90 | 15/90 | 15/90 | 15/90 |
+| [Earlier follow-up](docs/pilot/interaction/holdout.json) | 53/60 | 34/60 | 35/60 | 36/60 | 37/60 |
+| [New validation questions](docs/pilot/interaction/interaction.json) | 99/120 | 36/120 | 36/120 | 38/120 | **44/120** |
+
+On the first set, both gates fixed the same three mistakes. On the new set, the pair fixed nine mistakes and lost one correct answer. **Five additions stumped the baseline and both single-gate models.** The pair solved all five. For example, the baseline and each single gate answered `28 + 21` with `28`. The pair answered `49`.
+
+The first two sets informed the choice of gates. We fixed the 120 new questions before testing the pair on them. The sets differ in difficulty, so compare models within a row. These results describe one model, conversion and prompting protocol. They cannot establish how the model reasons.
+
+[See each changed answer](docs/pilot/interaction/interaction.png) · [Read the interaction study](docs/pilot/interaction/README.md) · [Explore the sensitivity map](docs/pilot/sensitivity/map.png) · [Understand the original 20/60 score](docs/pilot/calibration.md)
+
+## Roadmap
+
+These proposed priorities focus first on validating the results. Release dates are open.
+
+| Priority | Work | How to evaluate it |
+| --- | --- | --- |
+| Next | Replicate the two-gate experiment | Choose the questions and comparison gates in advance. Test another model size and a mixed-precision conversion. Publish per-question gains, losses and storage costs. |
+| Next | Measure false alarms in the scanner | Expand the [pinned corpus](docs/corpus.json) across formats and quantizers. Report false positives per model and per GiB alongside detection rates on controlled changes. |
+| Then | Extend the sensitivity map | Test the remaining 126 converted matrices in the pilot. Compare promising pairs with pairs that add the same number of bytes. Validate selections on fresh questions. |
+| Later | Broaden local file support | Add numerical comparisons for more packed GGUF layouts and resolve local Ollama manifests. Test each against known files, malformed inputs and unsupported layouts. |
+
+## Audit recorded arithmetic
+
+```sh
+weightscan audit-math model.gguf --template > run.json
+# Fill in the observed answers and any recorded steps or calculator calls.
+weightscan audit-math model.gguf run.json
+weightscan audit-math model.gguf run.json --require-calculator --json
+```
+
+The default template has six questions. Weightscan checks the model digest, final answers, supported written calculations and any supplied calculator calls. A matching digest links the record to a file. It cannot authenticate the recorder or prove which model or tool ran. The [arithmetic guide](docs/ARITHMETIC.md) covers input fields, larger question sets and evidence limits.
+
+## Compare checkpoints and arithmetic regressions
+
+```sh
+weightscan compare-math before.gguf after.gguf \
+  --before-run before.json --after-run after.json --json
+```
+
+Use two completed records with the same questions and settings. Weightscan matches questions by ID, checks both checkpoint digests and reports changed tensors. For supported layouts it measures numerical differences across each changed tensor.
+
+In the [original pilot](docs/pilot/README.md), FP16 and Q8_0 answered the same 20 of 60 questions correctly, while 11 wrong answers changed. Q4_0 lost 17 of the original successes. The [comparison guide](docs/ARITHMETIC.md#compare-two-checkpoints) explains how to read the paired results.
+
+## Map sensitivity to one restored tensor
+
+Start each variant from the same converted baseline. Restore one named tensor from the source and record the answers for every checkpoint under the same conditions. The example compares two separate restorations.
+
+```sh
+weightscan map-sensitivity fp16.gguf q4.gguf \
+  --source-run fp16.json --baseline-run q4.json --repeat-run repeat.json \
+  --variant gate0.gguf gate0.json --variant gate11.gguf gate11.json
+```
+
+Weightscan identifies the restored tensor from the file contents and checks it against the source. The [sensitivity guide](docs/ARITHMETIC.md#map-single-tensor-sensitivity) explains which differences invalidate a comparison.
+
+### Test two tensors together
+
+Add `--pair both.gguf both.json --pair-repeat-run both-repeat.json` to the previous command. The joint checkpoint must restore exactly the two single targets and preserve the remaining baseline tensors and metadata. Use `--json` to see which gains overlap, which disappear and which occur only with the pair. The [interaction guide](docs/ARITHMETIC.md#test-two-tensors-together) defines the scores.
 
 ## Results and exit codes
 
-| Exit | Meaning |
-| --- | --- |
-| 0 | All requested analyses completed without configured indicators or integrity policy violations |
-| 1 | Configured indicators or an integrity policy violation |
-| 2 | Invalid, unsupported, incomplete, resource-limited or failed analysis; takes precedence over 1 |
+| Command | Exit 0 | Exit 1 |
+| --- | --- | --- |
+| `scan`, `diff`, `inventory`, `verify` | Checks completed without configured indicators or integrity violations | An indicator or policy violation needs review |
+| `audit-math` | Recorded answers and requested checks passed | Digest mismatch, wrong answer or evidence failure |
+| `compare-math` | No regression or evidence failure | A previously correct answer became wrong or an evidence check failed |
+| `map-sensitivity` | The experiment passed validation, even if accuracy fell | Unused |
 
-Scan JSON is an array with one record per requested file, including failures. Diff JSON is one record. Verify JSON is an array. Scan reports use `schema_version: "1.0"`; inventories use `weightscan-manifest-1`. JSON stdout contains results, including error details. Argument syntax errors use argparse's stderr and exit 2.
+**Exit 2** takes precedence for invalid input, unsupported formats, incomplete analysis, exhausted budgets or other failures. For example, a mismatched checkpoint digest prevents scoring a paired comparison. For multiple files the tool returns the highest exit code.
 
-Each `scan`, `diff` and `verify` record explains the result in `decision.exit_code` and `decision.reasons`. For example, `no_reference` and `no_indicators` together mean that the configured checks found nothing and file integrity remains unverified. Under the tensor policy, `reference_hash_mismatch` can coexist with `tensor_match`. If you supply both a reference and a digest, `reference_matches` and `expected_hash_matches` show each check separately. A failed expected digest always fails policy. The command returns the largest per-file exit code.
+`scan` and `verify` emit JSON arrays with one record per file. `diff` emits one object. `inventory` writes a manifest to standard output. Argument errors go to standard error. Scan reports use schema `1.0` and inventories use `weightscan-manifest-1`.
 
-Each scan record separates `structural_status` (`valid`, `invalid`, `unsupported`, `unknown`), `analysis_status` (`complete`, `partial`, `failed`) and `integrity_status` (`identical`, `different`, `incomplete`, `no_reference`). Format support and skipped checks remain explicit. Reports include tool/detector versions, hashes, comparison counts, missing name sets, metadata equality, tensor byte counts, physical signature offsets and reconstructed-stream offsets. Terminal output escapes untrusted names and paths.
+For automation, check `decision.exit_code` and `decision.reasons` in each scan, diff or verify record. Read `structural_status`, `analysis_status` and `integrity_status` separately. Under the tensor policy, `reference_hash_mismatch` can coexist with `tensor_match`. A supplied expected digest has its own result.
 
 ## Resource bounds
 
@@ -104,22 +159,31 @@ weightscan scan model.gguf --chunk-bytes 8388608 --max-header-bytes 100000000 \
   --max-bytes 1073741824 --max-seconds 60 --json
 ```
 
-Tensor scanning, hashing and reference comparison use bounded chunks, defaulting to 8 MiB. Working memory depends on the chunk size, bounded header data and report size, rather than the largest tensor. Descriptive entropy uses at most the first 65,536 elements, with sampling before masking and histograms over observed values. Headers default to a 100,000,000-byte limit; GGUF has explicit nesting, array and record count limits.
+Weightscan hashes and compares tensors in chunks of 8 MiB by default. Memory use also depends on headers and report size. The default header limit is 100,000,000 bytes. GGUF parsing also limits nesting, array sizes and record counts.
 
-Byte/time budgets apply per model file for scanning and across the entire experiment for `compare-math` and `map-sensitivity`. Processing bytes include full-file hashes, tensor reads and reference rereads. Header parsing has a separate budget. Time checks are cooperative between bounded processing operations. Inventory discovery/index validation occurs before per-file scan budgets. Confirmed signatures are limited to 100 per tensor, reconstruction stream and signature label. Exhausting this report limit produces partial status and exit 2. Candidate signature prefixes are never silently capped.
+Byte and time budgets apply per file for scanning and across the full experiment for `compare-math` and `map-sensitivity`. Processing bytes include hashes, tensor reads and rereads. Header parsing has a separate limit. Time checks occur between processing operations. Inventory discovery and index validation precede per-file budgets.
 
-Use immutable file snapshots. Changes observed in file identity, size or timestamps during scanning invalidate completion; this is not a filesystem transaction or protection against an adversary manipulating the filesystem concurrently.
+Use immutable snapshots. Detected changes in file identity, size or timestamps invalidate a scan. Concurrent changes can still escape detection.
 
 ## Indicators and limits
 
-- **Header signatures:** raw tensor bytes, the lowest byte per element, and the lowest two bytes of floating-point elements wider than two bytes. Chunk overlap preserves signatures and bounded confirmation windows across chunk boundaries. GGUF packed data gets raw-byte scanning, without unsupported element reconstruction. PE, ELF, ZIP, gzip and bzip2 have bounded header checks. Some other short signatures retain an experimental generic heuristic; these are indicators, not validated embedded files. PE confirmation is limited to a 512-byte window. No payload is decompressed or executed.
-- **Exact reference comparison:** all differences fail the default integrity policy. A low-byte concentration indicator is reported separately for supported floats. Benign one-ULP or rounding changes can exhibit this pattern; it is not proof of steganography. Highest-byte equality does not establish full exponent equality or numerical equivalence. Diffs include changed-byte/element counts, first/last changed byte offsets relative to the tensor, complete sign/exponent/mantissa field fractions, and a bounded numerical sample for F16/F32/F64. The numerical sample covers up to 4,096 elements of the first differing chunk and is not a whole-tensor error bound. Packed byte comparisons provide equality without quantizer-specific interpretation.
-- **Integer byte histograms:** descriptive by default. `--experimental-histogram` enables the uncalibrated 0.97 entropy-ratio threshold for I8/U8 tensors with at least 1,024 bytes. Legitimate uniform or packed-code storage can trigger it. Dtype alone does not establish a quantizer or an expected distribution.
-- **Bit-depth entropy:** descriptive only under `--verbose`. It does **not** discriminate unmodified and low-byte-modified unquantized floats in the retained synthetic experiment. The negative-result regression remains part of the test suite.
+- **Header signatures** cover raw bytes, the lowest byte of multi-byte elements and the lowest two bytes of floating-point elements wider than two bytes. Packed GGUF storage gets raw-byte checks. The scanner never decompresses or executes payloads.
+- **Reference differences** include changed byte and element counts, first and last differing offsets and, for supported floats, changes to sign, exponent and mantissa fields. Rounding can concentrate changes in low bytes. This pattern alone cannot establish hidden data.
+- **Integer histograms** are descriptive by default. `--experimental-histogram` enables an uncalibrated entropy-ratio threshold of 0.97 for I8/U8 tensors of at least 1,024 bytes. Legitimate packed or uniform data can trigger it.
+- **Bit-depth entropy** appears under `--verbose`. In the synthetic regression test it could not distinguish ordinary unquantized floats from floats with modified low bytes.
 
-Encryption, headerless data, sub-byte embeddings and unsupported reconstruction layouts can evade signature checks. Compression can retain recognizable container headers (gzip is one example). Signatures inside metadata and GGUF non-tensor padding/trailing regions are not scanned; those ranges are reported and covered by exact file hashing. A complete result means the configured checks completed within their stated scope, not exhaustive detection coverage.
+No population false-positive rate or steganalysis sensitivity has been established. A file can pass all configured checks and still contain hidden data or exhibit harmful behavior. See [format support](docs/FORMAT_SUPPORT.md) for the supported layouts.
 
-No population false-positive rate or steganalysis sensitivity is established. Synthetic controls and two real GGUF parser controls are not a representative model corpus. Quantizer-aware calibration, holdout evaluation, additional storage layouts and safe Ollama resolution remain future work. See [format support](docs/FORMAT_SUPPORT.md).
+<details>
+<summary>Signature coverage and numerical sampling limits</summary>
+
+Chunk overlap preserves checks across read boundaries. PE, ELF, ZIP, gzip and bzip2 candidates receive bounded header checks. PE confirmation uses a 512-byte window. Some short signatures use experimental heuristics. Confirmed findings are limited to 100 per tensor, stream and signature label. Exhaustion yields a partial report and exit 2.
+
+Signatures in metadata, GGUF padding and trailing regions are outside the scan. Whole-file hashes include those bytes. Encryption, headerless data, sub-byte storage and unsupported layouts can evade signature checks. Even compressed data can retain a recognizable container header.
+
+Verbose entropy uses up to the first 65,536 elements. The numerical sample in a reference diff covers up to 4,096 elements of the first differing chunk for F16, F32 and F64. It cannot bound error over the entire tensor. Packed equality uses encoded bytes. Numerical comparison in the research commands is available for the [documented types](docs/FORMAT_SUPPORT.md#gguf).
+
+</details>
 
 ## Reproduce validation
 
@@ -130,10 +194,22 @@ python -B tools/benchmark.py --mib 64 256 --chunk-mib 8 --different
 python -B tools/evaluate_corpus.py /path/to/pre-downloaded/corpus
 ```
 
-Tests generate isolated temporary fixtures, including malformed inputs and harmless signature content. They cover parser metadata types, exact tensor spans, reference differences, boundary reconstruction, partial results, JSON failures, trusted manifests and shard path safety. The reference-pattern test uses a genuinely header-free controlled alteration. `.github/workflows/ci.yml` builds distributions and tests the installed wheel outside the source checkout on Python 3.9–3.13.
+The tests generate isolated fixtures and need no model downloads. The optional benchmark uses the Unix `resource` module. The corpus evaluator requires the files listed in [docs/corpus.json](docs/corpus.json). It checks pinned hashes and expected tensor counts offline. Download the files separately using the listed names.
 
-The offline corpus evaluator uses the exact artifact hashes and expected tensor counts in [docs/corpus.json](docs/corpus.json). Source URLs are retrieval hints; hashes pin the expected content. Download files separately under the listed names; evaluation never downloads or executes them. Routine CI uses generated fixtures and requires no model downloads.
+Development tools are available through `python -m pip install '.[dev]'`. The [CI workflow](.github/workflows/ci.yml) builds distributions and tests the installed wheel outside the source checkout on Python 3.9–3.13.
 
-A local macOS/ARM64, Python 3.9.6, NumPy 2.0.2 run on October 18, 2026 measured exact self-comparison of zero-filled sparse F32 fixtures at 60.86 MiB peak RSS for a 64 MiB tensor and 61.16 MiB for a 256 MiB tensor, using 8 MiB chunks (1.45 and 5.79 seconds). A second run changing every lowest float byte used 86.28 and 86.23 MiB peak RSS at those sizes (1.76 and 6.98 seconds). These are single-run scale controls, not performance guarantees or detection accuracy evidence. Both pinned GGUF controls parsed and completed self-comparison: 48/48 and 57/57 tensors, including all packed tensors, with no configured indicators in those runs.
+<details>
+<summary>Recorded memory and parser checks</summary>
 
-[Repository](https://github.com/burkesquires/weightscan) · [Issues](https://github.com/burkesquires/weightscan/issues) · MIT license
+A local macOS/ARM64 run on October 18, 2026 used Python 3.9.6, NumPy 2.0.2, sparse zero-filled F32 fixtures and 8 MiB chunks.
+
+| Tensor size | Self-comparison peak RSS | Time | Every lowest byte changed, peak RSS | Time |
+| --- | ---: | ---: | ---: | ---: |
+| 64 MiB | 60.86 MiB | 1.45 s | 86.28 MiB | 1.76 s |
+| 256 MiB | 61.16 MiB | 5.79 s | 86.23 MiB | 6.98 s |
+
+These single runs measure resource use under controlled conditions. Both pinned GGUF files completed self-comparison with all 48 and 57 tensors respectively, including packed tensors. Neither triggered a configured indicator. Two files cannot establish a general detection rate.
+
+</details>
+
+[Repository](https://github.com/burkesquires/weightscan) · [Issues](https://github.com/burkesquires/weightscan/issues) · [MIT license](LICENSE)

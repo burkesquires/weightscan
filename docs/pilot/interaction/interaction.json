@@ -1,0 +1,1903 @@
+{
+  "schema_version": "weightscan-interaction-1",
+  "tool_version": "0.2.0",
+  "errors": [],
+  "execution_verified": false,
+  "suite": "arithmetic-interaction-120-v1",
+  "protocol": {
+    "runtime": "llama-server b1-39febd2ad sha256=00089aaa72646759fbaae9fa38ab0e47a984b40cf9e3d544dcea9db455d4e154 --offline --no-webui --no-agent --no-jinja --no-cache-prompt --no-warmup --parallel 1 --ctx-size 512 --threads 4 --device none --gpu-layers 0",
+    "prompt_template": "<|im_start|>system\nAnswer with just the nonnegative integer, no commas or explanation.<|im_end|>\n<|im_start|>user\nWhat is {question}?<|im_end|>\n<|im_start|>assistant\n",
+    "decoding": "{\"cache_prompt\": false, \"grammar\": \"root ::= [0-9]{1,18}\", \"n_predict\": 20, \"seed\": 42, \"temperature\": 0}",
+    "tools": "disabled"
+  },
+  "source": {
+    "model_sha256": "8e0ae26000627ed62de0e78e41860af70094558b9d2913385c842a6aa06cf3fc",
+    "record_sha256": "0c9533a6e01af49c2048ecf889fdbdc68f0852137a4014dfb49aa8f716064198",
+    "size_bytes": 1266425696,
+    "format": "gguf",
+    "tensor_count": 291
+  },
+  "baseline": {
+    "model_sha256": "fbf0f0348be09e5b163d25de24c8a8d499d708795eb6a64b8c3f5774428a0513",
+    "record_sha256": "b78c12dc02cd4c7fcc9514b84b3ca10d9e6832fd24067fc470032c91e1ff03e7",
+    "size_bytes": 360662880,
+    "format": "gguf",
+    "tensor_count": 291
+  },
+  "baseline_repeat": {
+    "record_sha256": "b78c12dc02cd4c7fcc9514b84b3ca10d9e6832fd24067fc470032c91e1ff03e7",
+    "answers_match": true
+  },
+  "changed_tensors": 170,
+  "tested_tensors": 2,
+  "cases": [
+    {
+      "id": "interaction-plain-1",
+      "question": "34 + 33",
+      "expected": 67,
+      "source": 67,
+      "baseline": 67
+    },
+    {
+      "id": "interaction-plain-2",
+      "question": "33 + 22",
+      "expected": 55,
+      "source": 55,
+      "baseline": 55
+    },
+    {
+      "id": "interaction-plain-3",
+      "question": "28 + 21",
+      "expected": 49,
+      "source": 49,
+      "baseline": 28
+    },
+    {
+      "id": "interaction-plain-4",
+      "question": "11 + 77",
+      "expected": 88,
+      "source": 188,
+      "baseline": 18
+    },
+    {
+      "id": "interaction-plain-5",
+      "question": "14 + 34",
+      "expected": 48,
+      "source": 48,
+      "baseline": 45
+    },
+    {
+      "id": "interaction-plain-6",
+      "question": "73 + 10",
+      "expected": 83,
+      "source": 83,
+      "baseline": 107
+    },
+    {
+      "id": "interaction-plain-7",
+      "question": "42 + 50",
+      "expected": 92,
+      "source": 92,
+      "baseline": 92
+    },
+    {
+      "id": "interaction-plain-8",
+      "question": "46 + 13",
+      "expected": 59,
+      "source": 59,
+      "baseline": 20
+    },
+    {
+      "id": "interaction-plain-9",
+      "question": "23 + 61",
+      "expected": 84,
+      "source": 84,
+      "baseline": 14
+    },
+    {
+      "id": "interaction-plain-10",
+      "question": "10 + 37",
+      "expected": 47,
+      "source": 47,
+      "baseline": 107
+    },
+    {
+      "id": "interaction-plain-11",
+      "question": "53 + 21",
+      "expected": 74,
+      "source": 74,
+      "baseline": 53
+    },
+    {
+      "id": "interaction-plain-12",
+      "question": "11 + 62",
+      "expected": 73,
+      "source": 117,
+      "baseline": 11
+    },
+    {
+      "id": "interaction-plain-13",
+      "question": "41 + 22",
+      "expected": 63,
+      "source": 63,
+      "baseline": 43
+    },
+    {
+      "id": "interaction-plain-14",
+      "question": "11 + 17",
+      "expected": 28,
+      "source": 28,
+      "baseline": 28
+    },
+    {
+      "id": "interaction-plain-15",
+      "question": "36 + 33",
+      "expected": 69,
+      "source": 69,
+      "baseline": 69
+    },
+    {
+      "id": "interaction-plain-16",
+      "question": "22 + 15",
+      "expected": 37,
+      "source": 37,
+      "baseline": 37
+    },
+    {
+      "id": "interaction-plain-17",
+      "question": "11 + 88",
+      "expected": 99,
+      "source": 99,
+      "baseline": 19
+    },
+    {
+      "id": "interaction-plain-18",
+      "question": "52 + 47",
+      "expected": 99,
+      "source": 109,
+      "baseline": 99
+    },
+    {
+      "id": "interaction-plain-19",
+      "question": "11 + 86",
+      "expected": 97,
+      "source": 97,
+      "baseline": 197
+    },
+    {
+      "id": "interaction-plain-20",
+      "question": "41 + 34",
+      "expected": 75,
+      "source": 75,
+      "baseline": 75
+    },
+    {
+      "id": "interaction-plain-21",
+      "question": "20 + 63",
+      "expected": 83,
+      "source": 83,
+      "baseline": 2063
+    },
+    {
+      "id": "interaction-plain-22",
+      "question": "16 + 23",
+      "expected": 39,
+      "source": 39,
+      "baseline": 16
+    },
+    {
+      "id": "interaction-plain-23",
+      "question": "23 + 14",
+      "expected": 37,
+      "source": 37,
+      "baseline": 23
+    },
+    {
+      "id": "interaction-plain-24",
+      "question": "36 + 12",
+      "expected": 48,
+      "source": 48,
+      "baseline": 24
+    },
+    {
+      "id": "interaction-plain-25",
+      "question": "41 + 17",
+      "expected": 58,
+      "source": 58,
+      "baseline": 22
+    },
+    {
+      "id": "interaction-plain-26",
+      "question": "15 + 32",
+      "expected": 47,
+      "source": 47,
+      "baseline": 15
+    },
+    {
+      "id": "interaction-plain-27",
+      "question": "26 + 21",
+      "expected": 47,
+      "source": 47,
+      "baseline": 26
+    },
+    {
+      "id": "interaction-plain-28",
+      "question": "14 + 12",
+      "expected": 26,
+      "source": 26,
+      "baseline": 14
+    },
+    {
+      "id": "interaction-plain-29",
+      "question": "50 + 27",
+      "expected": 77,
+      "source": 77,
+      "baseline": 5027
+    },
+    {
+      "id": "interaction-plain-30",
+      "question": "26 + 53",
+      "expected": 79,
+      "source": 89,
+      "baseline": 17
+    },
+    {
+      "id": "interaction-carry-1",
+      "question": "97 + 70",
+      "expected": 167,
+      "source": 167,
+      "baseline": 167
+    },
+    {
+      "id": "interaction-carry-2",
+      "question": "19 + 63",
+      "expected": 82,
+      "source": 82,
+      "baseline": 20
+    },
+    {
+      "id": "interaction-carry-3",
+      "question": "89 + 94",
+      "expected": 183,
+      "source": 183,
+      "baseline": 183
+    },
+    {
+      "id": "interaction-carry-4",
+      "question": "58 + 58",
+      "expected": 116,
+      "source": 116,
+      "baseline": 116
+    },
+    {
+      "id": "interaction-carry-5",
+      "question": "87 + 19",
+      "expected": 106,
+      "source": 106,
+      "baseline": 206
+    },
+    {
+      "id": "interaction-carry-6",
+      "question": "91 + 24",
+      "expected": 115,
+      "source": 115,
+      "baseline": 115
+    },
+    {
+      "id": "interaction-carry-7",
+      "question": "42 + 63",
+      "expected": 105,
+      "source": 105,
+      "baseline": 105
+    },
+    {
+      "id": "interaction-carry-8",
+      "question": "52 + 59",
+      "expected": 111,
+      "source": 101,
+      "baseline": 101
+    },
+    {
+      "id": "interaction-carry-9",
+      "question": "98 + 84",
+      "expected": 182,
+      "source": 182,
+      "baseline": 182
+    },
+    {
+      "id": "interaction-carry-10",
+      "question": "68 + 66",
+      "expected": 134,
+      "source": 134,
+      "baseline": 134
+    },
+    {
+      "id": "interaction-carry-11",
+      "question": "69 + 79",
+      "expected": 148,
+      "source": 148,
+      "baseline": 148
+    },
+    {
+      "id": "interaction-carry-12",
+      "question": "49 + 86",
+      "expected": 135,
+      "source": 135,
+      "baseline": 135
+    },
+    {
+      "id": "interaction-carry-13",
+      "question": "12 + 39",
+      "expected": 51,
+      "source": 51,
+      "baseline": 20
+    },
+    {
+      "id": "interaction-carry-14",
+      "question": "99 + 24",
+      "expected": 123,
+      "source": 123,
+      "baseline": 101
+    },
+    {
+      "id": "interaction-carry-15",
+      "question": "73 + 88",
+      "expected": 161,
+      "source": 161,
+      "baseline": 151
+    },
+    {
+      "id": "interaction-carry-16",
+      "question": "94 + 72",
+      "expected": 166,
+      "source": 166,
+      "baseline": 166
+    },
+    {
+      "id": "interaction-carry-17",
+      "question": "57 + 48",
+      "expected": 105,
+      "source": 105,
+      "baseline": 95
+    },
+    {
+      "id": "interaction-carry-18",
+      "question": "28 + 96",
+      "expected": 124,
+      "source": 124,
+      "baseline": 114
+    },
+    {
+      "id": "interaction-carry-19",
+      "question": "88 + 35",
+      "expected": 123,
+      "source": 123,
+      "baseline": 123
+    },
+    {
+      "id": "interaction-carry-20",
+      "question": "76 + 31",
+      "expected": 107,
+      "source": 107,
+      "baseline": 107
+    },
+    {
+      "id": "interaction-carry-21",
+      "question": "53 + 94",
+      "expected": 147,
+      "source": 147,
+      "baseline": 147
+    },
+    {
+      "id": "interaction-carry-22",
+      "question": "66 + 73",
+      "expected": 139,
+      "source": 139,
+      "baseline": 139
+    },
+    {
+      "id": "interaction-carry-23",
+      "question": "61 + 95",
+      "expected": 156,
+      "source": 156,
+      "baseline": 156
+    },
+    {
+      "id": "interaction-carry-24",
+      "question": "91 + 65",
+      "expected": 156,
+      "source": 156,
+      "baseline": 156
+    },
+    {
+      "id": "interaction-carry-25",
+      "question": "35 + 37",
+      "expected": 72,
+      "source": 72,
+      "baseline": 16
+    },
+    {
+      "id": "interaction-carry-26",
+      "question": "59 + 38",
+      "expected": 97,
+      "source": 97,
+      "baseline": 87
+    },
+    {
+      "id": "interaction-carry-27",
+      "question": "84 + 50",
+      "expected": 134,
+      "source": 134,
+      "baseline": 134
+    },
+    {
+      "id": "interaction-carry-28",
+      "question": "36 + 27",
+      "expected": 63,
+      "source": 63,
+      "baseline": 53
+    },
+    {
+      "id": "interaction-carry-29",
+      "question": "27 + 73",
+      "expected": 100,
+      "source": 100,
+      "baseline": 100
+    },
+    {
+      "id": "interaction-carry-30",
+      "question": "18 + 45",
+      "expected": 63,
+      "source": 63,
+      "baseline": 25
+    },
+    {
+      "id": "interaction-long-1",
+      "question": "3771 + 2848",
+      "expected": 6619,
+      "source": 6619,
+      "baseline": 5020
+    },
+    {
+      "id": "interaction-long-2",
+      "question": "8383 + 8722",
+      "expected": 17105,
+      "source": 17005,
+      "baseline": 17003
+    },
+    {
+      "id": "interaction-long-3",
+      "question": "5508 + 4507",
+      "expected": 10015,
+      "source": 10015,
+      "baseline": 9015
+    },
+    {
+      "id": "interaction-long-4",
+      "question": "7782 + 7267",
+      "expected": 15049,
+      "source": 15059,
+      "baseline": 15059
+    },
+    {
+      "id": "interaction-long-5",
+      "question": "9519 + 9091",
+      "expected": 18610,
+      "source": 18610,
+      "baseline": 18600
+    },
+    {
+      "id": "interaction-long-6",
+      "question": "6167 + 8413",
+      "expected": 14580,
+      "source": 14570,
+      "baseline": 14570
+    },
+    {
+      "id": "interaction-long-7",
+      "question": "6248 + 2223",
+      "expected": 8471,
+      "source": 8471,
+      "baseline": 6471
+    },
+    {
+      "id": "interaction-long-8",
+      "question": "1515 + 5556",
+      "expected": 7071,
+      "source": 7071,
+      "baseline": 2761
+    },
+    {
+      "id": "interaction-long-9",
+      "question": "1679 + 5605",
+      "expected": 7284,
+      "source": 7284,
+      "baseline": 2775
+    },
+    {
+      "id": "interaction-long-10",
+      "question": "6803 + 6063",
+      "expected": 12866,
+      "source": 12866,
+      "baseline": 12860
+    },
+    {
+      "id": "interaction-long-11",
+      "question": "7638 + 8451",
+      "expected": 16089,
+      "source": 16099,
+      "baseline": 16089
+    },
+    {
+      "id": "interaction-long-12",
+      "question": "5364 + 4889",
+      "expected": 10253,
+      "source": 10253,
+      "baseline": 9253
+    },
+    {
+      "id": "interaction-long-13",
+      "question": "3308 + 1769",
+      "expected": 5077,
+      "source": 5077,
+      "baseline": 4467
+    },
+    {
+      "id": "interaction-long-14",
+      "question": "2889 + 8315",
+      "expected": 11204,
+      "source": 11204,
+      "baseline": 10204
+    },
+    {
+      "id": "interaction-long-15",
+      "question": "2786 + 9771",
+      "expected": 12557,
+      "source": 12557,
+      "baseline": 12056
+    },
+    {
+      "id": "interaction-long-16",
+      "question": "7040 + 2277",
+      "expected": 9317,
+      "source": 7267,
+      "baseline": 7307
+    },
+    {
+      "id": "interaction-long-17",
+      "question": "4244 + 4266",
+      "expected": 8510,
+      "source": 8510,
+      "baseline": 8710
+    },
+    {
+      "id": "interaction-long-18",
+      "question": "8784 + 5194",
+      "expected": 13978,
+      "source": 14088,
+      "baseline": 13982
+    },
+    {
+      "id": "interaction-long-19",
+      "question": "3927 + 1176",
+      "expected": 5103,
+      "source": 5003,
+      "baseline": 2004
+    },
+    {
+      "id": "interaction-long-20",
+      "question": "8736 + 9762",
+      "expected": 18498,
+      "source": 18598,
+      "baseline": 18793
+    },
+    {
+      "id": "interaction-long-21",
+      "question": "1592 + 3934",
+      "expected": 5526,
+      "source": 5526,
+      "baseline": 5036
+    },
+    {
+      "id": "interaction-long-22",
+      "question": "4710 + 5462",
+      "expected": 10172,
+      "source": 10172,
+      "baseline": 10472
+    },
+    {
+      "id": "interaction-long-23",
+      "question": "6664 + 9842",
+      "expected": 16506,
+      "source": 16506,
+      "baseline": 16506
+    },
+    {
+      "id": "interaction-long-24",
+      "question": "9526 + 9198",
+      "expected": 18724,
+      "source": 18724,
+      "baseline": 18728
+    },
+    {
+      "id": "interaction-long-25",
+      "question": "3608 + 7447",
+      "expected": 11055,
+      "source": 11045,
+      "baseline": 14048
+    },
+    {
+      "id": "interaction-long-26",
+      "question": "4668 + 2428",
+      "expected": 7096,
+      "source": 7100,
+      "baseline": 7096
+    },
+    {
+      "id": "interaction-long-27",
+      "question": "7725 + 7356",
+      "expected": 15081,
+      "source": 15081,
+      "baseline": 15083
+    },
+    {
+      "id": "interaction-long-28",
+      "question": "3128 + 8381",
+      "expected": 11509,
+      "source": 11509,
+      "baseline": 10609
+    },
+    {
+      "id": "interaction-long-29",
+      "question": "8430 + 4225",
+      "expected": 12655,
+      "source": 12655,
+      "baseline": 12655
+    },
+    {
+      "id": "interaction-long-30",
+      "question": "9235 + 6621",
+      "expected": 15856,
+      "source": 15856,
+      "baseline": 16856
+    },
+    {
+      "id": "interaction-product-1",
+      "question": "40 * 7",
+      "expected": 280,
+      "source": 300,
+      "baseline": 380
+    },
+    {
+      "id": "interaction-product-2",
+      "question": "24 * 3",
+      "expected": 72,
+      "source": 72,
+      "baseline": 12
+    },
+    {
+      "id": "interaction-product-3",
+      "question": "18 * 5",
+      "expected": 90,
+      "source": 90,
+      "baseline": 18
+    },
+    {
+      "id": "interaction-product-4",
+      "question": "26 * 8",
+      "expected": 208,
+      "source": 208,
+      "baseline": 26
+    },
+    {
+      "id": "interaction-product-5",
+      "question": "16 * 6",
+      "expected": 96,
+      "source": 96,
+      "baseline": 16
+    },
+    {
+      "id": "interaction-product-6",
+      "question": "45 * 7",
+      "expected": 315,
+      "source": 315,
+      "baseline": 355
+    },
+    {
+      "id": "interaction-product-7",
+      "question": "27 * 2",
+      "expected": 54,
+      "source": 54,
+      "baseline": 27
+    },
+    {
+      "id": "interaction-product-8",
+      "question": "33 * 3",
+      "expected": 99,
+      "source": 99,
+      "baseline": 19
+    },
+    {
+      "id": "interaction-product-9",
+      "question": "13 * 9",
+      "expected": 117,
+      "source": 127,
+      "baseline": 12
+    },
+    {
+      "id": "interaction-product-10",
+      "question": "32 * 8",
+      "expected": 256,
+      "source": 256,
+      "baseline": 256
+    },
+    {
+      "id": "interaction-product-11",
+      "question": "28 * 9",
+      "expected": 252,
+      "source": 262,
+      "baseline": 28
+    },
+    {
+      "id": "interaction-product-12",
+      "question": "12 * 5",
+      "expected": 60,
+      "source": 60,
+      "baseline": 12
+    },
+    {
+      "id": "interaction-product-13",
+      "question": "15 * 8",
+      "expected": 120,
+      "source": 120,
+      "baseline": 15
+    },
+    {
+      "id": "interaction-product-14",
+      "question": "13 * 4",
+      "expected": 52,
+      "source": 52,
+      "baseline": 13
+    },
+    {
+      "id": "interaction-product-15",
+      "question": "19 * 9",
+      "expected": 171,
+      "source": 181,
+      "baseline": 19
+    },
+    {
+      "id": "interaction-product-16",
+      "question": "20 * 9",
+      "expected": 180,
+      "source": 180,
+      "baseline": 180
+    },
+    {
+      "id": "interaction-product-17",
+      "question": "42 * 3",
+      "expected": 126,
+      "source": 126,
+      "baseline": 12
+    },
+    {
+      "id": "interaction-product-18",
+      "question": "25 * 9",
+      "expected": 225,
+      "source": 225,
+      "baseline": 25
+    },
+    {
+      "id": "interaction-product-19",
+      "question": "44 * 6",
+      "expected": 264,
+      "source": 264,
+      "baseline": 264
+    },
+    {
+      "id": "interaction-product-20",
+      "question": "46 * 4",
+      "expected": 184,
+      "source": 184,
+      "baseline": 46
+    },
+    {
+      "id": "interaction-product-21",
+      "question": "30 * 8",
+      "expected": 240,
+      "source": 240,
+      "baseline": 240
+    },
+    {
+      "id": "interaction-product-22",
+      "question": "24 * 6",
+      "expected": 144,
+      "source": 144,
+      "baseline": 144
+    },
+    {
+      "id": "interaction-product-23",
+      "question": "20 * 6",
+      "expected": 120,
+      "source": 120,
+      "baseline": 120
+    },
+    {
+      "id": "interaction-product-24",
+      "question": "47 * 9",
+      "expected": 423,
+      "source": 433,
+      "baseline": 47
+    },
+    {
+      "id": "interaction-product-25",
+      "question": "23 * 8",
+      "expected": 184,
+      "source": 184,
+      "baseline": 16
+    },
+    {
+      "id": "interaction-product-26",
+      "question": "45 * 3",
+      "expected": 135,
+      "source": 135,
+      "baseline": 150
+    },
+    {
+      "id": "interaction-product-27",
+      "question": "43 * 2",
+      "expected": 86,
+      "source": 86,
+      "baseline": 43
+    },
+    {
+      "id": "interaction-product-28",
+      "question": "49 * 8",
+      "expected": 392,
+      "source": 402,
+      "baseline": 242
+    },
+    {
+      "id": "interaction-product-29",
+      "question": "12 * 2",
+      "expected": 24,
+      "source": 24,
+      "baseline": 12
+    },
+    {
+      "id": "interaction-product-30",
+      "question": "44 * 8",
+      "expected": 352,
+      "source": 352,
+      "baseline": 44
+    }
+  ],
+  "variants": {
+    "blk.0.ffn_gate.weight": {
+      "model_sha256": "2a35608f30ad4e2d8b26289490bd5855a969c5e74184db185d4e989beb4f64ed",
+      "record_sha256": "6d40d5ff8f9cc93718f157c39d5f18a2ec29a3d6011b5c1da7c517e8c59f4cc6",
+      "size_bytes": 366927712,
+      "format": "gguf",
+      "tensor_count": 291,
+      "scores": {
+        "all": {
+          "total": 120,
+          "source_correct": 99,
+          "baseline_correct": 36,
+          "variant_correct": 36,
+          "net_correct": 0,
+          "source_losses": 66,
+          "recovered": [
+            "interaction-product-26"
+          ],
+          "other_gains": [],
+          "lost": [
+            "interaction-plain-15"
+          ],
+          "wrong_to_wrong": [
+            "interaction-plain-6",
+            "interaction-long-1",
+            "interaction-long-13",
+            "interaction-long-14",
+            "interaction-long-19",
+            "interaction-long-20",
+            "interaction-long-28",
+            "interaction-product-2",
+            "interaction-product-25",
+            "interaction-product-28"
+          ],
+          "changed_answers": 12
+        },
+        "interaction_plain": {
+          "total": 30,
+          "source_correct": 26,
+          "baseline_correct": 8,
+          "variant_correct": 7,
+          "net_correct": -1,
+          "source_losses": 19,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [
+            "interaction-plain-15"
+          ],
+          "wrong_to_wrong": [
+            "interaction-plain-6"
+          ],
+          "changed_answers": 2
+        },
+        "interaction_carry": {
+          "total": 30,
+          "source_correct": 29,
+          "baseline_correct": 18,
+          "variant_correct": 18,
+          "net_correct": 0,
+          "source_losses": 11,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [],
+          "changed_answers": 0
+        },
+        "interaction_long": {
+          "total": 30,
+          "source_correct": 20,
+          "baseline_correct": 4,
+          "variant_correct": 4,
+          "net_correct": 0,
+          "source_losses": 18,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "interaction-long-1",
+            "interaction-long-13",
+            "interaction-long-14",
+            "interaction-long-19",
+            "interaction-long-20",
+            "interaction-long-28"
+          ],
+          "changed_answers": 6
+        },
+        "add": {
+          "total": 90,
+          "source_correct": 75,
+          "baseline_correct": 30,
+          "variant_correct": 29,
+          "net_correct": -1,
+          "source_losses": 48,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [
+            "interaction-plain-15"
+          ],
+          "wrong_to_wrong": [
+            "interaction-plain-6",
+            "interaction-long-1",
+            "interaction-long-13",
+            "interaction-long-14",
+            "interaction-long-19",
+            "interaction-long-20",
+            "interaction-long-28"
+          ],
+          "changed_answers": 8
+        },
+        "multiply": {
+          "total": 30,
+          "source_correct": 24,
+          "baseline_correct": 6,
+          "variant_correct": 7,
+          "net_correct": 1,
+          "source_losses": 18,
+          "recovered": [
+            "interaction-product-26"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "interaction-product-2",
+            "interaction-product-25",
+            "interaction-product-28"
+          ],
+          "changed_answers": 4
+        }
+      },
+      "answers": [
+        67,
+        55,
+        28,
+        18,
+        45,
+        103,
+        92,
+        20,
+        14,
+        107,
+        53,
+        11,
+        43,
+        28,
+        79,
+        37,
+        19,
+        99,
+        197,
+        75,
+        2063,
+        16,
+        23,
+        24,
+        22,
+        15,
+        26,
+        14,
+        5027,
+        17,
+        167,
+        20,
+        183,
+        116,
+        206,
+        115,
+        105,
+        101,
+        182,
+        134,
+        148,
+        135,
+        20,
+        101,
+        151,
+        166,
+        95,
+        114,
+        123,
+        107,
+        147,
+        139,
+        156,
+        156,
+        16,
+        87,
+        134,
+        53,
+        100,
+        25,
+        7620,
+        17003,
+        9015,
+        15059,
+        18600,
+        14570,
+        6471,
+        2761,
+        2775,
+        12860,
+        16089,
+        9253,
+        33081769,
+        11116,
+        12056,
+        7307,
+        8710,
+        13982,
+        23143,
+        18799,
+        5036,
+        10472,
+        16506,
+        18728,
+        14048,
+        7096,
+        15083,
+        11409,
+        12655,
+        16856,
+        380,
+        7,
+        18,
+        26,
+        16,
+        355,
+        27,
+        19,
+        12,
+        256,
+        28,
+        12,
+        15,
+        13,
+        19,
+        180,
+        12,
+        25,
+        264,
+        46,
+        240,
+        144,
+        120,
+        47,
+        164,
+        135,
+        43,
+        49,
+        12,
+        44
+      ],
+      "source_tensor": {
+        "dtype": "F16",
+        "shape": [
+          896,
+          4864
+        ],
+        "nbytes": 8716288
+      },
+      "baseline_tensor": {
+        "dtype": "Q4_0",
+        "shape": [
+          896,
+          4864
+        ],
+        "nbytes": 2451456
+      },
+      "restored_tensor_sha256": "2af0ebd34ac6371f69b445e147631f1f295943f389e9cf1d372ebefb432ffbfc",
+      "baseline_tensor_sha256": "0a394ce00409c353f6149f4db25d5932b26c634cbd752f7f6445f6f9fcb7e905",
+      "tensor_bytes_added": 6264832,
+      "source_to_baseline": {
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213174,
+        "max_absolute_error": 0.0294342041015625,
+        "rmse": 0.0012125640418404232,
+        "relative_l2": 0.09143938674287667
+      }
+    },
+    "blk.11.ffn_gate.weight": {
+      "model_sha256": "22894e865b80e618be513725efafc10fca57a1464ea7d841566ab0b9785948d5",
+      "record_sha256": "0949a086e7d6cff3fe203f153bbec8092b23504805bbbbc31427d33ab5ac66fe",
+      "size_bytes": 366927712,
+      "format": "gguf",
+      "tensor_count": 291,
+      "scores": {
+        "all": {
+          "total": 120,
+          "source_correct": 99,
+          "baseline_correct": 36,
+          "variant_correct": 38,
+          "net_correct": 2,
+          "source_losses": 66,
+          "recovered": [
+            "interaction-plain-28",
+            "interaction-plain-29",
+            "interaction-long-22",
+            "interaction-product-20",
+            "interaction-product-26"
+          ],
+          "other_gains": [],
+          "lost": [
+            "interaction-plain-15",
+            "interaction-carry-20",
+            "interaction-long-11"
+          ],
+          "wrong_to_wrong": [
+            "interaction-plain-9",
+            "interaction-plain-10",
+            "interaction-plain-12",
+            "interaction-long-2",
+            "interaction-long-12",
+            "interaction-long-13",
+            "interaction-long-19",
+            "interaction-long-20",
+            "interaction-product-1",
+            "interaction-product-8"
+          ],
+          "changed_answers": 18
+        },
+        "interaction_plain": {
+          "total": 30,
+          "source_correct": 26,
+          "baseline_correct": 8,
+          "variant_correct": 9,
+          "net_correct": 1,
+          "source_losses": 19,
+          "recovered": [
+            "interaction-plain-28",
+            "interaction-plain-29"
+          ],
+          "other_gains": [],
+          "lost": [
+            "interaction-plain-15"
+          ],
+          "wrong_to_wrong": [
+            "interaction-plain-9",
+            "interaction-plain-10",
+            "interaction-plain-12"
+          ],
+          "changed_answers": 6
+        },
+        "interaction_carry": {
+          "total": 30,
+          "source_correct": 29,
+          "baseline_correct": 18,
+          "variant_correct": 17,
+          "net_correct": -1,
+          "source_losses": 11,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [
+            "interaction-carry-20"
+          ],
+          "wrong_to_wrong": [],
+          "changed_answers": 1
+        },
+        "interaction_long": {
+          "total": 30,
+          "source_correct": 20,
+          "baseline_correct": 4,
+          "variant_correct": 4,
+          "net_correct": 0,
+          "source_losses": 18,
+          "recovered": [
+            "interaction-long-22"
+          ],
+          "other_gains": [],
+          "lost": [
+            "interaction-long-11"
+          ],
+          "wrong_to_wrong": [
+            "interaction-long-2",
+            "interaction-long-12",
+            "interaction-long-13",
+            "interaction-long-19",
+            "interaction-long-20"
+          ],
+          "changed_answers": 7
+        },
+        "add": {
+          "total": 90,
+          "source_correct": 75,
+          "baseline_correct": 30,
+          "variant_correct": 30,
+          "net_correct": 0,
+          "source_losses": 48,
+          "recovered": [
+            "interaction-plain-28",
+            "interaction-plain-29",
+            "interaction-long-22"
+          ],
+          "other_gains": [],
+          "lost": [
+            "interaction-plain-15",
+            "interaction-carry-20",
+            "interaction-long-11"
+          ],
+          "wrong_to_wrong": [
+            "interaction-plain-9",
+            "interaction-plain-10",
+            "interaction-plain-12",
+            "interaction-long-2",
+            "interaction-long-12",
+            "interaction-long-13",
+            "interaction-long-19",
+            "interaction-long-20"
+          ],
+          "changed_answers": 14
+        },
+        "multiply": {
+          "total": 30,
+          "source_correct": 24,
+          "baseline_correct": 6,
+          "variant_correct": 8,
+          "net_correct": 2,
+          "source_losses": 18,
+          "recovered": [
+            "interaction-product-20",
+            "interaction-product-26"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "interaction-product-1",
+            "interaction-product-8"
+          ],
+          "changed_answers": 4
+        }
+      },
+      "answers": [
+        67,
+        55,
+        28,
+        18,
+        45,
+        107,
+        92,
+        20,
+        144,
+        1037,
+        53,
+        17,
+        43,
+        28,
+        79,
+        37,
+        19,
+        99,
+        197,
+        75,
+        2063,
+        16,
+        23,
+        24,
+        22,
+        15,
+        26,
+        26,
+        77,
+        17,
+        167,
+        20,
+        183,
+        116,
+        206,
+        115,
+        105,
+        101,
+        182,
+        134,
+        148,
+        135,
+        20,
+        101,
+        151,
+        166,
+        95,
+        114,
+        123,
+        76,
+        147,
+        139,
+        156,
+        156,
+        16,
+        87,
+        134,
+        53,
+        100,
+        25,
+        5020,
+        17005,
+        9015,
+        15059,
+        18600,
+        14570,
+        6471,
+        2761,
+        2775,
+        12860,
+        16090,
+        9254,
+        33081769,
+        10204,
+        12056,
+        7307,
+        8710,
+        13982,
+        21043,
+        18799,
+        5036,
+        10172,
+        16506,
+        18728,
+        14048,
+        7096,
+        15083,
+        10609,
+        12655,
+        16856,
+        300,
+        12,
+        18,
+        26,
+        16,
+        355,
+        27,
+        100,
+        12,
+        256,
+        28,
+        12,
+        15,
+        13,
+        19,
+        180,
+        12,
+        25,
+        264,
+        184,
+        240,
+        144,
+        120,
+        47,
+        16,
+        135,
+        43,
+        242,
+        12,
+        44
+      ],
+      "source_tensor": {
+        "dtype": "F16",
+        "shape": [
+          896,
+          4864
+        ],
+        "nbytes": 8716288
+      },
+      "baseline_tensor": {
+        "dtype": "Q4_0",
+        "shape": [
+          896,
+          4864
+        ],
+        "nbytes": 2451456
+      },
+      "restored_tensor_sha256": "2cd28fe720c54bf333c80b8d1a1eadb99c794f21782dce0481609e5a1c649b1b",
+      "baseline_tensor_sha256": "1c5b1e5e42047d22585efb3724ef4042ed9fd7fbc1b92b4f6a32cf8a41734a2f",
+      "tensor_bytes_added": 6264832,
+      "source_to_baseline": {
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4215189,
+        "max_absolute_error": 0.037261962890625,
+        "rmse": 0.0014032585183494206,
+        "relative_l2": 0.10588078383191663
+      }
+    }
+  },
+  "pair": {
+    "model_sha256": "115ea143b90fb673bc5f2c0526ede1998de3ae469b1e6939e96338818a4a8ff5",
+    "record_sha256": "b5242702ab5db45df09632cfa2ee747c3a48bb84e8cee3658edc22b619ed950f",
+    "size_bytes": 373192544,
+    "format": "gguf",
+    "tensor_count": 291,
+    "scores": {
+      "all": {
+        "total": 120,
+        "source_correct": 99,
+        "baseline_correct": 36,
+        "variant_correct": 44,
+        "net_correct": 8,
+        "source_losses": 66,
+        "recovered": [
+          "interaction-plain-3",
+          "interaction-plain-23",
+          "interaction-plain-27",
+          "interaction-plain-28",
+          "interaction-plain-29",
+          "interaction-long-22",
+          "interaction-long-27",
+          "interaction-product-26"
+        ],
+        "other_gains": [
+          "interaction-plain-30"
+        ],
+        "lost": [
+          "interaction-plain-15"
+        ],
+        "wrong_to_wrong": [
+          "interaction-plain-6",
+          "interaction-plain-9",
+          "interaction-plain-10",
+          "interaction-plain-12",
+          "interaction-plain-21",
+          "interaction-long-1",
+          "interaction-long-2",
+          "interaction-long-12",
+          "interaction-long-13",
+          "interaction-long-14",
+          "interaction-long-19",
+          "interaction-long-20",
+          "interaction-long-28",
+          "interaction-product-1",
+          "interaction-product-2",
+          "interaction-product-8",
+          "interaction-product-25",
+          "interaction-product-28"
+        ],
+        "changed_answers": 28
+      },
+      "interaction_plain": {
+        "total": 30,
+        "source_correct": 26,
+        "baseline_correct": 8,
+        "variant_correct": 13,
+        "net_correct": 5,
+        "source_losses": 19,
+        "recovered": [
+          "interaction-plain-3",
+          "interaction-plain-23",
+          "interaction-plain-27",
+          "interaction-plain-28",
+          "interaction-plain-29"
+        ],
+        "other_gains": [
+          "interaction-plain-30"
+        ],
+        "lost": [
+          "interaction-plain-15"
+        ],
+        "wrong_to_wrong": [
+          "interaction-plain-6",
+          "interaction-plain-9",
+          "interaction-plain-10",
+          "interaction-plain-12",
+          "interaction-plain-21"
+        ],
+        "changed_answers": 12
+      },
+      "interaction_carry": {
+        "total": 30,
+        "source_correct": 29,
+        "baseline_correct": 18,
+        "variant_correct": 18,
+        "net_correct": 0,
+        "source_losses": 11,
+        "recovered": [],
+        "other_gains": [],
+        "lost": [],
+        "wrong_to_wrong": [],
+        "changed_answers": 0
+      },
+      "interaction_long": {
+        "total": 30,
+        "source_correct": 20,
+        "baseline_correct": 4,
+        "variant_correct": 6,
+        "net_correct": 2,
+        "source_losses": 18,
+        "recovered": [
+          "interaction-long-22",
+          "interaction-long-27"
+        ],
+        "other_gains": [],
+        "lost": [],
+        "wrong_to_wrong": [
+          "interaction-long-1",
+          "interaction-long-2",
+          "interaction-long-12",
+          "interaction-long-13",
+          "interaction-long-14",
+          "interaction-long-19",
+          "interaction-long-20",
+          "interaction-long-28"
+        ],
+        "changed_answers": 10
+      },
+      "add": {
+        "total": 90,
+        "source_correct": 75,
+        "baseline_correct": 30,
+        "variant_correct": 37,
+        "net_correct": 7,
+        "source_losses": 48,
+        "recovered": [
+          "interaction-plain-3",
+          "interaction-plain-23",
+          "interaction-plain-27",
+          "interaction-plain-28",
+          "interaction-plain-29",
+          "interaction-long-22",
+          "interaction-long-27"
+        ],
+        "other_gains": [
+          "interaction-plain-30"
+        ],
+        "lost": [
+          "interaction-plain-15"
+        ],
+        "wrong_to_wrong": [
+          "interaction-plain-6",
+          "interaction-plain-9",
+          "interaction-plain-10",
+          "interaction-plain-12",
+          "interaction-plain-21",
+          "interaction-long-1",
+          "interaction-long-2",
+          "interaction-long-12",
+          "interaction-long-13",
+          "interaction-long-14",
+          "interaction-long-19",
+          "interaction-long-20",
+          "interaction-long-28"
+        ],
+        "changed_answers": 22
+      },
+      "multiply": {
+        "total": 30,
+        "source_correct": 24,
+        "baseline_correct": 6,
+        "variant_correct": 7,
+        "net_correct": 1,
+        "source_losses": 18,
+        "recovered": [
+          "interaction-product-26"
+        ],
+        "other_gains": [],
+        "lost": [],
+        "wrong_to_wrong": [
+          "interaction-product-1",
+          "interaction-product-2",
+          "interaction-product-8",
+          "interaction-product-25",
+          "interaction-product-28"
+        ],
+        "changed_answers": 6
+      }
+    },
+    "answers": [
+      67,
+      55,
+      49,
+      18,
+      45,
+      103,
+      92,
+      20,
+      144,
+      1037,
+      53,
+      17,
+      43,
+      28,
+      79,
+      37,
+      19,
+      99,
+      197,
+      75,
+      26,
+      16,
+      37,
+      24,
+      22,
+      15,
+      47,
+      26,
+      77,
+      79,
+      167,
+      20,
+      183,
+      116,
+      206,
+      115,
+      105,
+      101,
+      182,
+      134,
+      148,
+      135,
+      20,
+      101,
+      151,
+      166,
+      95,
+      114,
+      123,
+      107,
+      147,
+      139,
+      156,
+      156,
+      16,
+      87,
+      134,
+      53,
+      100,
+      25,
+      7620,
+      17005,
+      9015,
+      15059,
+      18600,
+      14570,
+      6471,
+      2761,
+      2775,
+      12860,
+      16089,
+      9254,
+      33081769,
+      11116,
+      12056,
+      7307,
+      8710,
+      13982,
+      5003,
+      18799,
+      5036,
+      10172,
+      16506,
+      18728,
+      14048,
+      7096,
+      15081,
+      11409,
+      12655,
+      16856,
+      360,
+      7,
+      18,
+      26,
+      16,
+      355,
+      27,
+      100,
+      12,
+      256,
+      28,
+      12,
+      15,
+      13,
+      19,
+      180,
+      12,
+      25,
+      264,
+      46,
+      240,
+      144,
+      120,
+      47,
+      164,
+      135,
+      43,
+      49,
+      12,
+      44
+    ],
+    "tensors": [
+      "blk.0.ffn_gate.weight",
+      "blk.11.ffn_gate.weight"
+    ],
+    "repeat": {
+      "record_sha256": "b5242702ab5db45df09632cfa2ee747c3a48bb84e8cee3658edc22b619ed950f",
+      "answers_match": true
+    },
+    "tensor_bytes_added": 12529664,
+    "interactions": {
+      "all": {
+        "interaction_correct": 6,
+        "vs_best_single": 6,
+        "shared_single_gains": [
+          "interaction-product-26"
+        ],
+        "retained_single_gains": [
+          "interaction-plain-28",
+          "interaction-plain-29",
+          "interaction-long-22",
+          "interaction-product-26"
+        ],
+        "lost_single_gains": [
+          "interaction-product-20"
+        ],
+        "pair_only_gains": [
+          "interaction-plain-3",
+          "interaction-plain-23",
+          "interaction-plain-27",
+          "interaction-plain-30",
+          "interaction-long-27"
+        ],
+        "shared_single_losses": [
+          "interaction-plain-15"
+        ],
+        "avoided_single_losses": [
+          "interaction-carry-20",
+          "interaction-long-11"
+        ],
+        "pair_only_losses": []
+      },
+      "interaction_plain": {
+        "interaction_correct": 5,
+        "vs_best_single": 4,
+        "shared_single_gains": [],
+        "retained_single_gains": [
+          "interaction-plain-28",
+          "interaction-plain-29"
+        ],
+        "lost_single_gains": [],
+        "pair_only_gains": [
+          "interaction-plain-3",
+          "interaction-plain-23",
+          "interaction-plain-27",
+          "interaction-plain-30"
+        ],
+        "shared_single_losses": [
+          "interaction-plain-15"
+        ],
+        "avoided_single_losses": [],
+        "pair_only_losses": []
+      },
+      "interaction_carry": {
+        "interaction_correct": 1,
+        "vs_best_single": 0,
+        "shared_single_gains": [],
+        "retained_single_gains": [],
+        "lost_single_gains": [],
+        "pair_only_gains": [],
+        "shared_single_losses": [],
+        "avoided_single_losses": [
+          "interaction-carry-20"
+        ],
+        "pair_only_losses": []
+      },
+      "interaction_long": {
+        "interaction_correct": 2,
+        "vs_best_single": 2,
+        "shared_single_gains": [],
+        "retained_single_gains": [
+          "interaction-long-22"
+        ],
+        "lost_single_gains": [],
+        "pair_only_gains": [
+          "interaction-long-27"
+        ],
+        "shared_single_losses": [],
+        "avoided_single_losses": [
+          "interaction-long-11"
+        ],
+        "pair_only_losses": []
+      },
+      "add": {
+        "interaction_correct": 8,
+        "vs_best_single": 7,
+        "shared_single_gains": [],
+        "retained_single_gains": [
+          "interaction-plain-28",
+          "interaction-plain-29",
+          "interaction-long-22"
+        ],
+        "lost_single_gains": [],
+        "pair_only_gains": [
+          "interaction-plain-3",
+          "interaction-plain-23",
+          "interaction-plain-27",
+          "interaction-plain-30",
+          "interaction-long-27"
+        ],
+        "shared_single_losses": [
+          "interaction-plain-15"
+        ],
+        "avoided_single_losses": [
+          "interaction-carry-20",
+          "interaction-long-11"
+        ],
+        "pair_only_losses": []
+      },
+      "multiply": {
+        "interaction_correct": -2,
+        "vs_best_single": -1,
+        "shared_single_gains": [
+          "interaction-product-26"
+        ],
+        "retained_single_gains": [
+          "interaction-product-26"
+        ],
+        "lost_single_gains": [
+          "interaction-product-20"
+        ],
+        "pair_only_gains": [],
+        "shared_single_losses": [],
+        "avoided_single_losses": [],
+        "pair_only_losses": []
+      }
+    }
+  },
+  "analysis_status": "complete",
+  "decision": {
+    "exit_code": 0,
+    "reasons": [
+      "isolated_restorations"
+    ]
+  },
+  "processing_bytes_read": 5490525801
+}

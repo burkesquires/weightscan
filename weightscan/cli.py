@@ -402,8 +402,9 @@ def _audit_math_command(args):
             raise ValueError("Model changed during hashing")
         if args.template:
             protocol = (dict.fromkeys(("runtime", "prompt_template", "decoding", "tools"), "")
-                        if args.expanded or args.controls or args.holdout else None)
-            suite = (arithmetic.HOLDOUT_SUITE if args.holdout else
+                        if args.expanded or args.controls or args.holdout or args.interaction else None)
+            suite = (arithmetic.INTERACTION_SUITE if args.interaction else
+                     arithmetic.HOLDOUT_SUITE if args.holdout else
                      arithmetic.CONTROL_SUITE if args.controls else arithmetic.SUITE)
             print(json.dumps(arithmetic.template(digest, protocol, suite=suite), indent=2))
             return 0
@@ -475,6 +476,7 @@ def main(argv=None):
     suites.add_argument("--expanded", action="store_true", help="with --template, create 60 paired questions and protocol fields")
     suites.add_argument("--controls", action="store_true", help="with --template, create 60 paired questions plus 30 easier controls")
     suites.add_argument("--holdout", action="store_true", help="with --template, create 60 separate addition and multiplication questions")
+    suites.add_argument("--interaction", action="store_true", help="with --template, create 120 interaction validation questions")
     compare = sub.add_parser("compare-math", help="compare checkpoint tensors and paired arithmetic outcomes")
     compare.add_argument("before", type=Path, help="baseline checkpoint")
     compare.add_argument("after", type=Path, help="candidate checkpoint")
@@ -515,7 +517,7 @@ def main(argv=None):
     if args.command == "compare-math":
         return _compare_math_command(args)
     if args.command == "audit-math":
-        if (args.expanded or args.controls or args.holdout) and not args.template:
+        if (args.expanded or args.controls or args.holdout or args.interaction) and not args.template:
             audit.error("suite selection applies only to --template")
         if (args.template and args.record) or (not args.template and not args.record):
             audit.error("supply either a completed record or --template")

@@ -24,6 +24,8 @@ For example, FP16 and Q8_0 answered 36 + 59 correctly with 95. Q4_0 returned 185
 
 The [sensitivity map](sensitivity/README.md) extends these controls to 44 matrices. It includes the 30 easier questions and checks the two leading gates on 60 fresh problems.
 
+The [interaction study](interaction/README.md) restores both leading gates together and checks their combined effect on 120 additional questions.
+
 I kept one matrix at FP16 in each of two additional conversions. Weightscan checked both controls against the full Q4_0 copy. In each pair, 290 tensors matched byte for byte, the reported metadata matched and only the named matrix changed storage.
 
 | Matrix retained at FP16 | Why it was selected | Answers changed from Q4_0 | Recovered correct answers |

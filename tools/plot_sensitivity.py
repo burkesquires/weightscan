@@ -13,7 +13,71 @@ COLORS = {-4: "#8b2d19", -3: "#ad4120", -2: "#de7542", -1: "#ffcfab",
           0: "#ecf0f3", 1: "#b5e5dc", 2: "#49b3a3", 3: "#076d64"}
 
 
+def draw_pair(report, output):
+    """Display only questions where at least one intervention changed correctness."""
+    targets = ["blk.0.ffn_gate.weight", "blk.11.ffn_gate.weight"]
+    if report["analysis_status"] != "complete" or report["pair"]["tensors"] != targets:
+        raise ValueError("Expected the verified Qwen gate 0 and gate 11 pair")
+    cases = report["cases"]
+    pair = report["pair"]
+    trials = [report["variants"][k] for k in targets] + [pair]
+    answers = [[c["baseline"] for c in cases]] + [v["answers"] for v in trials]
+    expected = [c["expected"] for c in cases]
+    totals = [sum(x == y for x, y in zip(column, expected)) for column in answers]
+    changes = [i for i, y in enumerate(expected) if len({v[i] == y for v in answers}) > 1]
+    height = 344 + 38 * len(changes)
+    fig = Figure(figsize=(11.2, height / 100), dpi=150)
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 1120), ylim=(height, 0))
+    ax.set_axis_off()
+    green = "#076d64"
+
+    def text(x, y, label, size=10, color=INK, bold=False, center=False):
+        ax.text(x, y, label, fontsize=size, color=color, weight="bold" if bold else "normal",
+                ha="center" if center else "left", va="center", fontfamily="DejaVu Sans")
+
+    text(42, 37, "QWEN2.5  0.5B INSTRUCT     /     Q4_0  +  FP16 FEED-FORWARD GATES", 10, green, True)
+    text(42, 83, "What changed when both gates were restored?", 21, bold=True)
+    text(42, 127, f"Correct answers on {len(cases)} questions.  The table shows the {len(changes)} questions "
+         "where correctness changed across the four runs.", 11, MUTED)
+    xs = (355, 510, 665, 820)
+    text(42, 194, "Question", 11, bold=True)
+    text(247, 194, "Answer", 10, MUTED, True, True)
+    for x, label, n in zip(xs, ("Baseline", "Gate 0", "Gate 11", "Both gates"), totals):
+        text(x, 173, label, 10, MUTED, True, True)
+        text(x, 205, f"{n}/{len(cases)}", 14, green if x == xs[-1] else INK, True, True)
+    text(919, 194, "Combined result", 10, MUTED, True)
+    ax.plot([42, 1078], [231, 231], color="#cedbe1", lw=1)
+    effects = pair["interactions"]["all"]
+    for j, i in enumerate(changes):
+        y = 259 + j * 38
+        c, target = cases[i], expected[i]
+        text(42, y, c["question"].replace("*", "×"), 11, bold=True)
+        text(247, y, f"{target}", 10, MUTED, center=True)
+        for x, column in zip(xs, answers):
+            correct = column[i] == target
+            ax.add_patch(FancyBboxPatch((x-73, y-16), 146, 32, boxstyle="round,pad=0,rounding_size=4",
+                                        facecolor=green if correct else "#edf1f4", edgecolor="none"))
+            text(x, y, f"{column[i]}", 11, "white" if correct else MUTED, correct, True)
+        if c["id"] in effects["pair_only_gains"]:
+            label, color = "Pair only", green
+        elif c["id"] in effects["lost_single_gains"]:
+            label, color = "Gain lost", "#983a16"
+        elif c["baseline"] == target and pair["answers"][i] != target:
+            label, color = "Baseline loss", "#983a16"
+        elif c["baseline"] == target:
+            label, color = "Baseline kept", MUTED
+        else:
+            label, color = "Gain kept", INK
+        text(919, y, label, 10, color, True)
+    ax.plot([42, 1078], [height-64, height-64], color="#cedbe1", lw=1)
+    text(42, height-32, "Green cells are correct.  Gray cells show wrong answers.  "
+         "“Pair only” means the baseline and both single-gate runs missed it.", 10, MUTED)
+    fig.savefig(output, facecolor="white")
+
+
 def draw(report, output):
+    if report.get("schema_version") == "weightscan-interaction-1":
+        return draw_pair(report, output)
     rows = report["variants"]
     if report["suite"] != "arithmetic-90-v1" or report["analysis_status"] != "complete":
         raise ValueError("Expected a completed 90-question Qwen map")

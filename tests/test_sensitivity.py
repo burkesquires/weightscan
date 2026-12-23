@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from tests.test_regressions import info, write_gguf, write_st
-from weightscan.arithmetic import CONTROL_SUITE, HOLDOUT_SUITE, SUITE, SUITES, template
+from weightscan.arithmetic import CONTROL_SUITE, HOLDOUT_SUITE, INTERACTION_SUITE, SUITE, SUITES, template
 from weightscan.cli import main
 
 
@@ -193,3 +193,102 @@ class SensitivityTests(unittest.TestCase):
         self.assertEqual(scores["multiply"]["total"], 20)
         self.assertNotIn("sqrt", scores)
         self.assertEqual(scores["all"]["source_losses"], 0)
+
+    def test_interaction_dispatch_and_fixed_strata(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(main(["audit-math", str(self.x), "--template", "--interaction"]), 0)
+        run = json.loads(out.getvalue())
+        self.assertEqual(run["suite"], INTERACTION_SUITE)
+        self.assertEqual(len(run["cases"]), 120)
+        seen = {(op, tuple(sorted(args))) for suite, cases in SUITES.items() if suite != INTERACTION_SUITE
+                for _, op, args in cases}
+        groups = {}
+        for c in run["cases"]:
+            group = c["id"].split("-")[1]
+            groups[group] = groups.get(group, 0) + 1
+            a, b = c["operands"]
+            key = (c["operation"], tuple(sorted([a, b])))
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            if group == "product":
+                self.assertEqual((c["operation"], len(str(a)), len(str(b))), ("multiply", 2, 1))
+            else:
+                n = 4 if group == "long" else 2
+                self.assertEqual((c["operation"], len(str(a)), len(str(b))), ("add", n, n))
+                carried = any(int(x) + int(y) >= 10 for x, y in zip(str(a), str(b)))
+                self.assertEqual(carried, group != "plain")
+        self.assertEqual(groups, {"plain": 30, "carry": 30, "long": 30, "product": 30})
+
+    def test_pair_tracks_overlap_new_gains_and_interference_by_id(self):
+        # Add a third tensor so the joint trial differs from the original source.
+        for model, data, misses in (
+                (self.source, (1, 2, 5), []), (self.baseline, (3, 4, 6), [1, 2, 3, 4]),
+                (self.x, (1, 4, 6), [3, 4, 5, 6]), (self.y, (3, 2, 6), [2, 4, 5]),
+                (self.root / "joint", (1, 2, 6), [3, 6, 7])):
+            write_st(model, {"x": info(), "y": info(offsets=[4, 8]), "z": info(offsets=[8, 12])},
+                     struct.pack("<fff", *data))
+            self.record(model, {("add" if i == 1 else f"add-{i}"): 0 for i in misses},
+                        reverse=model.name == "joint")
+        args = ("--pair", self.root / "joint", self.root / "joint.json")
+        report = self.invoke(self.x, self.y, extra=args)
+        self.assertEqual(report["schema_version"], "weightscan-interaction-1")
+        joint = report["pair"]
+        self.assertEqual(joint["tensors"], ["x", "y"])
+        self.assertIsNone(joint["repeat"])
+        self.assertEqual(joint["scores"]["all"]["net_correct"], 1)
+        effects = joint["interactions"]["all"]
+        self.assertEqual(effects["interaction_correct"], 0)
+        self.assertEqual(effects["vs_best_single"], 0)
+        self.assertEqual(effects["shared_single_gains"], ["add"])
+        self.assertEqual(effects["retained_single_gains"], ["add", "add-2"])
+        self.assertEqual(effects["lost_single_gains"], ["add-3"])
+        self.assertEqual(effects["pair_only_gains"], ["add-4"])
+        self.assertEqual(effects["shared_single_losses"], ["add-5"])
+        self.assertEqual(effects["avoided_single_losses"], ["add-5"])
+        self.assertEqual(effects["pair_only_losses"], ["add-7"])
+        self.assertEqual(joint["interactions"]["original"], effects)
+        self.assertEqual(joint, self.invoke(self.y, self.x, extra=args)["pair"])
+        self.assertIn("Both together", self.invoke(self.x, self.y, extra=args, human=True))
+        self.invoke(self.x, self.y, extra=("--pair", self.source, self.source.with_suffix(".json")), fail=True)
+
+    def test_pair_rejects_missing_duplicate_mismatched_or_modified_targets(self):
+        def pair(model):
+            return ("--pair", model, model.with_suffix(".json"))
+
+        a = pair(self.source)
+        self.invoke(self.x, extra=a, fail=True)
+        self.invoke(self.x, self.y, self.x, extra=a, fail=True)
+        self.invoke(self.x, self.x, extra=a, fail=True)
+        self.invoke(self.x, self.y, extra=pair(self.x), fail=True)
+        self.invoke(self.x, self.y, extra=("--pair", self.source, self.y.with_suffix(".json")), fail=True)
+        for bad in (self.model("changed", 1, 9), self.model("metadata", 1, 2, {"key": "value"})):
+            self.record(bad)
+            self.invoke(self.x, self.y, extra=pair(bad), fail=True)
+        # A third file with a different record of the same bytes can be unstable.
+        repeat = self.root / "independent.json"
+        source_run = self.source.with_suffix(".json")
+        repeat.write_bytes(source_run.read_bytes())
+        repeat_args = ("--pair-repeat-run", repeat)
+        self.invoke(self.x, self.y, extra=repeat_args, fail=True)
+        self.assertTrue(self.invoke(self.x, self.y, extra=a + repeat_args)["pair"]["repeat"]["answers_match"])
+        run = json.loads(repeat.read_text())
+        run["cases"][2]["answer"] += 1
+        repeat.write_text(json.dumps(run))
+        self.invoke(self.x, self.y, extra=a + repeat_args, fail=True)
+        self.invoke(self.x, self.y, extra=a + ("--pair-repeat-run", self.x.with_suffix(".json")), fail=True)
+
+    def test_interaction_sign_distinguishes_overlap_from_new_gains(self):
+        self.record(self.source)
+        self.record(self.baseline, {"add": 0})
+        args = ("--pair", self.source, self.source.with_suffix(".json"))
+        for misses, contrast, difference in (({}, -1, 0), ({"add": 0}, 1, 1)):
+            for single in (self.x, self.y):
+                self.record(single, misses)
+            report = self.invoke(self.x, self.y, extra=args)
+            effects = report["pair"]["interactions"]
+            self.assertEqual(effects["all"]["interaction_correct"], contrast)
+            self.assertEqual(effects["add"]["vs_best_single"], difference)
+            self.assertEqual(effects["easy"]["interaction_correct"], 0)
+        # Even a late budget failure must discard otherwise valid single results.
+        self.invoke(self.x, self.y, extra=args + ("--max-bytes", report["processing_bytes_read"] - 1), fail=True)
