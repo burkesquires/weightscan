@@ -106,7 +106,7 @@ input { margin:0; height:1.1em; width:1.1em; accent-color:var(--green) }
   .source { left:6vw; bottom:1.5em; font-size:13px; right:6vw }
   .cover { display:flex; flex-direction:column; justify-content:space-between }
   .cover > div { width:100%; padding:1.6em 7vw 1.75em }
-  .cover img { height:clamp(210px,33svh,380px); object-fit:contain; background:#85e8be; flex-grow:1 }
+  .cover img { height:clamp(210px,33svh,380px); object-fit:contain; background:#7cefc0; flex-grow:1 }
   h1 { font-size:clamp(42px,10.5vw,59px); margin:.36em 0 }
   h2 { font-size:clamp(30px,6vw,38px) }
   #begin { margin-top:1.2em; font-size:1em }
@@ -143,7 +143,7 @@ input { margin:0; height:1.1em; width:1.1em; accent-color:var(--green) }
   section:last-child { break-after:auto }
   .cover, .cover[hidden] { display:grid; grid-template-columns:55% 45%; padding:0; gap:0 }
   .cover > div { padding:1.95em }
-  .cover img { object-fit:contain; background:#87e8bf }
+  .cover img { object-fit:contain; background:#7cefc0 }
   h1 { font-size:2.48em }
   h2 { font-size:1.89em }
   .source { left:75px; right:75px; bottom:48px; font-size:21px }

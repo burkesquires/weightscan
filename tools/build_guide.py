@@ -1,5 +1,6 @@
 """Build the GitHub Pages lesson from the same checked evidence as the README."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from shutil import copyfile
@@ -69,6 +70,10 @@ def build(output):
         if html.count(token) != 1:
             raise ValueError(f"Missing or repeated template field {token}")
         html = html.replace(token, value)
+    # Keep stable download paths while refreshing cached covers and handouts.
+    edition = hashlib.sha256(html.encode("utf-8"))
+    edition.update((TEMPLATE / "calculator.jpg").read_bytes())
+    html = html.replace("@@edition@@", edition.hexdigest()[:12])
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(html, encoding="utf-8")
     copyfile(TEMPLATE / "calculator.jpg", output / "calculator.jpg")
