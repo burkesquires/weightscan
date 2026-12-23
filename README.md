@@ -1,177 +1,139 @@
-# weightscan
+# Weightscan
 
-[![CI](https://github.com/burkesquires/weightscan/actions/workflows/ci.yml/badge.svg)](https://github.com/burkesquires/weightscan/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
+Offline integrity verification and experimental inspection of **safetensors and GGUF model artifacts**. Weightscan validates file structure, hashes files and tensors, reports exact checkpoint differences, and searches selected byte layouts for recognizable headers. The CLI works offline without running a model. An optional research script runs a local GGUF to collect arithmetic records.
 
-Statistical steganalysis for `safetensors` and `GGUF` model weight files —
-the formats `ollama pull` and most current Hugging Face downloads actually use.
-
-`picklescan` and `modelscan` check whether a model file can execute code on
-load (a real risk for pickle-based `.bin`/`.pt`/`.ckpt` files). Safetensors and
-GGUF are pure data by design — there's no deserialization step to exploit, so
-those tools have nothing to check. That doesn't mean the file is above
-suspicion, though: research (["EvilModel"](https://arxiv.org/abs/2107.08590))
-has shown you can hide an arbitrary payload — malware, an archive, anything —
-inside a neural network's weights by overwriting the low-order bits of the
-floating-point values, with negligible effect on the model's behavior. Nobody
-was checking for *that*. This tool checks for that.
-
-## What it actually checks
-
-```
-weightscan scan model.safetensors
-weightscan scan model.gguf --verbose
-weightscan scan candidate.safetensors --reference known_good.safetensors
-weightscan diff known_good.safetensors candidate.safetensors
-```
-
-Three independent checks, run per tensor:
-
-1. **Magic-byte scan.** Reconstructs the byte stream formed by the lowest byte
-   of every element (the layout a whole-byte LSB-substitution payload would
-   use) and searches both that and the raw tensor bytes for known
-   file-format signatures (PE, ELF, Mach-O, ZIP, GZIP, BZIP2, 7-Zip, RAR,
-   PDF, shebang lines). Cheap, and — after the false-positive fixes below —
-   essentially silent on real weights. Catches an undisguised payload
-   directly. **Trivially defeated** by anyone who compresses or encrypts the
-   payload before embedding it, since that removes the recognizable header.
-
-2. **Quantized-histogram anomaly** (int8/uint8 tensors only). A real
-   quantized weight tensor has a peaked value histogram — it's a discretized,
-   roughly Gaussian, zero-centered distribution, not a uniform spread across
-   0–255. Substituted or encrypted payload bytes *are* close to uniform. This
-   is a legitimate, defensible signal specifically because "peaked vs. flat"
-   is a real, checkable difference in what the tensor is supposed to contain.
-
-3. **Reference diff** (`--reference` / `diff`, requires a trusted copy). By
-   far the strongest check here, and the one to reach for if you can. The
-   attack in question — overwrite low mantissa bits, leave sign+exponent
-   alone — has a specific signature when compared byte-plane-by-byte against
-   a known-good copy of the *same* checkpoint: the low byte(s) differ in
-   nearly every element, while the top byte (sign + exponent, i.e. the
-   value's actual magnitude) is untouched. A legitimately different
-   checkpoint (retrained, fine-tuned, re-quantized) changes the *value*,
-   which moves the exponent too — it doesn't leave the top byte bit-for-bit
-   identical across the whole tensor while rewriting only the bottom one.
-   If you can get a hash-verified reference (e.g. from the official Hugging
-   Face repo) for the exact checkpoint you're auditing, use it.
-
-## What doesn't work, and why it's still in the code
-
-An earlier version of this tool had a fourth detector: measure how many
-low-order mantissa bits "look random" (a bit-depth curve), on the theory that
-real trained weights carry genuine information through most of their
-mantissa, so an attacker overwriting *more* bits than natural rounding noise
-would extend the "looks random" region deeper than expected.
-
-That's wrong, and testing it against synthetic data caught the error before
-this shipped: a clean float32 tensor and one with its two lowest bytes per
-element replaced by `os.urandom` produce **near-identical entropy curves**
-through at least 20 of a float32's 23 mantissa bits (see
-`tests/test_detection.py::test_bit_depth_curve_does_not_discriminate_unquantized_floats`,
-which asserts this and will fail loudly if that ever stops being true). The
-reason: representing any continuously-varying real number in IEEE-754 binary
-makes almost the entire mantissa look statistically uniform, as a property of
-the number format itself — not because training left it that way. There is
-no "natural noise floor" to compare against without a reference file.
-
-`bit_depth_curve()` is still in `analysis.py` and the `--verbose` output
-still prints it, deliberately, as a documented negative result rather than a
-deleted dead end. It never sets a tensor's `suspicious` flag.
-
-## False positives — the part worth reading before trusting a clean scan
-
-Short magic numbers collide with chance byte patterns constantly once you're
-scanning real-model-sized tensors. This was caught empirically, not assumed:
-a plain Gaussian-noise 100MB tensor tripped GZIP's 2-byte magic five times
-before any confirmation logic existed, and Mach-O/Java's 4-byte
-`0xCAFEBABE` fired once by chance at 100MB scale even with a 2-byte magic
-excluded. A 1GB tensor still tripped BZIP2's weaker 4-byte confirmation once.
-Each of those is now fixed with a signature-appropriate secondary check
-(gzip's header byte-8 flag-and-method bytes, bzip2's full 10-byte
-"pi-magic" preamble, a generic "look for the zero/repeated bytes real
-headers have and random noise doesn't" check for everything else ≤4 bytes)
-and reverified clean at 100MB and 1GB. Longer or rarer models could still
-turn up a stray hit; if `weightscan` flags something, look at the actual
-offset and surrounding bytes yourself before concluding anything; it isn't
-a court verdict, it's a "worth a look."
-
-## What this cannot tell you, at all
-
-- **A trained-in behavioral backdoor** (a model fine-tuned to behave
-  normally except on a specific trigger). Nothing here inspects behavior;
-  that requires red-teaming/fuzzing across inputs, or mechanistic
-  interpretability work looking for anomalous features/circuits — both
-  active research areas, neither of them a file scan.
-- **A payload the attacker compressed or encrypted** before embedding. The
-  magic-byte scan only catches undisguised headers; a competent attacker
-  defeats it trivially. The quantized-histogram and reference-diff checks
-  don't care about the payload's content, so they're more robust to this,
-  but reference-diff still needs you to actually have a trusted reference.
-- **Whether the *training data or organization* behind a model is
-  trustworthy.** That's a supply-chain/provenance question, not something
-  visible in the weights at all.
-- **Pickle-based files** (`.bin`, `.pt`, `.ckpt`). Use `picklescan` or
-  Protect AI's `modelscan` for those — this tool intentionally doesn't
-  duplicate that work.
-
-A clean `weightscan` result means: no undisguised payload signature, no
-implausibly-flat quantized tensor, and (with `--reference`) no
-magnitude-preserving low-byte substitution versus your trusted copy. It does
-not mean the model is safe to run.
-
-## Building your own noise-floor baseline
-
-There isn't one to build, on purpose — see "What doesn't work" above. An
-earlier design of this tool had a `weightscan baseline` corpus-builder
-command for exactly that; it's gone, because the thing it would have
-measured turned out not to be a real signal. If you want to extend this
-project, a `--reference` corpus check across *many* known-good checkpoints
-of the same architecture/quantization (rather than one file) is a more
-promising direction than reviving the per-file noise floor.
+Version 0.2.0 is alpha software. A completed scan with no indicators **does not establish safety**, absence of hidden data, or publisher authenticity. Hidden data, unsafe deserialization, and trained behavioral backdoors are different threats. Weightscan can check externally recorded arithmetic. It cannot infer how a model reasoned from a weight file or inspect pickle formats.
 
 ## Install
 
-```
-git clone https://github.com/burkesquires/weightscan.git
-cd weightscan
-pip install -e .
-weightscan scan model.safetensors
-```
+Python 3.9+ and NumPy are required. From this repository:
 
-Only dependency is `numpy`. Nothing here executes anything from the file
-being scanned — it only ever reads bytes.
-
-## Tests
-
-```
-python3 tests/test_detection.py     # or: pytest tests/
+```sh
+python -m pip install .
+weightscan --version
 ```
 
-Builds synthetic clean/poisoned fixtures on the fly (see
-`tests/make_fixtures.py`) and asserts the tool actually distinguishes them —
-including the negative-result test for the bit-depth curve. Also see the
-scale checks referenced above (100MB/1GB synthetic tensors) for the
-false-positive-rate verification; those aren't checked in as fixtures
-because of their size, but the exact commands are in this README's git
-history / can be regenerated from the snippet in "False positives" above.
-CI (`.github/workflows/ci.yml`) runs the test suite plus a CLI smoke test on
-every push, across Python 3.9–3.12.
+Development tools are available through `python -m pip install '.[dev]'`.
 
-## Contributing
+## Inspect and compare
 
-Issues and PRs welcome, especially: real-world false positives/negatives
-against actual downloaded models (the synthetic fixtures are a start, not a
-substitute for testing against real checkpoints), GGUF K-quant support for
-the histogram detector (currently only plain int8/uint8 tensors are
-checked), and anyone who wants to take a real run at the "corpus of
-known-good checkpoints" idea mentioned above. If you're proposing a new
-detector, please include a test that would have caught the previous
-detector's failure mode (see the bit-depth curve section) — the standard
-here is "does this survive an adversarial synthetic test," not "does this
-sound plausible."
+```sh
+weightscan scan model.safetensors --json
+weightscan scan model.gguf --verbose
+weightscan diff approved.gguf candidate.gguf --json
+weightscan scan candidate.safetensors --expected-sha256 YOUR_TRUSTED_64_HEX_DIGEST
+```
 
-## License
+`diff` and `scan --reference` use **exact file integrity** by default. Any file-byte difference is a policy violation, even if the tensor bytes are unchanged. Added, removed, renamed, reshaped, retyped and byte-modified tensors are reported separately. Packed GGUF tensors support exact raw comparison without decoding their quantized values.
 
-MIT — see [LICENSE](LICENSE).
+Use `--integrity-policy tensors` to permit container reserialization and metadata changes while requiring identical tensor names, dtypes, shapes, lengths and bytes. Metadata equality and file hashes remain visible. This policy deliberately excludes GGUF padding and other non-tensor bytes. `--exploratory` reports reference differences without failing policy on those differences; configured suspicious indicators still return 1. A supplied expected SHA-256 remains an exact requirement.
+
+Obtain reference files and expected digests through a trusted channel. Computing a hash of an untrusted download identifies those bytes; it does not authenticate their publisher.
+
+## Audit recorded arithmetic
+
+A calculator can return the correct number for a different expression. Both `512 × 252` and `504 × 256` give `129024`. The experimental `audit-math` command checks the recorded inputs, arithmetic and final answer separately. It also compares the local file's SHA-256 with the digest in the run record.
+
+```sh
+# Run a synthetic example from the repository without downloading a model
+python tools/demo_arithmetic.py
+
+# Create a blank six-question record for a specific model
+weightscan audit-math model.gguf --template > run.json
+
+# Fill in observed answers and any recorded equations or calculator calls first
+weightscan audit-math model.gguf run.json
+weightscan audit-math model.gguf run.json --require-calculator --json
+```
+
+An answer alone leaves its method unknown. Weightscan checks what the record says and cannot establish that a particular model or tool ran. Use [the arithmetic audit guide](docs/ARITHMETIC.md) for the input format, examples, supported derivations and limits.
+
+## Compare checkpoints and arithmetic regressions
+
+```sh
+weightscan compare-math before.gguf after.gguf \
+  --before-run before.json --after-run after.json --json
+```
+
+Compare two model files with their recorded answers after quantization or fine-tuning. Weightscan verifies both digests, pairs the same questions by ID and lists changed tensors. An improvement on one question cannot conceal a regression on another. For supported layouts it measures the numerical difference across each changed tensor.
+
+In the [Qwen2.5 pilot](docs/pilot/README.md), FP16 and eight-bit weights each answered the same 20 of 60 questions correctly. Eleven wrong answers changed. Four-bit weights lost 17 of those correct answers. The pilot includes the recorded answers, two single-tensor controls, and reproduction commands. The [comparison guide](docs/ARITHMETIC.md#compare-two-checkpoints) covers input requirements and exit codes.
+
+## Map sensitivity to one restored tensor
+
+Which weights matter for a particular set of answers? Restore one named tensor from the source in each copy of the converted model, record the answers externally, then run the offline check.
+
+```sh
+weightscan map-sensitivity fp16.gguf q4.gguf \
+  --source-run fp16.json --baseline-run q4.json --repeat-run repeat.json \
+  --variant gate0.gguf gate0.json --variant gate11.gguf gate11.json
+```
+
+The [Qwen sensitivity map](docs/pilot/sensitivity/README.md) covers 44 individual restorations and a separate test of the two leading matrices on fresh questions. The [command guide](docs/ARITHMETIC.md#map-single-tensor-sensitivity) explains the checks, score changes and limits. This experimental command exits 0 for a valid experiment even if a restoration hurts accuracy.
+
+## Inventories, shards and manifests
+
+```sh
+weightscan inventory ./approved-models > approved-manifest.json
+weightscan inventory ./model.safetensors.index.json > shard-manifest.json
+weightscan verify approved-manifest.json --root ./approved-models --json
+```
+
+`inventory` accepts a model file, a directory, or a sharded safetensors index. Directories recursively include `.safetensors` and `.gguf` files and validate all `.safetensors.index.json` files. Every indexed shard must exist; shard tensor names and optional `total_size` must match the index. Paths are local and relative, and traversal or symlinks escaping the root are rejected. Network retrieval and Ollama manifest resolution are not implemented.
+
+Inventories contain file and per-tensor hashes, shapes, types, indicator reports and errors. Index files are also hashed. Save an approved manifest through your trusted process; `verify` requires every listed file and checks its exact size and SHA-256. Verification checks listed members and does not reject additional files in the directory. By default, member paths resolve relative to the manifest's directory; use `--root` when storing the manifest elsewhere. An incomplete inventory cannot serve as an approved manifest.
+
+## Results and exit codes
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | All requested analyses completed without configured indicators or integrity policy violations |
+| 1 | Configured indicators or an integrity policy violation |
+| 2 | Invalid, unsupported, incomplete, resource-limited or failed analysis; takes precedence over 1 |
+
+Scan JSON is an array with one record per requested file, including failures. Diff JSON is one record. Verify JSON is an array. Scan reports use `schema_version: "1.0"`; inventories use `weightscan-manifest-1`. JSON stdout contains results, including error details. Argument syntax errors use argparse's stderr and exit 2.
+
+Each `scan`, `diff` and `verify` record explains the result in `decision.exit_code` and `decision.reasons`. For example, `no_reference` and `no_indicators` together mean that the configured checks found nothing and file integrity remains unverified. Under the tensor policy, `reference_hash_mismatch` can coexist with `tensor_match`. If you supply both a reference and a digest, `reference_matches` and `expected_hash_matches` show each check separately. A failed expected digest always fails policy. The command returns the largest per-file exit code.
+
+Each scan record separates `structural_status` (`valid`, `invalid`, `unsupported`, `unknown`), `analysis_status` (`complete`, `partial`, `failed`) and `integrity_status` (`identical`, `different`, `incomplete`, `no_reference`). Format support and skipped checks remain explicit. Reports include tool/detector versions, hashes, comparison counts, missing name sets, metadata equality, tensor byte counts, physical signature offsets and reconstructed-stream offsets. Terminal output escapes untrusted names and paths.
+
+## Resource bounds
+
+```sh
+weightscan scan model.gguf --chunk-bytes 8388608 --max-header-bytes 100000000 \
+  --max-bytes 1073741824 --max-seconds 60 --json
+```
+
+Tensor scanning, hashing and reference comparison use bounded chunks, defaulting to 8 MiB. Working memory depends on the chunk size, bounded header data and report size, rather than the largest tensor. Descriptive entropy uses at most the first 65,536 elements, with sampling before masking and histograms over observed values. Headers default to a 100,000,000-byte limit; GGUF has explicit nesting, array and record count limits.
+
+Byte/time budgets apply per model file for scanning and across the entire experiment for `compare-math` and `map-sensitivity`. Processing bytes include full-file hashes, tensor reads and reference rereads. Header parsing has a separate budget. Time checks are cooperative between bounded processing operations. Inventory discovery/index validation occurs before per-file scan budgets. Confirmed signatures are limited to 100 per tensor, reconstruction stream and signature label. Exhausting this report limit produces partial status and exit 2. Candidate signature prefixes are never silently capped.
+
+Use immutable file snapshots. Changes observed in file identity, size or timestamps during scanning invalidate completion; this is not a filesystem transaction or protection against an adversary manipulating the filesystem concurrently.
+
+## Indicators and limits
+
+- **Header signatures:** raw tensor bytes, the lowest byte per element, and the lowest two bytes of floating-point elements wider than two bytes. Chunk overlap preserves signatures and bounded confirmation windows across chunk boundaries. GGUF packed data gets raw-byte scanning, without unsupported element reconstruction. PE, ELF, ZIP, gzip and bzip2 have bounded header checks. Some other short signatures retain an experimental generic heuristic; these are indicators, not validated embedded files. PE confirmation is limited to a 512-byte window. No payload is decompressed or executed.
+- **Exact reference comparison:** all differences fail the default integrity policy. A low-byte concentration indicator is reported separately for supported floats. Benign one-ULP or rounding changes can exhibit this pattern; it is not proof of steganography. Highest-byte equality does not establish full exponent equality or numerical equivalence. Diffs include changed-byte/element counts, first/last changed byte offsets relative to the tensor, complete sign/exponent/mantissa field fractions, and a bounded numerical sample for F16/F32/F64. The numerical sample covers up to 4,096 elements of the first differing chunk and is not a whole-tensor error bound. Packed byte comparisons provide equality without quantizer-specific interpretation.
+- **Integer byte histograms:** descriptive by default. `--experimental-histogram` enables the uncalibrated 0.97 entropy-ratio threshold for I8/U8 tensors with at least 1,024 bytes. Legitimate uniform or packed-code storage can trigger it. Dtype alone does not establish a quantizer or an expected distribution.
+- **Bit-depth entropy:** descriptive only under `--verbose`. It does **not** discriminate unmodified and low-byte-modified unquantized floats in the retained synthetic experiment. The negative-result regression remains part of the test suite.
+
+Encryption, headerless data, sub-byte embeddings and unsupported reconstruction layouts can evade signature checks. Compression can retain recognizable container headers (gzip is one example). Signatures inside metadata and GGUF non-tensor padding/trailing regions are not scanned; those ranges are reported and covered by exact file hashing. A complete result means the configured checks completed within their stated scope, not exhaustive detection coverage.
+
+No population false-positive rate or steganalysis sensitivity is established. Synthetic controls and two real GGUF parser controls are not a representative model corpus. Quantizer-aware calibration, holdout evaluation, additional storage layouts and safe Ollama resolution remain future work. See [format support](docs/FORMAT_SUPPORT.md).
+
+## Reproduce validation
+
+```sh
+python -B -m unittest discover -s tests -v
+python -B tools/benchmark.py --mib 64 256 --chunk-mib 8
+python -B tools/benchmark.py --mib 64 256 --chunk-mib 8 --different
+python -B tools/evaluate_corpus.py /path/to/pre-downloaded/corpus
+```
+
+Tests generate isolated temporary fixtures, including malformed inputs and harmless signature content. They cover parser metadata types, exact tensor spans, reference differences, boundary reconstruction, partial results, JSON failures, trusted manifests and shard path safety. The reference-pattern test uses a genuinely header-free controlled alteration. `.github/workflows/ci.yml` builds distributions and tests the installed wheel outside the source checkout on Python 3.9–3.13.
+
+The offline corpus evaluator uses the exact artifact hashes and expected tensor counts in [docs/corpus.json](docs/corpus.json). Source URLs are retrieval hints; hashes pin the expected content. Download files separately under the listed names; evaluation never downloads or executes them. Routine CI uses generated fixtures and requires no model downloads.
+
+A local macOS/ARM64, Python 3.9.6, NumPy 2.0.2 run on October 18, 2026 measured exact self-comparison of zero-filled sparse F32 fixtures at 60.86 MiB peak RSS for a 64 MiB tensor and 61.16 MiB for a 256 MiB tensor, using 8 MiB chunks (1.45 and 5.79 seconds). A second run changing every lowest float byte used 86.28 and 86.23 MiB peak RSS at those sizes (1.76 and 6.98 seconds). These are single-run scale controls, not performance guarantees or detection accuracy evidence. Both pinned GGUF controls parsed and completed self-comparison: 48/48 and 57/57 tensors, including all packed tensors, with no configured indicators in those runs.
+
+[Repository](https://github.com/burkesquires/weightscan) · [Issues](https://github.com/burkesquires/weightscan/issues) · MIT license

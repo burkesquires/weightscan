@@ -1,4 +1,4 @@
-"""Builds two synthetic safetensors files for testing:
+"""Builds three synthetic safetensors files for testing:
 
 - clean.safetensors: ordinary small-Gaussian weights, the way a trained model
   actually looks.
@@ -11,18 +11,18 @@
   not using" trick the real technique relies on.
 
 This isn't malware -- the "payload" is just an ELF magic number followed by
-os.urandom filler, enough to trip both detectors without being anything that runs.
+seeded pseudorandom filler, enough to trip both detectors without being anything that runs.
 """
 from __future__ import annotations
 
 import json
-import os
+import tempfile
 import struct
 from pathlib import Path
 
 import numpy as np
 
-FIXTURES_DIR = Path(__file__).parent / "fixtures"
+_TEMP_DIRS = []
 
 _DTYPE_TO_ST = {
     np.dtype("float32"): "F32",
@@ -69,7 +69,7 @@ def make_clean_tensors(seed: int = 0) -> dict:
     }
 
 
-def poison(tensors: dict, target: str = "layer1.weight", seed: int = 1) -> dict:
+def poison(tensors: dict, target: str = "layer1.weight", seed: int = 1, include_header: bool = True) -> dict:
     out = dict(tensors)
     arr = out[target]
     assert arr.dtype == np.float32
@@ -83,7 +83,8 @@ def poison(tensors: dict, target: str = "layer1.weight", seed: int = 1) -> dict:
     # the bare magic) so this fixture matches what an actual embedded executable
     # looks like, rather than magic-bytes-floating-in-noise.
     fake_elf_header = b"\x7fELF" + bytes([2, 1, 1, 0, 0]) + b"\x00" * 7
-    payload_low[: len(fake_elf_header)] = fake_elf_header
+    if include_header:
+        payload_low[: len(fake_elf_header)] = fake_elf_header
     payload_second = rng.integers(0, 256, size=numel, dtype=np.uint8)
 
     view[:, 0] = np.frombuffer(bytes(payload_low), dtype=np.uint8)
@@ -105,13 +106,18 @@ def poison_quantized(tensors: dict, target: str = "embed.weight", seed: int = 2)
     return out
 
 
-def build() -> tuple:
+def build(directory=None, include_header=True) -> tuple:
+    if directory is None:
+        temp = tempfile.TemporaryDirectory(prefix="weightscan-fixtures-")
+        _TEMP_DIRS.append(temp)
+        directory = Path(temp.name)
+    directory = Path(directory)
     clean = make_clean_tensors()
-    poisoned = poison(clean)
+    poisoned = poison(clean, include_header=include_header)
     poisoned_quant = poison_quantized(clean)
-    clean_path = FIXTURES_DIR / "clean.safetensors"
-    poisoned_path = FIXTURES_DIR / "poisoned.safetensors"
-    poisoned_quant_path = FIXTURES_DIR / "poisoned_quant.safetensors"
+    clean_path = directory / "clean.safetensors"
+    poisoned_path = directory / "poisoned.safetensors"
+    poisoned_quant_path = directory / "poisoned_quant.safetensors"
     write_safetensors(clean_path, clean)
     write_safetensors(poisoned_path, poisoned)
     write_safetensors(poisoned_quant_path, poisoned_quant)
@@ -119,7 +125,11 @@ def build() -> tuple:
 
 
 if __name__ == "__main__":
-    c, p, pq = build()
+    import argparse
+    parser = argparse.ArgumentParser(description="Write harmless reproducible detection fixtures")
+    parser.add_argument("directory", type=Path, help="output directory")
+    args = parser.parse_args()
+    c, p, pq = build(args.directory)
     print(f"wrote {c}")
     print(f"wrote {p}")
     print(f"wrote {pq}")

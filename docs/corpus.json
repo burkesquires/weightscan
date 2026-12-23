@@ -1,0 +1,22 @@
+{
+  "schema_version": "weightscan-corpus-1",
+  "role": "Parser and exact-byte regression controls, not a known-safe population or accuracy evaluation",
+  "artifacts": [
+    {
+      "path": "stories260K.gguf",
+      "source": "https://huggingface.co/ggml-org/models/resolve/main/tinyllamas/stories260K.gguf",
+      "sha256": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+      "expected_tensors": 48,
+      "storage": "F32",
+      "role": "GGUF scalar metadata and exact spans"
+    },
+    {
+      "path": "stories15M-q4_0.gguf",
+      "source": "https://huggingface.co/ggml-org/models/resolve/main/tinyllamas/stories15M-q4_0.gguf",
+      "sha256": "66967fbece6dbe97886593fdbb73589584927e29119ec31f08090732d1861739",
+      "expected_tensors": 57,
+      "storage": "Q4_0, Q8_0, F32",
+      "role": "Packed-byte equality with complete comparison coverage"
+    }
+  ]
+}

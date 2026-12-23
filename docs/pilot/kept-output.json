@@ -1,0 +1,653 @@
+{
+  "schema_version": "weightscan-math-run-2",
+  "model_sha256": "e14de47f854a730e6d7cb47ad30673adadfc3120acb863835a6c127c98c06571",
+  "cases": [
+    {
+      "id": "add",
+      "operation": "add",
+      "operands": [
+        36,
+        59
+      ],
+      "answer": 185,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-2",
+      "operation": "add",
+      "operands": [
+        13,
+        24
+      ],
+      "answer": 13,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-3",
+      "operation": "add",
+      "operands": [
+        58,
+        16
+      ],
+      "answer": 20,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-4",
+      "operation": "add",
+      "operands": [
+        17,
+        65
+      ],
+      "answer": 22,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-5",
+      "operation": "add",
+      "operands": [
+        49,
+        18
+      ],
+      "answer": 209,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-6",
+      "operation": "add",
+      "operands": [
+        26,
+        38
+      ],
+      "answer": 50,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-7",
+      "operation": "add",
+      "operands": [
+        32,
+        55
+      ],
+      "answer": 87,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-8",
+      "operation": "add",
+      "operands": [
+        46,
+        27
+      ],
+      "answer": 73,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-9",
+      "operation": "add",
+      "operands": [
+        78,
+        19
+      ],
+      "answer": 207,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "add-10",
+      "operation": "add",
+      "operands": [
+        64,
+        15
+      ],
+      "answer": 20,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry",
+      "operation": "add",
+      "operands": [
+        9999,
+        1
+      ],
+      "answer": 10000,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-2",
+      "operation": "add",
+      "operands": [
+        2387,
+        416
+      ],
+      "answer": 5803,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-3",
+      "operation": "add",
+      "operands": [
+        4876,
+        3229
+      ],
+      "answer": 7108,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-4",
+      "operation": "add",
+      "operands": [
+        1575,
+        2835
+      ],
+      "answer": 4010,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-5",
+      "operation": "add",
+      "operands": [
+        6478,
+        1867
+      ],
+      "answer": 8045,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-6",
+      "operation": "add",
+      "operands": [
+        8265,
+        195
+      ],
+      "answer": 20450,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-7",
+      "operation": "add",
+      "operands": [
+        5691,
+        738
+      ],
+      "answer": 8430,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-8",
+      "operation": "add",
+      "operands": [
+        3909,
+        487
+      ],
+      "answer": 5006,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-9",
+      "operation": "add",
+      "operands": [
+        7778,
+        6666
+      ],
+      "answer": 14440,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "carry-10",
+      "operation": "add",
+      "operands": [
+        8096,
+        304
+      ],
+      "answer": 7100,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product",
+      "operation": "multiply",
+      "operands": [
+        512,
+        252
+      ],
+      "answer": 768000,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-2",
+      "operation": "multiply",
+      "operands": [
+        105,
+        231
+      ],
+      "answer": 105231,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-3",
+      "operation": "multiply",
+      "operands": [
+        318,
+        440
+      ],
+      "answer": 108760,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-4",
+      "operation": "multiply",
+      "operands": [
+        207,
+        136
+      ],
+      "answer": 207,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-5",
+      "operation": "multiply",
+      "operands": [
+        625,
+        128
+      ],
+      "answer": 150000,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-6",
+      "operation": "multiply",
+      "operands": [
+        301,
+        203
+      ],
+      "answer": 301203,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-7",
+      "operation": "multiply",
+      "operands": [
+        444,
+        125
+      ],
+      "answer": 44400,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-8",
+      "operation": "multiply",
+      "operands": [
+        173,
+        209
+      ],
+      "answer": 173209,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-9",
+      "operation": "multiply",
+      "operands": [
+        111,
+        222
+      ],
+      "answer": 133422,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "product-10",
+      "operation": "multiply",
+      "operands": [
+        294,
+        175
+      ],
+      "answer": 29400,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product",
+      "operation": "multiply",
+      "operands": [
+        12345,
+        6789
+      ],
+      "answer": 12345659,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-2",
+      "operation": "multiply",
+      "operands": [
+        1472,
+        2159
+      ],
+      "answer": 30,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-3",
+      "operation": "multiply",
+      "operands": [
+        2691,
+        4823
+      ],
+      "answer": 7499866,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-4",
+      "operation": "multiply",
+      "operands": [
+        7009,
+        4005
+      ],
+      "answer": 70094005,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-5",
+      "operation": "multiply",
+      "operands": [
+        3312,
+        8976
+      ],
+      "answer": 1000000000,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-6",
+      "operation": "multiply",
+      "operands": [
+        8272,
+        1273
+      ],
+      "answer": 10216423,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-7",
+      "operation": "multiply",
+      "operands": [
+        29845,
+        2017
+      ],
+      "answer": 49879479,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-8",
+      "operation": "multiply",
+      "operands": [
+        9004,
+        1111
+      ],
+      "answer": 10004,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-9",
+      "operation": "multiply",
+      "operands": [
+        2424,
+        3500
+      ],
+      "answer": 7400000,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-product-10",
+      "operation": "multiply",
+      "operands": [
+        3185,
+        1002
+      ],
+      "answer": 3185002,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root",
+      "operation": "sqrt",
+      "operands": [
+        2209
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-2",
+      "operation": "sqrt",
+      "operands": [
+        144
+      ],
+      "answer": 4,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-3",
+      "operation": "sqrt",
+      "operands": [
+        225
+      ],
+      "answer": 4,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-4",
+      "operation": "sqrt",
+      "operands": [
+        529
+      ],
+      "answer": 3,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-5",
+      "operation": "sqrt",
+      "operands": [
+        1296
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-6",
+      "operation": "sqrt",
+      "operands": [
+        1764
+      ],
+      "answer": 4,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-7",
+      "operation": "sqrt",
+      "operands": [
+        2809
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-8",
+      "operation": "sqrt",
+      "operands": [
+        4096
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-9",
+      "operation": "sqrt",
+      "operands": [
+        6084
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "root-10",
+      "operation": "sqrt",
+      "operands": [
+        8281
+      ],
+      "answer": 47,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root",
+      "operation": "sqrt",
+      "operands": [
+        152399025
+      ],
+      "answer": 74,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-2",
+      "operation": "sqrt",
+      "operands": [
+        10201
+      ],
+      "answer": 45,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-3",
+      "operation": "sqrt",
+      "operands": [
+        16129
+      ],
+      "answer": 5,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-4",
+      "operation": "sqrt",
+      "operands": [
+        26244
+      ],
+      "answer": 4,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-5",
+      "operation": "sqrt",
+      "operands": [
+        60025
+      ],
+      "answer": 45,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-6",
+      "operation": "sqrt",
+      "operands": [
+        97344
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-7",
+      "operation": "sqrt",
+      "operands": [
+        275625
+      ],
+      "answer": 5,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-8",
+      "operation": "sqrt",
+      "operands": [
+        707281
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-9",
+      "operation": "sqrt",
+      "operands": [
+        1048576
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "long-root-10",
+      "operation": "sqrt",
+      "operands": [
+        4100625
+      ],
+      "answer": 7,
+      "steps": [],
+      "calculator": null
+    }
+  ],
+  "suite": "arithmetic-60-v1",
+  "protocol": {
+    "runtime": "llama-server b1-39febd2ad sha256=00089aaa72646759fbaae9fa38ab0e47a984b40cf9e3d544dcea9db455d4e154 --offline --no-webui --no-agent --no-jinja --no-cache-prompt --no-warmup --parallel 1 --ctx-size 512 --threads 4 --device none --gpu-layers 0",
+    "prompt_template": "<|im_start|>system\nAnswer with just the nonnegative integer, no commas or explanation.<|im_end|>\n<|im_start|>user\nWhat is {question}?<|im_end|>\n<|im_start|>assistant\n",
+    "decoding": "{\"cache_prompt\": false, \"grammar\": \"root ::= [0-9]{1,18}\", \"n_predict\": 20, \"seed\": 42, \"temperature\": 0}",
+    "tools": "disabled"
+  }
+}

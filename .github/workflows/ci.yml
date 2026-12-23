@@ -1,42 +1,33 @@
 name: CI
-
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
-
+permissions:
+  contents: read
 jobs:
-  test:
+  wheel-tests:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python: ['3.9', '3.10', '3.11', '3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Install package
-        run: pip install -e .
-
-      - name: Run detection tests
-        # This is the empirical suite -- it builds synthetic clean/poisoned
-        # fixtures and asserts the tool actually tells them apart, including
-        # the documented negative result for the bit-depth curve. If this ever
-        # goes red, the README's claims need to be revisited before anything
-        # else.
-        run: python3 tests/test_detection.py
-
-      - name: CLI smoke test
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip build
+      - run: python -m build
+      - run: python -m pip install dist/*.whl
+      - name: Test installed wheel outside source checkout
         run: |
-          python3 tests/make_fixtures.py
-          weightscan scan tests/fixtures/clean.safetensors
-          if weightscan scan tests/fixtures/poisoned.safetensors; then
-            echo "expected nonzero exit on poisoned fixture" >&2
-            exit 1
-          fi
-          weightscan diff tests/fixtures/clean.safetensors tests/fixtures/poisoned.safetensors --json | python3 -m json.tool > /dev/null
+          cp -R tests "$RUNNER_TEMP/tests"
+          cd "$RUNNER_TEMP"
+          python -m unittest discover -s tests -v
+          weightscan --version
+          weightscan scan missing.safetensors --json > missing.json && exit 1 || test "$?" -eq 2
+          python -c 'import json; r=json.load(open("missing.json")); assert len(r)==1 and r[0]["analysis_status"]=="failed" and r[0]["errors"]'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions-${{ matrix.python }}
+          path: dist/*

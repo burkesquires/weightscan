@@ -27,7 +27,7 @@ def _scan(path, reference_index=None):
     reports = {}
     for name, t in _index(path).items():
         ref = reference_index.get(name) if reference_index else None
-        reports[name] = analyze_tensor(t, verbose_curve=True, reference=ref)
+        reports[name] = analyze_tensor(t, verbose_curve=True, reference=ref, experimental_histogram=True)
     return reports
 
 
@@ -68,10 +68,11 @@ def test_reference_diff_catches_what_magic_scan_would_miss():
     """The realistic scenario: no magic bytes (attacker encrypted/compressed the
     payload) but you DO have a trusted copy of the same checkpoint to compare
     against. This should catch it even with the ELF header edited out."""
-    clean_path, poisoned_path, _ = build_fixtures()
+    clean_path, poisoned_path, _ = build_fixtures(include_header=False)
     ref_index = _index(clean_path)
     reports = _scan(poisoned_path, reference_index=ref_index)
     target = reports["layer1.weight"]
+    assert not any(h.label == "ELF executable" for h in target.magic_hits)
     assert target.diff is not None
     assert target.diff.suspicious, f"reference diff missed it: {target.diff.reason}"
     assert target.diff.byte_column_diff_fraction[0] > 0.9   # LSB: changed almost everywhere
@@ -101,6 +102,12 @@ def test_bit_depth_curve_does_not_discriminate_unquantized_floats():
             f"if this starts failing, the negative result may no longer hold and "
             f"the README/docstring claims should be revisited)"
         )
+
+
+def load_tests(loader, tests, pattern):
+    import unittest
+    return unittest.TestSuite(unittest.FunctionTestCase(value) for name, value in sorted(globals().items())
+                              if name.startswith("test_") and callable(value))
 
 
 if __name__ == "__main__":

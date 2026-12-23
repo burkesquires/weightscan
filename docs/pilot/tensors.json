@@ -1,0 +1,3454 @@
+{
+  "fp16-to-q8": {
+    "before_sha256": "8e0ae26000627ed62de0e78e41860af70094558b9d2913385c842a6aa06cf3fc",
+    "after_sha256": "51b344f6dbf12a9e0d7557453f1b115e72277727231b3198dc2f3e5331fb7616",
+    "unchanged": 121,
+    "metadata_matches": false,
+    "changes": {
+      "blk.0.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114401,
+        "max_absolute_error": 0.0086517333984375,
+        "rmse": 0.0004847040372691231,
+        "relative_l2": 0.0076654313693890344
+      },
+      "blk.0.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800576,
+        "max_absolute_error": 0.002185821533203125,
+        "rmse": 7.189490601541956e-05,
+        "relative_l2": 0.005505782377165037
+      },
+      "blk.0.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 801087,
+        "max_absolute_error": 0.011077880859375,
+        "rmse": 0.0005117218831598357,
+        "relative_l2": 0.008566198898140422
+      },
+      "blk.0.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114405,
+        "max_absolute_error": 0.00048065185546875,
+        "rmse": 5.1484529502411397e-05,
+        "relative_l2": 0.006842702496034068
+      },
+      "blk.0.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4348187,
+        "max_absolute_error": 0.00189208984375,
+        "rmse": 7.25382914096137e-05,
+        "relative_l2": 0.00578281964838983
+      },
+      "blk.0.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347813,
+        "max_absolute_error": 0.0017948150634765625,
+        "rmse": 7.554197551225011e-05,
+        "relative_l2": 0.005696616158682531
+      },
+      "blk.0.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347021,
+        "max_absolute_error": 0.0009698867797851562,
+        "rmse": 8.013547612260197e-05,
+        "relative_l2": 0.005346252859209603
+      },
+      "blk.1.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114421,
+        "max_absolute_error": 0.00199127197265625,
+        "rmse": 0.00018572695240102124,
+        "relative_l2": 0.006305218421944743
+      },
+      "blk.1.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800776,
+        "max_absolute_error": 0.0007963180541992188,
+        "rmse": 7.458065429403075e-05,
+        "relative_l2": 0.005109384082090893
+      },
+      "blk.1.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800926,
+        "max_absolute_error": 0.001613616943359375,
+        "rmse": 0.00012257480078717477,
+        "relative_l2": 0.0060578683475196226
+      },
+      "blk.1.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114435,
+        "max_absolute_error": 0.00038242340087890625,
+        "rmse": 5.550478075790287e-05,
+        "relative_l2": 0.006625056607388064
+      },
+      "blk.1.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4348043,
+        "max_absolute_error": 0.001617431640625,
+        "rmse": 6.282736336163974e-05,
+        "relative_l2": 0.005492678822461371
+      },
+      "blk.1.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347098,
+        "max_absolute_error": 0.00125885009765625,
+        "rmse": 9.572916500281553e-05,
+        "relative_l2": 0.005499492804368273
+      },
+      "blk.1.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347514,
+        "max_absolute_error": 0.001220703125,
+        "rmse": 9.988813737326077e-05,
+        "relative_l2": 0.005291426501520354
+      },
+      "blk.10.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114433,
+        "max_absolute_error": 0.001617431640625,
+        "rmse": 0.00014838427606301378,
+        "relative_l2": 0.006778304394044899
+      },
+      "blk.10.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800860,
+        "max_absolute_error": 0.001300811767578125,
+        "rmse": 9.129281852083337e-05,
+        "relative_l2": 0.005105078235479276
+      },
+      "blk.10.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800956,
+        "max_absolute_error": 0.00160980224609375,
+        "rmse": 0.00011245391676684443,
+        "relative_l2": 0.006163930829881414
+      },
+      "blk.10.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114429,
+        "max_absolute_error": 0.000579833984375,
+        "rmse": 0.00010758246136944841,
+        "relative_l2": 0.006213160629443719
+      },
+      "blk.10.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347311,
+        "max_absolute_error": 0.002468109130859375,
+        "rmse": 7.44806501156714e-05,
+        "relative_l2": 0.0056526205848818605
+      },
+      "blk.10.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347546,
+        "max_absolute_error": 0.0019321441650390625,
+        "rmse": 9.225928597162733e-05,
+        "relative_l2": 0.005946259181950547
+      },
+      "blk.10.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347333,
+        "max_absolute_error": 0.00199127197265625,
+        "rmse": 0.00010003205033131547,
+        "relative_l2": 0.005602310056491292
+      },
+      "blk.11.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114408,
+        "max_absolute_error": 0.002185821533203125,
+        "rmse": 0.00016662692495476224,
+        "relative_l2": 0.009401109580381714
+      },
+      "blk.11.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800897,
+        "max_absolute_error": 0.0013427734375,
+        "rmse": 8.653209330122039e-05,
+        "relative_l2": 0.005080219330378168
+      },
+      "blk.11.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800728,
+        "max_absolute_error": 0.0015716552734375,
+        "rmse": 8.350515077589685e-05,
+        "relative_l2": 0.00730480367995087
+      },
+      "blk.11.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114367,
+        "max_absolute_error": 0.000225067138671875,
+        "rmse": 4.546534502439644e-05,
+        "relative_l2": 0.005471411429725665
+      },
+      "blk.11.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347899,
+        "max_absolute_error": 0.00299072265625,
+        "rmse": 6.040303484639228e-05,
+        "relative_l2": 0.006245252498198109
+      },
+      "blk.11.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347789,
+        "max_absolute_error": 0.0022735595703125,
+        "rmse": 8.830009160267185e-05,
+        "relative_l2": 0.006662552045162717
+      },
+      "blk.11.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347770,
+        "max_absolute_error": 0.0052642822265625,
+        "rmse": 0.00013338420238839558,
+        "relative_l2": 0.005766398370630823
+      },
+      "blk.12.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114410,
+        "max_absolute_error": 0.001495361328125,
+        "rmse": 0.00016123103450942257,
+        "relative_l2": 0.007107616880556188
+      },
+      "blk.12.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800949,
+        "max_absolute_error": 0.0011444091796875,
+        "rmse": 9.065180005790702e-05,
+        "relative_l2": 0.00515235844875773
+      },
+      "blk.12.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800950,
+        "max_absolute_error": 0.001598358154296875,
+        "rmse": 0.0001251106266909294,
+        "relative_l2": 0.006416757529866336
+      },
+      "blk.12.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114428,
+        "max_absolute_error": 0.0008401870727539062,
+        "rmse": 0.00010595846946372308,
+        "relative_l2": 0.006238308210208039
+      },
+      "blk.12.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347476,
+        "max_absolute_error": 0.0016698837280273438,
+        "rmse": 7.50935959622867e-05,
+        "relative_l2": 0.00554585651499752
+      },
+      "blk.12.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4348000,
+        "max_absolute_error": 0.001369476318359375,
+        "rmse": 9.001336948011582e-05,
+        "relative_l2": 0.0058324988361058965
+      },
+      "blk.12.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347482,
+        "max_absolute_error": 0.0018129348754882812,
+        "rmse": 0.00010960622482312257,
+        "relative_l2": 0.005535579600864453
+      },
+      "blk.13.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114433,
+        "max_absolute_error": 0.0022563934326171875,
+        "rmse": 0.00016509104876892084,
+        "relative_l2": 0.008870416097084527
+      },
+      "blk.13.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800898,
+        "max_absolute_error": 0.0013275146484375,
+        "rmse": 8.868386850173104e-05,
+        "relative_l2": 0.005162403496260339
+      },
+      "blk.13.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800914,
+        "max_absolute_error": 0.00405120849609375,
+        "rmse": 0.00011593835767882147,
+        "relative_l2": 0.00772510533383583
+      },
+      "blk.13.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114425,
+        "max_absolute_error": 0.0003108978271484375,
+        "rmse": 6.005091249211353e-05,
+        "relative_l2": 0.005553659868607087
+      },
+      "blk.13.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347675,
+        "max_absolute_error": 0.00301361083984375,
+        "rmse": 7.002647757120032e-05,
+        "relative_l2": 0.005674857546453703
+      },
+      "blk.13.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347739,
+        "max_absolute_error": 0.001560211181640625,
+        "rmse": 8.756701927437918e-05,
+        "relative_l2": 0.005867541275274944
+      },
+      "blk.13.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347640,
+        "max_absolute_error": 0.0018177032470703125,
+        "rmse": 0.00012431539262622326,
+        "relative_l2": 0.005517254236210002
+      },
+      "blk.14.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114425,
+        "max_absolute_error": 0.00115966796875,
+        "rmse": 0.00012912774143633736,
+        "relative_l2": 0.0064337264852502
+      },
+      "blk.14.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800823,
+        "max_absolute_error": 0.0014801025390625,
+        "rmse": 9.437492375365528e-05,
+        "relative_l2": 0.005216222413623684
+      },
+      "blk.14.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800939,
+        "max_absolute_error": 0.0010585784912109375,
+        "rmse": 0.00010594125917691765,
+        "relative_l2": 0.005877787462711828
+      },
+      "blk.14.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114429,
+        "max_absolute_error": 0.0006542205810546875,
+        "rmse": 0.0001269972477311936,
+        "relative_l2": 0.006643482226080498
+      },
+      "blk.14.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347504,
+        "max_absolute_error": 0.002288818359375,
+        "rmse": 7.671587471354819e-05,
+        "relative_l2": 0.005680022429843749
+      },
+      "blk.14.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347788,
+        "max_absolute_error": 0.0011539459228515625,
+        "rmse": 8.613345784757644e-05,
+        "relative_l2": 0.006151141263613883
+      },
+      "blk.14.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347454,
+        "max_absolute_error": 0.0014286041259765625,
+        "rmse": 0.00010171971062541929,
+        "relative_l2": 0.0055575459921655265
+      },
+      "blk.15.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114434,
+        "max_absolute_error": 0.00125885009765625,
+        "rmse": 0.00013682505276898764,
+        "relative_l2": 0.00648488442282716
+      },
+      "blk.15.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800909,
+        "max_absolute_error": 0.0012798309326171875,
+        "rmse": 9.170640257667316e-05,
+        "relative_l2": 0.005156588225646861
+      },
+      "blk.15.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800830,
+        "max_absolute_error": 0.000896453857421875,
+        "rmse": 0.0001039445667592293,
+        "relative_l2": 0.006047481411988105
+      },
+      "blk.15.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114379,
+        "max_absolute_error": 0.000438690185546875,
+        "rmse": 9.465008454476748e-05,
+        "relative_l2": 0.0058621689166020365
+      },
+      "blk.15.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347424,
+        "max_absolute_error": 0.002460479736328125,
+        "rmse": 8.01954184630203e-05,
+        "relative_l2": 0.005895664401613726
+      },
+      "blk.15.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347623,
+        "max_absolute_error": 0.0013942718505859375,
+        "rmse": 8.796095439087387e-05,
+        "relative_l2": 0.00605830553153282
+      },
+      "blk.15.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347683,
+        "max_absolute_error": 0.002498626708984375,
+        "rmse": 0.00011165773133712281,
+        "relative_l2": 0.005539064487862891
+      },
+      "blk.16.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114430,
+        "max_absolute_error": 0.0017528533935546875,
+        "rmse": 0.0001587459169348545,
+        "relative_l2": 0.008735695231433376
+      },
+      "blk.16.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800442,
+        "max_absolute_error": 0.001148223876953125,
+        "rmse": 9.467240271558953e-05,
+        "relative_l2": 0.00496918451478506
+      },
+      "blk.16.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800838,
+        "max_absolute_error": 0.001064300537109375,
+        "rmse": 8.453830635623924e-05,
+        "relative_l2": 0.005823830303114438
+      },
+      "blk.16.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114456,
+        "max_absolute_error": 0.0009975433349609375,
+        "rmse": 0.00016684516167797135,
+        "relative_l2": 0.009226416510729385
+      },
+      "blk.16.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4348356,
+        "max_absolute_error": 0.002407073974609375,
+        "rmse": 7.993237562838095e-05,
+        "relative_l2": 0.006310481434323289
+      },
+      "blk.16.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347630,
+        "max_absolute_error": 0.0012149810791015625,
+        "rmse": 9.198484877733457e-05,
+        "relative_l2": 0.006185871713967619
+      },
+      "blk.16.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347872,
+        "max_absolute_error": 0.0010986328125,
+        "rmse": 0.00010859136106177656,
+        "relative_l2": 0.005621786526157223
+      },
+      "blk.17.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114434,
+        "max_absolute_error": 0.0011768341064453125,
+        "rmse": 0.00012163323209584754,
+        "relative_l2": 0.007184493268478558
+      },
+      "blk.17.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800701,
+        "max_absolute_error": 0.0009307861328125,
+        "rmse": 9.420819233357271e-05,
+        "relative_l2": 0.005079782990867945
+      },
+      "blk.17.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800961,
+        "max_absolute_error": 0.0010776519775390625,
+        "rmse": 9.844361200879563e-05,
+        "relative_l2": 0.006363902586872211
+      },
+      "blk.17.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114431,
+        "max_absolute_error": 0.0007171630859375,
+        "rmse": 0.00011041459293165469,
+        "relative_l2": 0.0070470726005870555
+      },
+      "blk.17.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347792,
+        "max_absolute_error": 0.002696990966796875,
+        "rmse": 7.088859431264981e-05,
+        "relative_l2": 0.005586652345880409
+      },
+      "blk.17.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347722,
+        "max_absolute_error": 0.0013885498046875,
+        "rmse": 9.414001188064801e-05,
+        "relative_l2": 0.00585086517671374
+      },
+      "blk.17.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347657,
+        "max_absolute_error": 0.00103759765625,
+        "rmse": 0.00010146998895175275,
+        "relative_l2": 0.005373202141989
+      },
+      "blk.18.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114402,
+        "max_absolute_error": 0.0009212493896484375,
+        "rmse": 0.00011328073281743302,
+        "relative_l2": 0.006785786887174148
+      },
+      "blk.18.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 801186,
+        "max_absolute_error": 0.0009765625,
+        "rmse": 0.00010058278584772617,
+        "relative_l2": 0.005211782036694777
+      },
+      "blk.18.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800911,
+        "max_absolute_error": 0.0017642974853515625,
+        "rmse": 9.681681790971998e-05,
+        "relative_l2": 0.006485897554771488
+      },
+      "blk.18.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114418,
+        "max_absolute_error": 0.0003814697265625,
+        "rmse": 9.188302648734846e-05,
+        "relative_l2": 0.005530615030324888
+      },
+      "blk.18.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347913,
+        "max_absolute_error": 0.0029468536376953125,
+        "rmse": 6.020998714909981e-05,
+        "relative_l2": 0.005429277758084024
+      },
+      "blk.18.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347554,
+        "max_absolute_error": 0.001190185546875,
+        "rmse": 8.754958890597748e-05,
+        "relative_l2": 0.0057307785941769
+      },
+      "blk.18.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347989,
+        "max_absolute_error": 0.0008697509765625,
+        "rmse": 0.00012364266353166888,
+        "relative_l2": 0.005313287336570701
+      },
+      "blk.19.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114377,
+        "max_absolute_error": 0.0007143020629882812,
+        "rmse": 0.00011037891621388847,
+        "relative_l2": 0.006236241545357539
+      },
+      "blk.19.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800674,
+        "max_absolute_error": 0.0008869171142578125,
+        "rmse": 9.349031099473855e-05,
+        "relative_l2": 0.005222667960377778
+      },
+      "blk.19.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800846,
+        "max_absolute_error": 0.0007715225219726562,
+        "rmse": 9.618775619366874e-05,
+        "relative_l2": 0.005701558223822581
+      },
+      "blk.19.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114409,
+        "max_absolute_error": 0.0005712509155273438,
+        "rmse": 9.846643963646794e-05,
+        "relative_l2": 0.005569774158656478
+      },
+      "blk.19.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347133,
+        "max_absolute_error": 0.002361297607421875,
+        "rmse": 8.657312805393661e-05,
+        "relative_l2": 0.00569363763910302
+      },
+      "blk.19.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347947,
+        "max_absolute_error": 0.0015697479248046875,
+        "rmse": 8.133076123061998e-05,
+        "relative_l2": 0.0058903484706724855
+      },
+      "blk.19.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347189,
+        "max_absolute_error": 0.0009670257568359375,
+        "rmse": 8.892963341403584e-05,
+        "relative_l2": 0.0054050149114562105
+      },
+      "blk.2.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114420,
+        "max_absolute_error": 0.0012197494506835938,
+        "rmse": 0.00018627120669460748,
+        "relative_l2": 0.007178118291231629
+      },
+      "blk.2.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800598,
+        "max_absolute_error": 0.002117156982421875,
+        "rmse": 7.876745829171567e-05,
+        "relative_l2": 0.0052713442000284945
+      },
+      "blk.2.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800892,
+        "max_absolute_error": 0.001186370849609375,
+        "rmse": 0.00011545638508619918,
+        "relative_l2": 0.006917342786243361
+      },
+      "blk.2.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114427,
+        "max_absolute_error": 0.00041961669921875,
+        "rmse": 6.015801986431496e-05,
+        "relative_l2": 0.0077488187738220995
+      },
+      "blk.2.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4345471,
+        "max_absolute_error": 0.00382232666015625,
+        "rmse": 2.1716850813113186e-05,
+        "relative_l2": 0.005508944043004495
+      },
+      "blk.2.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347321,
+        "max_absolute_error": 0.00605010986328125,
+        "rmse": 0.00020886071969567242,
+        "relative_l2": 0.005557308247228845
+      },
+      "blk.2.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4346887,
+        "max_absolute_error": 0.00650787353515625,
+        "rmse": 0.0006595076061267617,
+        "relative_l2": 0.0053508558244540405
+      },
+      "blk.20.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114424,
+        "max_absolute_error": 0.0006642341613769531,
+        "rmse": 9.308009125709998e-05,
+        "relative_l2": 0.006201990116116463
+      },
+      "blk.20.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 801057,
+        "max_absolute_error": 0.0011272430419921875,
+        "rmse": 0.00010550275906219638,
+        "relative_l2": 0.00509659325499584
+      },
+      "blk.20.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800909,
+        "max_absolute_error": 0.0005617141723632812,
+        "rmse": 8.107693656085936e-05,
+        "relative_l2": 0.005656915602182534
+      },
+      "blk.20.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114454,
+        "max_absolute_error": 0.0017156600952148438,
+        "rmse": 0.0002583475689953937,
+        "relative_l2": 0.009226821306937734
+      },
+      "blk.20.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347243,
+        "max_absolute_error": 0.002620697021484375,
+        "rmse": 7.731799464544449e-05,
+        "relative_l2": 0.00564183520518944
+      },
+      "blk.20.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347849,
+        "max_absolute_error": 0.0015268325805664062,
+        "rmse": 8.220436692837813e-05,
+        "relative_l2": 0.005867082676082468
+      },
+      "blk.20.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347619,
+        "max_absolute_error": 0.001300811767578125,
+        "rmse": 0.00010703978376968269,
+        "relative_l2": 0.005436147290932305
+      },
+      "blk.21.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114408,
+        "max_absolute_error": 0.0008106231689453125,
+        "rmse": 0.00010701683742369248,
+        "relative_l2": 0.007038047733970322
+      },
+      "blk.21.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 801064,
+        "max_absolute_error": 0.001308441162109375,
+        "rmse": 0.00010540020645751192,
+        "relative_l2": 0.004928015922131447
+      },
+      "blk.21.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800899,
+        "max_absolute_error": 0.0008401870727539062,
+        "rmse": 9.098675424007532e-05,
+        "relative_l2": 0.005998662742823818
+      },
+      "blk.21.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114425,
+        "max_absolute_error": 0.001708984375,
+        "rmse": 0.00033186315513665933,
+        "relative_l2": 0.00887881396772725
+      },
+      "blk.21.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347186,
+        "max_absolute_error": 0.00908660888671875,
+        "rmse": 5.334769520870782e-05,
+        "relative_l2": 0.005837956911156995
+      },
+      "blk.21.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347610,
+        "max_absolute_error": 0.0042724609375,
+        "rmse": 9.708068754421367e-05,
+        "relative_l2": 0.006058595076055243
+      },
+      "blk.21.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347209,
+        "max_absolute_error": 0.00328826904296875,
+        "rmse": 0.00018808547243410692,
+        "relative_l2": 0.005443069494732321
+      },
+      "blk.22.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114424,
+        "max_absolute_error": 0.00121307373046875,
+        "rmse": 0.00011155505397500414,
+        "relative_l2": 0.007594807308709306
+      },
+      "blk.22.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 801123,
+        "max_absolute_error": 0.000995635986328125,
+        "rmse": 0.00011047932140412488,
+        "relative_l2": 0.0051687266865143855
+      },
+      "blk.22.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 801050,
+        "max_absolute_error": 0.00066375732421875,
+        "rmse": 8.955612765140992e-05,
+        "relative_l2": 0.006220100863716882
+      },
+      "blk.22.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114453,
+        "max_absolute_error": 0.0014591217041015625,
+        "rmse": 0.00028568335894356574,
+        "relative_l2": 0.009330729206294776
+      },
+      "blk.22.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347944,
+        "max_absolute_error": 0.002887725830078125,
+        "rmse": 7.295002251357949e-05,
+        "relative_l2": 0.005630144550917846
+      },
+      "blk.22.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347386,
+        "max_absolute_error": 0.00267791748046875,
+        "rmse": 0.00010619937438698783,
+        "relative_l2": 0.005570733848062981
+      },
+      "blk.22.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347024,
+        "max_absolute_error": 0.002899169921875,
+        "rmse": 0.00016394898151893888,
+        "relative_l2": 0.005293054659555538
+      },
+      "blk.23.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114424,
+        "max_absolute_error": 0.001117706298828125,
+        "rmse": 0.00010420400480074886,
+        "relative_l2": 0.008100632371474835
+      },
+      "blk.23.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 801016,
+        "max_absolute_error": 0.003208160400390625,
+        "rmse": 0.00010821795060937896,
+        "relative_l2": 0.005405569553310084
+      },
+      "blk.23.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800980,
+        "max_absolute_error": 0.0008029937744140625,
+        "rmse": 7.706153059307189e-05,
+        "relative_l2": 0.006395452712011702
+      },
+      "blk.23.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114400,
+        "max_absolute_error": 0.001239776611328125,
+        "rmse": 0.00019387824639143528,
+        "relative_l2": 0.00906655102969558
+      },
+      "blk.23.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4346932,
+        "max_absolute_error": 0.0054168701171875,
+        "rmse": 5.515990008381066e-05,
+        "relative_l2": 0.006000856288945162
+      },
+      "blk.23.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347732,
+        "max_absolute_error": 0.0007581710815429688,
+        "rmse": 6.516797477780464e-05,
+        "relative_l2": 0.005335165831713464
+      },
+      "blk.23.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347572,
+        "max_absolute_error": 0.001293182373046875,
+        "rmse": 0.00012790149504970228,
+        "relative_l2": 0.005207206947336523
+      },
+      "blk.3.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114419,
+        "max_absolute_error": 0.0014743804931640625,
+        "rmse": 0.00019807863991838052,
+        "relative_l2": 0.007319555730288923
+      },
+      "blk.3.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800968,
+        "max_absolute_error": 0.001178741455078125,
+        "rmse": 8.364264677592841e-05,
+        "relative_l2": 0.005245284216156012
+      },
+      "blk.3.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800903,
+        "max_absolute_error": 0.0020904541015625,
+        "rmse": 0.00013677183367685717,
+        "relative_l2": 0.006904096164528967
+      },
+      "blk.3.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114395,
+        "max_absolute_error": 0.0002617835998535156,
+        "rmse": 6.797206346493976e-05,
+        "relative_l2": 0.005447866016330836
+      },
+      "blk.3.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4346318,
+        "max_absolute_error": 0.00704193115234375,
+        "rmse": 2.6694495968421588e-05,
+        "relative_l2": 0.005926471990430377
+      },
+      "blk.3.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4348003,
+        "max_absolute_error": 0.0008144378662109375,
+        "rmse": 5.8093189798459204e-05,
+        "relative_l2": 0.005368680475100014
+      },
+      "blk.3.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347052,
+        "max_absolute_error": 0.0026378631591796875,
+        "rmse": 0.00018504137869322345,
+        "relative_l2": 0.005279869517149876
+      },
+      "blk.4.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114439,
+        "max_absolute_error": 0.001708984375,
+        "rmse": 0.0001538763468473071,
+        "relative_l2": 0.007501925977443714
+      },
+      "blk.4.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800792,
+        "max_absolute_error": 0.001251220703125,
+        "rmse": 9.182700715518419e-05,
+        "relative_l2": 0.005247493735351133
+      },
+      "blk.4.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800972,
+        "max_absolute_error": 0.001949310302734375,
+        "rmse": 0.00011401981441205396,
+        "relative_l2": 0.006902057956665344
+      },
+      "blk.4.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114437,
+        "max_absolute_error": 0.000614166259765625,
+        "rmse": 7.955295766914483e-05,
+        "relative_l2": 0.006340314532543019
+      },
+      "blk.4.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347884,
+        "max_absolute_error": 0.003322601318359375,
+        "rmse": 5.821670951986566e-05,
+        "relative_l2": 0.005682501882290578
+      },
+      "blk.4.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347470,
+        "max_absolute_error": 0.002536773681640625,
+        "rmse": 0.00012607589305479192,
+        "relative_l2": 0.005732362267733657
+      },
+      "blk.4.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347096,
+        "max_absolute_error": 0.003772735595703125,
+        "rmse": 0.0001600251198394106,
+        "relative_l2": 0.005437462493878029
+      },
+      "blk.5.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114424,
+        "max_absolute_error": 0.00119781494140625,
+        "rmse": 0.0001376408347876188,
+        "relative_l2": 0.006441964491065451
+      },
+      "blk.5.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800697,
+        "max_absolute_error": 0.0011234283447265625,
+        "rmse": 9.198470034251488e-05,
+        "relative_l2": 0.005176769694557258
+      },
+      "blk.5.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800978,
+        "max_absolute_error": 0.001125335693359375,
+        "rmse": 0.00010793380175029494,
+        "relative_l2": 0.006052910693470532
+      },
+      "blk.5.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114398,
+        "max_absolute_error": 0.000370025634765625,
+        "rmse": 8.062316854413906e-05,
+        "relative_l2": 0.0056166302544566485
+      },
+      "blk.5.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347384,
+        "max_absolute_error": 0.004604339599609375,
+        "rmse": 5.1394053992971026e-05,
+        "relative_l2": 0.005501720443794533
+      },
+      "blk.5.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347882,
+        "max_absolute_error": 0.002223968505859375,
+        "rmse": 0.00017950060565923403,
+        "relative_l2": 0.0058480826343153625
+      },
+      "blk.5.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347294,
+        "max_absolute_error": 0.0077056884765625,
+        "rmse": 0.00019968024339343115,
+        "relative_l2": 0.005323482298505565
+      },
+      "blk.6.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114450,
+        "max_absolute_error": 0.0014801025390625,
+        "rmse": 0.00013570911618255817,
+        "relative_l2": 0.007055253763625295
+      },
+      "blk.6.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800699,
+        "max_absolute_error": 0.00167083740234375,
+        "rmse": 8.982846463947518e-05,
+        "relative_l2": 0.005214237585679347
+      },
+      "blk.6.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800886,
+        "max_absolute_error": 0.00200653076171875,
+        "rmse": 0.00010378632317149481,
+        "relative_l2": 0.0068723368826785385
+      },
+      "blk.6.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114419,
+        "max_absolute_error": 0.00042438507080078125,
+        "rmse": 6.554851002148376e-05,
+        "relative_l2": 0.00639374063758798
+      },
+      "blk.6.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4348150,
+        "max_absolute_error": 0.002777099609375,
+        "rmse": 6.068703466220059e-05,
+        "relative_l2": 0.0055392312880470414
+      },
+      "blk.6.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347530,
+        "max_absolute_error": 0.00252532958984375,
+        "rmse": 0.00011595898580144852,
+        "relative_l2": 0.005776718274168929
+      },
+      "blk.6.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347382,
+        "max_absolute_error": 0.002170562744140625,
+        "rmse": 0.00014529940970336405,
+        "relative_l2": 0.005385376877588873
+      },
+      "blk.7.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114428,
+        "max_absolute_error": 0.0014638900756835938,
+        "rmse": 0.00015322676966565414,
+        "relative_l2": 0.007951267632023678
+      },
+      "blk.7.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800821,
+        "max_absolute_error": 0.00182342529296875,
+        "rmse": 9.07143549773532e-05,
+        "relative_l2": 0.005156470099508689
+      },
+      "blk.7.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800890,
+        "max_absolute_error": 0.0016431808471679688,
+        "rmse": 0.0001012952747185077,
+        "relative_l2": 0.0069930082950063095
+      },
+      "blk.7.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114415,
+        "max_absolute_error": 0.00034046173095703125,
+        "rmse": 5.906012772377115e-05,
+        "relative_l2": 0.00558211802055667
+      },
+      "blk.7.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347235,
+        "max_absolute_error": 0.00201416015625,
+        "rmse": 8.68947748521696e-05,
+        "relative_l2": 0.005815450603587698
+      },
+      "blk.7.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347851,
+        "max_absolute_error": 0.002166748046875,
+        "rmse": 0.0001378657309654251,
+        "relative_l2": 0.005847831313046209
+      },
+      "blk.7.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347823,
+        "max_absolute_error": 0.00225067138671875,
+        "rmse": 0.00013576519473119817,
+        "relative_l2": 0.005444252774689229
+      },
+      "blk.8.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114411,
+        "max_absolute_error": 0.00121307373046875,
+        "rmse": 0.00014113985686973904,
+        "relative_l2": 0.006334157858074406
+      },
+      "blk.8.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800828,
+        "max_absolute_error": 0.00128173828125,
+        "rmse": 8.849141022994417e-05,
+        "relative_l2": 0.0052141770639872005
+      },
+      "blk.8.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800880,
+        "max_absolute_error": 0.015899658203125,
+        "rmse": 0.00013938356115064473,
+        "relative_l2": 0.007348721967337579
+      },
+      "blk.8.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114414,
+        "max_absolute_error": 0.0012006759643554688,
+        "rmse": 0.0001089787990016344,
+        "relative_l2": 0.008287519324311234
+      },
+      "blk.8.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347166,
+        "max_absolute_error": 0.001636505126953125,
+        "rmse": 7.885593246649107e-05,
+        "relative_l2": 0.005522156618835623
+      },
+      "blk.8.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347580,
+        "max_absolute_error": 0.003826141357421875,
+        "rmse": 0.0002299424792672606,
+        "relative_l2": 0.006054356497955892
+      },
+      "blk.8.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347892,
+        "max_absolute_error": 0.0043487548828125,
+        "rmse": 0.00022631108177959946,
+        "relative_l2": 0.005563955440038518
+      },
+      "blk.9.attn_k.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114422,
+        "max_absolute_error": 0.00226593017578125,
+        "rmse": 0.00016577786959264695,
+        "relative_l2": 0.00951015710384699
+      },
+      "blk.9.attn_output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800865,
+        "max_absolute_error": 0.0017986297607421875,
+        "rmse": 8.476148283622261e-05,
+        "relative_l2": 0.005151723554653522
+      },
+      "blk.9.attn_q.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 800859,
+        "max_absolute_error": 0.001522064208984375,
+        "rmse": 8.745112233284145e-05,
+        "relative_l2": 0.007309624051257514
+      },
+      "blk.9.attn_v.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 114444,
+        "max_absolute_error": 0.0005307197570800781,
+        "rmse": 4.918188588994758e-05,
+        "relative_l2": 0.00582792936026891
+      },
+      "blk.9.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347403,
+        "max_absolute_error": 0.003261566162109375,
+        "rmse": 7.51363556014967e-05,
+        "relative_l2": 0.005660306333358476
+      },
+      "blk.9.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347519,
+        "max_absolute_error": 0.002655029296875,
+        "rmse": 0.00013991248015101155,
+        "relative_l2": 0.005827164375809631
+      },
+      "blk.9.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4347552,
+        "max_absolute_error": 0.002758026123046875,
+        "rmse": 0.00016300201657825855,
+        "relative_l2": 0.00555599008329533
+      },
+      "output.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 136134656,
+        "changed_elements": 135701698,
+        "max_absolute_error": 0.0007486343383789062,
+        "rmse": 8.427879569935978e-05,
+        "relative_l2": 0.005526638618281092
+      },
+      "token_embd.weight": {
+        "from": "F16",
+        "to": "Q8_0",
+        "status": "measured",
+        "elements": 136134656,
+        "changed_elements": 135701698,
+        "max_absolute_error": 0.0007486343383789062,
+        "rmse": 8.427879569935978e-05,
+        "relative_l2": 0.005526638618281092
+      }
+    }
+  },
+  "fp16-to-q4": {
+    "before_sha256": "8e0ae26000627ed62de0e78e41860af70094558b9d2913385c842a6aa06cf3fc",
+    "after_sha256": "fbf0f0348be09e5b163d25de24c8a8d499d708795eb6a64b8c3f5774428a0513",
+    "unchanged": 121,
+    "metadata_matches": false,
+    "changes": {
+      "blk.0.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110992,
+        "max_absolute_error": 0.1351318359375,
+        "rmse": 0.007714652180106491,
+        "relative_l2": 0.12200463020381143
+      },
+      "blk.0.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 771189,
+        "max_absolute_error": 0.03515625,
+        "rmse": 0.0011582470349078811,
+        "relative_l2": 0.08869969329721021
+      },
+      "blk.0.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 777110,
+        "max_absolute_error": 0.1734619140625,
+        "rmse": 0.007818760617569873,
+        "relative_l2": 0.1308856642469022
+      },
+      "blk.0.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110961,
+        "max_absolute_error": 0.0077972412109375,
+        "rmse": 0.0008241496768025003,
+        "relative_l2": 0.10953603160145428
+      },
+      "blk.0.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4210858,
+        "max_absolute_error": 0.03045654296875,
+        "rmse": 0.0011646824908628332,
+        "relative_l2": 0.09284956484933933
+      },
+      "blk.0.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213174,
+        "max_absolute_error": 0.0294342041015625,
+        "rmse": 0.0012125640418404232,
+        "relative_l2": 0.09143938674287667
+      },
+      "blk.0.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211279,
+        "max_absolute_error": 0.014862060546875,
+        "rmse": 0.001294132802748786,
+        "relative_l2": 0.08633830522585763
+      },
+      "blk.1.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110982,
+        "max_absolute_error": 0.033843994140625,
+        "rmse": 0.002961443430205623,
+        "relative_l2": 0.10053763027006439
+      },
+      "blk.1.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 769005,
+        "max_absolute_error": 0.017333984375,
+        "rmse": 0.0012245107046554625,
+        "relative_l2": 0.08388898651989002
+      },
+      "blk.1.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776912,
+        "max_absolute_error": 0.02587890625,
+        "rmse": 0.0019594585269821383,
+        "relative_l2": 0.09683998434141872
+      },
+      "blk.1.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110914,
+        "max_absolute_error": 0.00634002685546875,
+        "rmse": 0.0008826312946508518,
+        "relative_l2": 0.10535096636124507
+      },
+      "blk.1.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212426,
+        "max_absolute_error": 0.0254058837890625,
+        "rmse": 0.001012276123735299,
+        "relative_l2": 0.08849818502361309
+      },
+      "blk.1.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212077,
+        "max_absolute_error": 0.028289794921875,
+        "rmse": 0.0015436781941337457,
+        "relative_l2": 0.08868193011658525
+      },
+      "blk.1.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211167,
+        "max_absolute_error": 0.01904296875,
+        "rmse": 0.001615273033331234,
+        "relative_l2": 0.08556670251865213
+      },
+      "blk.10.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111004,
+        "max_absolute_error": 0.027618408203125,
+        "rmse": 0.0023668049721914165,
+        "relative_l2": 0.10811741626882018
+      },
+      "blk.10.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770359,
+        "max_absolute_error": 0.020263671875,
+        "rmse": 0.001500157900318135,
+        "relative_l2": 0.08388856397229887
+      },
+      "blk.10.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776856,
+        "max_absolute_error": 0.0252532958984375,
+        "rmse": 0.0017999835587372197,
+        "relative_l2": 0.09866240741070585
+      },
+      "blk.10.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110924,
+        "max_absolute_error": 0.0091705322265625,
+        "rmse": 0.0017220221654835647,
+        "relative_l2": 0.09945115760895104
+      },
+      "blk.10.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213167,
+        "max_absolute_error": 0.050079345703125,
+        "rmse": 0.0011849552773387222,
+        "relative_l2": 0.08993077507308056
+      },
+      "blk.10.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4214049,
+        "max_absolute_error": 0.033111572265625,
+        "rmse": 0.0014647877086931425,
+        "relative_l2": 0.09440792079296502
+      },
+      "blk.10.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212319,
+        "max_absolute_error": 0.027557373046875,
+        "rmse": 0.0015928849001976462,
+        "relative_l2": 0.0892097589288016
+      },
+      "blk.11.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111000,
+        "max_absolute_error": 0.0364990234375,
+        "rmse": 0.0019730494074893068,
+        "relative_l2": 0.11131966632853627
+      },
+      "blk.11.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 769006,
+        "max_absolute_error": 0.0226898193359375,
+        "rmse": 0.0014254704805695708,
+        "relative_l2": 0.08368805623440127
+      },
+      "blk.11.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776928,
+        "max_absolute_error": 0.024139404296875,
+        "rmse": 0.0012425592704203446,
+        "relative_l2": 0.10869570854955585
+      },
+      "blk.11.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110742,
+        "max_absolute_error": 0.0039005279541015625,
+        "rmse": 0.0007369600396814584,
+        "relative_l2": 0.08868758352544229
+      },
+      "blk.11.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212742,
+        "max_absolute_error": 0.040679931640625,
+        "rmse": 0.00090024143383115,
+        "relative_l2": 0.09307868516727748
+      },
+      "blk.11.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4215189,
+        "max_absolute_error": 0.037261962890625,
+        "rmse": 0.0014032585183494206,
+        "relative_l2": 0.10588078383191663
+      },
+      "blk.11.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213657,
+        "max_absolute_error": 0.08135986328125,
+        "rmse": 0.002136427783011726,
+        "relative_l2": 0.09236096528925254
+      },
+      "blk.12.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111015,
+        "max_absolute_error": 0.0227203369140625,
+        "rmse": 0.002556137867716702,
+        "relative_l2": 0.11268332249366272
+      },
+      "blk.12.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770644,
+        "max_absolute_error": 0.018463134765625,
+        "rmse": 0.0014831211779378019,
+        "relative_l2": 0.08429586535290008
+      },
+      "blk.12.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776947,
+        "max_absolute_error": 0.0257110595703125,
+        "rmse": 0.001996215383063586,
+        "relative_l2": 0.10238323018037408
+      },
+      "blk.12.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110901,
+        "max_absolute_error": 0.0130767822265625,
+        "rmse": 0.0016965029182819424,
+        "relative_l2": 0.09988166247893508
+      },
+      "blk.12.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212699,
+        "max_absolute_error": 0.0259552001953125,
+        "rmse": 0.0012045789940422942,
+        "relative_l2": 0.08896127794031383
+      },
+      "blk.12.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213620,
+        "max_absolute_error": 0.0243682861328125,
+        "rmse": 0.001441331733347299,
+        "relative_l2": 0.09339241165777767
+      },
+      "blk.12.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212107,
+        "max_absolute_error": 0.0238037109375,
+        "rmse": 0.0017578371120014914,
+        "relative_l2": 0.08877823567539894
+      },
+      "blk.13.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110994,
+        "max_absolute_error": 0.045166015625,
+        "rmse": 0.002081841568789571,
+        "relative_l2": 0.11185828123981958
+      },
+      "blk.13.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770879,
+        "max_absolute_error": 0.0211181640625,
+        "rmse": 0.001446373883050137,
+        "relative_l2": 0.08419530763491587
+      },
+      "blk.13.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776928,
+        "max_absolute_error": 0.07757568359375,
+        "rmse": 0.0015597362833123167,
+        "relative_l2": 0.1039270119296702
+      },
+      "blk.13.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110877,
+        "max_absolute_error": 0.005023956298828125,
+        "rmse": 0.0009680779957582774,
+        "relative_l2": 0.08953029507137639
+      },
+      "blk.13.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213386,
+        "max_absolute_error": 0.05120849609375,
+        "rmse": 0.0011187972926753624,
+        "relative_l2": 0.09066592351207882
+      },
+      "blk.13.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213836,
+        "max_absolute_error": 0.024749755859375,
+        "rmse": 0.0014050308701703245,
+        "relative_l2": 0.09414590895149888
+      },
+      "blk.13.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212098,
+        "max_absolute_error": 0.0278472900390625,
+        "rmse": 0.0020040213898070264,
+        "relative_l2": 0.08894067957949688
+      },
+      "blk.14.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110989,
+        "max_absolute_error": 0.018218994140625,
+        "rmse": 0.002063700953769834,
+        "relative_l2": 0.10282288945982264
+      },
+      "blk.14.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770976,
+        "max_absolute_error": 0.0224609375,
+        "rmse": 0.0015348085949651476,
+        "relative_l2": 0.08483082873345787
+      },
+      "blk.14.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776869,
+        "max_absolute_error": 0.0261993408203125,
+        "rmse": 0.0016962041208140317,
+        "relative_l2": 0.09410806887684312
+      },
+      "blk.14.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110864,
+        "max_absolute_error": 0.0139617919921875,
+        "rmse": 0.002039039244829152,
+        "relative_l2": 0.10666625634262282
+      },
+      "blk.14.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213100,
+        "max_absolute_error": 0.036956787109375,
+        "rmse": 0.0012242528921071441,
+        "relative_l2": 0.09064335006196057
+      },
+      "blk.14.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4214666,
+        "max_absolute_error": 0.021026611328125,
+        "rmse": 0.0013755208509751318,
+        "relative_l2": 0.09823154993228318
+      },
+      "blk.14.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212653,
+        "max_absolute_error": 0.0228424072265625,
+        "rmse": 0.0016364803822974726,
+        "relative_l2": 0.0894105472181915
+      },
+      "blk.15.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110993,
+        "max_absolute_error": 0.020263671875,
+        "rmse": 0.002189345691945266,
+        "relative_l2": 0.10376501588382797
+      },
+      "blk.15.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 771064,
+        "max_absolute_error": 0.0290985107421875,
+        "rmse": 0.0014972665143532546,
+        "relative_l2": 0.08419027092589501
+      },
+      "blk.15.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776939,
+        "max_absolute_error": 0.0142669677734375,
+        "rmse": 0.0016596763196888385,
+        "relative_l2": 0.0965597530122362
+      },
+      "blk.15.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110896,
+        "max_absolute_error": 0.00835418701171875,
+        "rmse": 0.0015212862503986603,
+        "relative_l2": 0.09422111996237095
+      },
+      "blk.15.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213192,
+        "max_absolute_error": 0.030853271484375,
+        "rmse": 0.001272342856912111,
+        "relative_l2": 0.09353784333207564
+      },
+      "blk.15.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4214384,
+        "max_absolute_error": 0.02301025390625,
+        "rmse": 0.0014043255784794571,
+        "relative_l2": 0.09672284116391792
+      },
+      "blk.15.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212275,
+        "max_absolute_error": 0.035919189453125,
+        "rmse": 0.0017977173723233598,
+        "relative_l2": 0.08918032219538648
+      },
+      "blk.16.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110996,
+        "max_absolute_error": 0.0279541015625,
+        "rmse": 0.00228746854176199,
+        "relative_l2": 0.1258780598465689
+      },
+      "blk.16.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 769666,
+        "max_absolute_error": 0.027801513671875,
+        "rmse": 0.0015649798189328614,
+        "relative_l2": 0.08214298210593243
+      },
+      "blk.16.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776922,
+        "max_absolute_error": 0.0179443359375,
+        "rmse": 0.0013520819292767098,
+        "relative_l2": 0.09314470624515868
+      },
+      "blk.16.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110975,
+        "max_absolute_error": 0.018280029296875,
+        "rmse": 0.002405268073965104,
+        "relative_l2": 0.13300958114203393
+      },
+      "blk.16.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212693,
+        "max_absolute_error": 0.03436279296875,
+        "rmse": 0.0012569645225024833,
+        "relative_l2": 0.09923452444016424
+      },
+      "blk.16.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4214519,
+        "max_absolute_error": 0.0186004638671875,
+        "rmse": 0.0014722360602455354,
+        "relative_l2": 0.09900612462168881
+      },
+      "blk.16.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212528,
+        "max_absolute_error": 0.03448486328125,
+        "rmse": 0.0017485209841159885,
+        "relative_l2": 0.09052112076958266
+      },
+      "blk.17.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111002,
+        "max_absolute_error": 0.0185089111328125,
+        "rmse": 0.0019375875715386729,
+        "relative_l2": 0.11444721664419663
+      },
+      "blk.17.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 768824,
+        "max_absolute_error": 0.020416259765625,
+        "rmse": 0.001556858483202379,
+        "relative_l2": 0.08394708619561934
+      },
+      "blk.17.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776940,
+        "max_absolute_error": 0.0162353515625,
+        "rmse": 0.0015732252465858196,
+        "relative_l2": 0.10170139039174671
+      },
+      "blk.17.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110948,
+        "max_absolute_error": 0.01120758056640625,
+        "rmse": 0.0017659014933706703,
+        "relative_l2": 0.11270644304210017
+      },
+      "blk.17.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212063,
+        "max_absolute_error": 0.04364013671875,
+        "rmse": 0.001141424859234106,
+        "relative_l2": 0.08995444089866127
+      },
+      "blk.17.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213586,
+        "max_absolute_error": 0.0212554931640625,
+        "rmse": 0.00151126509997094,
+        "relative_l2": 0.09392614436264417
+      },
+      "blk.17.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211286,
+        "max_absolute_error": 0.016387939453125,
+        "rmse": 0.0016393346027675341,
+        "relative_l2": 0.0868086839273776
+      },
+      "blk.18.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110997,
+        "max_absolute_error": 0.01555633544921875,
+        "rmse": 0.0018077424385570147,
+        "relative_l2": 0.10828809657082848
+      },
+      "blk.18.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 771407,
+        "max_absolute_error": 0.0155029296875,
+        "rmse": 0.0016359981420745677,
+        "relative_l2": 0.08477062607749411
+      },
+      "blk.18.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776950,
+        "max_absolute_error": 0.02471923828125,
+        "rmse": 0.0015276533007884635,
+        "relative_l2": 0.10233968665817665
+      },
+      "blk.18.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110767,
+        "max_absolute_error": 0.00760650634765625,
+        "rmse": 0.0014856893540449287,
+        "relative_l2": 0.08942648262686402
+      },
+      "blk.18.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212115,
+        "max_absolute_error": 0.043121337890625,
+        "rmse": 0.0009694770882687067,
+        "relative_l2": 0.08742005506951925
+      },
+      "blk.18.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213674,
+        "max_absolute_error": 0.0187530517578125,
+        "rmse": 0.0014065141086441724,
+        "relative_l2": 0.09206691941046337
+      },
+      "blk.18.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211737,
+        "max_absolute_error": 0.0196533203125,
+        "rmse": 0.001997397770924661,
+        "relative_l2": 0.08583403154874839
+      },
+      "blk.19.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110994,
+        "max_absolute_error": 0.010833740234375,
+        "rmse": 0.0017637820769869118,
+        "relative_l2": 0.09965101527313953
+      },
+      "blk.19.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 771305,
+        "max_absolute_error": 0.023834228515625,
+        "rmse": 0.0015200196764416747,
+        "relative_l2": 0.08491316350142955
+      },
+      "blk.19.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776935,
+        "max_absolute_error": 0.0120391845703125,
+        "rmse": 0.0015387255545608934,
+        "relative_l2": 0.0912084207697745
+      },
+      "blk.19.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110775,
+        "max_absolute_error": 0.01092529296875,
+        "rmse": 0.0015885990538913664,
+        "relative_l2": 0.0898594281614837
+      },
+      "blk.19.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211705,
+        "max_absolute_error": 0.02593994140625,
+        "rmse": 0.0013845440606926767,
+        "relative_l2": 0.09105703298655274
+      },
+      "blk.19.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213979,
+        "max_absolute_error": 0.0255126953125,
+        "rmse": 0.0013023970138201831,
+        "relative_l2": 0.09432559270914433
+      },
+      "blk.19.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211660,
+        "max_absolute_error": 0.01727294921875,
+        "rmse": 0.0014339497887681655,
+        "relative_l2": 0.08715340087467568
+      },
+      "blk.2.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111004,
+        "max_absolute_error": 0.0194854736328125,
+        "rmse": 0.002956716447205127,
+        "relative_l2": 0.11393956579915654
+      },
+      "blk.2.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 771310,
+        "max_absolute_error": 0.033203125,
+        "rmse": 0.0012784563116556924,
+        "relative_l2": 0.0855579627627117
+      },
+      "blk.2.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776969,
+        "max_absolute_error": 0.0208587646484375,
+        "rmse": 0.0018402773538439329,
+        "relative_l2": 0.1102566070191382
+      },
+      "blk.2.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110949,
+        "max_absolute_error": 0.006992340087890625,
+        "rmse": 0.0009567243221102811,
+        "relative_l2": 0.12323350079110501
+      },
+      "blk.2.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213030,
+        "max_absolute_error": 0.00971221923828125,
+        "rmse": 0.00033954138970406606,
+        "relative_l2": 0.08613194114840161
+      },
+      "blk.2.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213022,
+        "max_absolute_error": 0.10223388671875,
+        "rmse": 0.0033592995111839945,
+        "relative_l2": 0.0893833120254323
+      },
+      "blk.2.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211773,
+        "max_absolute_error": 0.09320068359375,
+        "rmse": 0.010643778278761843,
+        "relative_l2": 0.08635734064022821
+      },
+      "blk.20.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110984,
+        "max_absolute_error": 0.0103607177734375,
+        "rmse": 0.0014815117407420454,
+        "relative_l2": 0.09871414014424695
+      },
+      "blk.20.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 769562,
+        "max_absolute_error": 0.025482177734375,
+        "rmse": 0.0017364822395874926,
+        "relative_l2": 0.08388542392985492
+      },
+      "blk.20.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776870,
+        "max_absolute_error": 0.00909423828125,
+        "rmse": 0.001299032266193231,
+        "relative_l2": 0.09063632897440511
+      },
+      "blk.20.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110955,
+        "max_absolute_error": 0.0261077880859375,
+        "rmse": 0.003977819991582662,
+        "relative_l2": 0.14206688453163727
+      },
+      "blk.20.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211875,
+        "max_absolute_error": 0.0408935546875,
+        "rmse": 0.0012339346503781028,
+        "relative_l2": 0.09003927201332915
+      },
+      "blk.20.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213937,
+        "max_absolute_error": 0.0234832763671875,
+        "rmse": 0.0013177816053204733,
+        "relative_l2": 0.09405259010354178
+      },
+      "blk.20.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212225,
+        "max_absolute_error": 0.020751953125,
+        "rmse": 0.0017253405669437668,
+        "relative_l2": 0.08762354629852565
+      },
+      "blk.21.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111001,
+        "max_absolute_error": 0.01256561279296875,
+        "rmse": 0.0016980932009945844,
+        "relative_l2": 0.11167645478079188
+      },
+      "blk.21.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 766893,
+        "max_absolute_error": 0.033294677734375,
+        "rmse": 0.0017592670332758967,
+        "relative_l2": 0.0822550186821449
+      },
+      "blk.21.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776959,
+        "max_absolute_error": 0.0131072998046875,
+        "rmse": 0.0014549303442594223,
+        "relative_l2": 0.09592205505522605
+      },
+      "blk.21.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111000,
+        "max_absolute_error": 0.03668212890625,
+        "rmse": 0.0052066068659963275,
+        "relative_l2": 0.13929986818583753
+      },
+      "blk.21.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211149,
+        "max_absolute_error": 0.037200927734375,
+        "rmse": 0.0007967691925717723,
+        "relative_l2": 0.0871922244470667
+      },
+      "blk.21.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4214772,
+        "max_absolute_error": 0.06634521484375,
+        "rmse": 0.001552197732516813,
+        "relative_l2": 0.09686929272114525
+      },
+      "blk.21.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213093,
+        "max_absolute_error": 0.05078125,
+        "rmse": 0.0030320574430330147,
+        "relative_l2": 0.08774574219298581
+      },
+      "blk.22.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111024,
+        "max_absolute_error": 0.0185394287109375,
+        "rmse": 0.0017627472944636159,
+        "relative_l2": 0.12001003592718962
+      },
+      "blk.22.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 771488,
+        "max_absolute_error": 0.024444580078125,
+        "rmse": 0.0017928412488080016,
+        "relative_l2": 0.08387729295965528
+      },
+      "blk.22.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776973,
+        "max_absolute_error": 0.0122222900390625,
+        "rmse": 0.0014318131616624383,
+        "relative_l2": 0.0994462636683412
+      },
+      "blk.22.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111010,
+        "max_absolute_error": 0.0253753662109375,
+        "rmse": 0.004501018467563442,
+        "relative_l2": 0.14700815836340914
+      },
+      "blk.22.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211657,
+        "max_absolute_error": 0.038970947265625,
+        "rmse": 0.00116958203773494,
+        "relative_l2": 0.0902661261739706
+      },
+      "blk.22.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212706,
+        "max_absolute_error": 0.051849365234375,
+        "rmse": 0.00171004932362336,
+        "relative_l2": 0.08970137257355698
+      },
+      "blk.22.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211009,
+        "max_absolute_error": 0.039825439453125,
+        "rmse": 0.0026497981275857185,
+        "relative_l2": 0.0855481150060023
+      },
+      "blk.23.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111008,
+        "max_absolute_error": 0.0180511474609375,
+        "rmse": 0.001644251653954919,
+        "relative_l2": 0.12782117347933766
+      },
+      "blk.23.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 769762,
+        "max_absolute_error": 0.07208251953125,
+        "rmse": 0.0017645155495546385,
+        "relative_l2": 0.08813890373366684
+      },
+      "blk.23.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776952,
+        "max_absolute_error": 0.0143585205078125,
+        "rmse": 0.0012312279348663986,
+        "relative_l2": 0.102181464273353
+      },
+      "blk.23.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111015,
+        "max_absolute_error": 0.0199127197265625,
+        "rmse": 0.003048728543092191,
+        "relative_l2": 0.14257119313854025
+      },
+      "blk.23.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4208661,
+        "max_absolute_error": 0.06134033203125,
+        "rmse": 0.0008642116669735757,
+        "relative_l2": 0.09401775581280013
+      },
+      "blk.23.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211202,
+        "max_absolute_error": 0.0137786865234375,
+        "rmse": 0.0010538709937104988,
+        "relative_l2": 0.08627821465756436
+      },
+      "blk.23.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4210328,
+        "max_absolute_error": 0.0204010009765625,
+        "rmse": 0.0020740075235725743,
+        "relative_l2": 0.08443831232292123
+      },
+      "blk.3.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111010,
+        "max_absolute_error": 0.0246124267578125,
+        "rmse": 0.0031574171850254967,
+        "relative_l2": 0.11667533187368954
+      },
+      "blk.3.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770700,
+        "max_absolute_error": 0.0211029052734375,
+        "rmse": 0.0013702877441499634,
+        "relative_l2": 0.0859316264254127
+      },
+      "blk.3.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776890,
+        "max_absolute_error": 0.031951904296875,
+        "rmse": 0.0021808694501484205,
+        "relative_l2": 0.11008796183636933
+      },
+      "blk.3.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110725,
+        "max_absolute_error": 0.0057525634765625,
+        "rmse": 0.0011051921943427115,
+        "relative_l2": 0.0885796118309603
+      },
+      "blk.3.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212429,
+        "max_absolute_error": 0.0189056396484375,
+        "rmse": 0.00037792350869891405,
+        "relative_l2": 0.08390317957225392
+      },
+      "blk.3.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211287,
+        "max_absolute_error": 0.01308441162109375,
+        "rmse": 0.0009385303587982639,
+        "relative_l2": 0.08673425628803207
+      },
+      "blk.3.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4209401,
+        "max_absolute_error": 0.042205810546875,
+        "rmse": 0.0029957267696749945,
+        "relative_l2": 0.08547842955244972
+      },
+      "blk.4.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111006,
+        "max_absolute_error": 0.0260772705078125,
+        "rmse": 0.002427161626830732,
+        "relative_l2": 0.11833129153920169
+      },
+      "blk.4.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770996,
+        "max_absolute_error": 0.02197265625,
+        "rmse": 0.0015004843059774264,
+        "relative_l2": 0.08574581966177817
+      },
+      "blk.4.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776952,
+        "max_absolute_error": 0.0301361083984375,
+        "rmse": 0.0018081947327401328,
+        "relative_l2": 0.10945698260135045
+      },
+      "blk.4.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110906,
+        "max_absolute_error": 0.009735107421875,
+        "rmse": 0.0012698972734441617,
+        "relative_l2": 0.10120991567831579
+      },
+      "blk.4.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212625,
+        "max_absolute_error": 0.051971435546875,
+        "rmse": 0.0009313984717860109,
+        "relative_l2": 0.09091330672477327
+      },
+      "blk.4.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213805,
+        "max_absolute_error": 0.0396728515625,
+        "rmse": 0.002024929361379131,
+        "relative_l2": 0.09206858174663993
+      },
+      "blk.4.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211332,
+        "max_absolute_error": 0.05584716796875,
+        "rmse": 0.002577772517018505,
+        "relative_l2": 0.08758963213465268
+      },
+      "blk.5.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110991,
+        "max_absolute_error": 0.018951416015625,
+        "rmse": 0.0021943274379588496,
+        "relative_l2": 0.10270047736133822
+      },
+      "blk.5.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 771343,
+        "max_absolute_error": 0.01727294921875,
+        "rmse": 0.0014949446808462407,
+        "relative_l2": 0.08413338620474335
+      },
+      "blk.5.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776867,
+        "max_absolute_error": 0.0177001953125,
+        "rmse": 0.0017248012320043036,
+        "relative_l2": 0.09672658288700989
+      },
+      "blk.5.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110848,
+        "max_absolute_error": 0.00803375244140625,
+        "rmse": 0.0013018917386125879,
+        "relative_l2": 0.09069656600156278
+      },
+      "blk.5.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212116,
+        "max_absolute_error": 0.046600341796875,
+        "rmse": 0.0008155285717995239,
+        "relative_l2": 0.08730212675150402
+      },
+      "blk.5.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213955,
+        "max_absolute_error": 0.035400390625,
+        "rmse": 0.0028815760413024366,
+        "relative_l2": 0.0938809913465776
+      },
+      "blk.5.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211280,
+        "max_absolute_error": 0.091552734375,
+        "rmse": 0.0032183570780689205,
+        "relative_l2": 0.08580151267951434
+      },
+      "blk.6.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110999,
+        "max_absolute_error": 0.0244140625,
+        "rmse": 0.0021557711720444693,
+        "relative_l2": 0.11207436245197828
+      },
+      "blk.6.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770955,
+        "max_absolute_error": 0.026611328125,
+        "rmse": 0.001468554105927645,
+        "relative_l2": 0.08524458306689807
+      },
+      "blk.6.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 777027,
+        "max_absolute_error": 0.03179931640625,
+        "rmse": 0.0016461590834073562,
+        "relative_l2": 0.10900241417130968
+      },
+      "blk.6.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110947,
+        "max_absolute_error": 0.0066680908203125,
+        "rmse": 0.0010460560557585194,
+        "relative_l2": 0.10203452543324264
+      },
+      "blk.6.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212811,
+        "max_absolute_error": 0.042999267578125,
+        "rmse": 0.0009717698624827339,
+        "relative_l2": 0.08869864967052488
+      },
+      "blk.6.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213715,
+        "max_absolute_error": 0.038543701171875,
+        "rmse": 0.0018575404322538115,
+        "relative_l2": 0.09253692317024562
+      },
+      "blk.6.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211423,
+        "max_absolute_error": 0.03399658203125,
+        "rmse": 0.002341040146639717,
+        "relative_l2": 0.08676830484693221
+      },
+      "blk.7.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110992,
+        "max_absolute_error": 0.0228271484375,
+        "rmse": 0.00237855440432175,
+        "relative_l2": 0.1234283192640466
+      },
+      "blk.7.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770597,
+        "max_absolute_error": 0.02880859375,
+        "rmse": 0.0014855891832111449,
+        "relative_l2": 0.08444524800175474
+      },
+      "blk.7.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776914,
+        "max_absolute_error": 0.0261688232421875,
+        "rmse": 0.0015978636220418266,
+        "relative_l2": 0.11030991913767656
+      },
+      "blk.7.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110862,
+        "max_absolute_error": 0.00543212890625,
+        "rmse": 0.0009533709377226111,
+        "relative_l2": 0.09010866208463025
+      },
+      "blk.7.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213137,
+        "max_absolute_error": 0.033172607421875,
+        "rmse": 0.00138118231449488,
+        "relative_l2": 0.0924359092725511
+      },
+      "blk.7.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213967,
+        "max_absolute_error": 0.03338623046875,
+        "rmse": 0.00221092843027899,
+        "relative_l2": 0.09378064015583419
+      },
+      "blk.7.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212050,
+        "max_absolute_error": 0.037750244140625,
+        "rmse": 0.002188660542902251,
+        "relative_l2": 0.087766391505129
+      },
+      "blk.8.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110996,
+        "max_absolute_error": 0.0194091796875,
+        "rmse": 0.0022472634664906068,
+        "relative_l2": 0.10085401715103302
+      },
+      "blk.8.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 770779,
+        "max_absolute_error": 0.0304718017578125,
+        "rmse": 0.0014434956387326923,
+        "relative_l2": 0.0850550559866505
+      },
+      "blk.8.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776962,
+        "max_absolute_error": 0.1781005859375,
+        "rmse": 0.0019192069380333302,
+        "relative_l2": 0.10118638144242155
+      },
+      "blk.8.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110951,
+        "max_absolute_error": 0.016815185546875,
+        "rmse": 0.0016174908332481646,
+        "relative_l2": 0.12300545298943334
+      },
+      "blk.8.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212965,
+        "max_absolute_error": 0.0271759033203125,
+        "rmse": 0.0012637811319626212,
+        "relative_l2": 0.08850060007333657
+      },
+      "blk.8.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4214147,
+        "max_absolute_error": 0.060546875,
+        "rmse": 0.0036520366792011246,
+        "relative_l2": 0.09615766547335271
+      },
+      "blk.8.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4212351,
+        "max_absolute_error": 0.06866455078125,
+        "rmse": 0.0036127453886123347,
+        "relative_l2": 0.08882090174452813
+      },
+      "blk.9.attn_k.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110997,
+        "max_absolute_error": 0.032958984375,
+        "rmse": 0.0019085306916021027,
+        "relative_l2": 0.1094864275868026
+      },
+      "blk.9.attn_output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 769502,
+        "max_absolute_error": 0.0286865234375,
+        "rmse": 0.0013935408202848624,
+        "relative_l2": 0.08469810612096478
+      },
+      "blk.9.attn_q.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 802816,
+        "changed_elements": 776919,
+        "max_absolute_error": 0.0219573974609375,
+        "rmse": 0.0012241066897435864,
+        "relative_l2": 0.10231726548459279
+      },
+      "blk.9.attn_v.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 110765,
+        "max_absolute_error": 0.00803375244140625,
+        "rmse": 0.0007903586162365434,
+        "relative_l2": 0.09365550143834406
+      },
+      "blk.9.ffn_down.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4213542,
+        "max_absolute_error": 0.05596923828125,
+        "rmse": 0.0012058382337733072,
+        "relative_l2": 0.09084036265789937
+      },
+      "blk.9.ffn_gate.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4214034,
+        "max_absolute_error": 0.0416259765625,
+        "rmse": 0.0022443717982231306,
+        "relative_l2": 0.09347503078039798
+      },
+      "blk.9.ffn_up.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 4358144,
+        "changed_elements": 4211940,
+        "max_absolute_error": 0.045135498046875,
+        "rmse": 0.002625935044506067,
+        "relative_l2": 0.0895060648507301
+      },
+      "output.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 136134656,
+        "changed_elements": 130750425,
+        "max_absolute_error": 0.011474609375,
+        "rmse": 0.0013504601243135906,
+        "relative_l2": 0.0885573294391162
+      },
+      "token_embd.weight": {
+        "from": "F16",
+        "to": "Q4_0",
+        "status": "measured",
+        "elements": 136134656,
+        "changed_elements": 130750425,
+        "max_absolute_error": 0.011474609375,
+        "rmse": 0.0013504601243135906,
+        "relative_l2": 0.0885573294391162
+      }
+    }
+  },
+  "q4-to-kept-output": {
+    "before_sha256": "fbf0f0348be09e5b163d25de24c8a8d499d708795eb6a64b8c3f5774428a0513",
+    "after_sha256": "e14de47f854a730e6d7cb47ad30673adadfc3120acb863835a6c127c98c06571",
+    "unchanged": 290,
+    "metadata_matches": true,
+    "changes": {
+      "output.weight": {
+        "from": "Q4_0",
+        "to": "F16",
+        "status": "measured",
+        "elements": 136134656,
+        "changed_elements": 130750425,
+        "max_absolute_error": 0.011474609375,
+        "rmse": 0.0013504601243135906,
+        "relative_l2": 0.08841323858273617
+      }
+    }
+  },
+  "q4-to-kept-v22": {
+    "before_sha256": "fbf0f0348be09e5b163d25de24c8a8d499d708795eb6a64b8c3f5774428a0513",
+    "after_sha256": "75916c78faf9a1fbdfa71d8cf4fd8bc38f05c17f90dc9d0ee81f0e933374d3fd",
+    "unchanged": 290,
+    "metadata_matches": true,
+    "changes": {
+      "blk.22.attn_v.weight": {
+        "from": "Q4_0",
+        "to": "F16",
+        "status": "measured",
+        "elements": 114688,
+        "changed_elements": 111010,
+        "max_absolute_error": 0.0253753662109375,
+        "rmse": 0.004501018467563442,
+        "relative_l2": 0.1459251847085926
+      }
+    }
+  }
+}
