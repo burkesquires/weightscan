@@ -13,6 +13,46 @@ COLORS = {-4: "#8b2d19", -3: "#ad4120", -2: "#de7542", -1: "#ffcfab",
           0: "#ecf0f3", 1: "#b5e5dc", 2: "#49b3a3", 3: "#076d64"}
 
 
+def draw_replication(folder, output):
+    """Compare the target and matched controls on the same questions."""
+    from check_sensitivity_pilot import check_replication
+    check_replication(folder)
+    starts = (0, 2, 7, 12)
+    labels = [f"{i} + {i + 11}" for i in starts]
+    reports = [json.loads((folder / f"pair-{i}-{i + 11}-report.json").read_text(encoding="utf-8"))
+               for i in starts]
+    base = reports[0]["pair"]["scores"]["all"]["baseline_correct"]
+    gains = [r["pair"]["scores"]["all"]["net_correct"] for r in reports]
+    contrasts = [r["pair"]["interactions"]["all"]["interaction_correct"] for r in reports]
+    fig = Figure(figsize=(10.4, 4.8), dpi=150)
+    fig.text(.04, .89, "Two restored gates versus matched controls", color=INK, size=19, weight="bold")
+    fig.text(.04, .81, f"Qwen2.5-0.5B-Instruct    /    {base} of 120 correct at Q4_0    /    "
+             "12.53 MB added per pair", color=MUTED, size=11)
+    limit = max(2, max(map(abs, gains + contrasts)) + 2)
+    for i, (title, values) in enumerate((("Gain over Q4_0", gains), ("Interaction", contrasts))):
+        ax = fig.add_axes((.18 + .425*i, .235, .365, .45))
+        ax.set_title(title, size=12, color=INK, weight="bold", pad=12)
+        ax.set_xlim(-limit, limit)
+        ax.set_ylim(3.55, -.55)
+        ax.axvline(0, color="#9caeba", lw=1)
+        ax.barh(range(4), values, height=.53, color=["#076d64"] + ["#68879e"]*3)
+        for y, v in enumerate(values):
+            ax.text(v + (.35 if v >= 0 else -.35), y, f"{v:+}" if v else "0",
+                    ha="left" if v >= 0 else "right", va="center", color=INK, weight="bold")
+        ax.set_yticks(range(4))
+        ax.set_yticklabels([("Target   " if j == 0 else "Control   ") + s
+                            for j, s in enumerate(labels)] if not i else [], color=INK)
+        ax.set_xticks([])
+        ax.tick_params(length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+    fig.text(.04, .127, "Units are correct answers. Interaction is the pair’s gain minus the sum of the two single gains.",
+             size=10, color=INK)
+    fig.text(.04, .063, "A pair can have a positive interaction even if its accuracy falls. Read both columns together.",
+             size=10, color=MUTED)
+    fig.savefig(output, facecolor="white")
+
+
 def draw_pair(report, output):
     """Display only questions where at least one intervention changed correctness."""
     targets = ["blk.0.ffn_gate.weight", "blk.11.ffn_gate.weight"]
@@ -141,4 +181,7 @@ if __name__ == "__main__":
     parser.add_argument("report", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    draw(json.loads(args.report.read_text(encoding="utf-8")), args.output)
+    if args.report.is_dir():
+        draw_replication(args.report, args.output)
+    else:
+        draw(json.loads(args.report.read_text(encoding="utf-8")), args.output)

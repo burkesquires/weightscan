@@ -1,0 +1,527 @@
+{
+  "suite": "arithmetic-replication-120-v1",
+  "resamples": 20000,
+  "seed": 202611,
+  "reference_fixes": [
+    "replication-plain-12",
+    "replication-carry-2",
+    "replication-long-12",
+    "replication-long-15",
+    "replication-product-8",
+    "replication-product-9",
+    "replication-product-18",
+    "replication-product-19"
+  ],
+  "conditions": {
+    "small-pure": {
+      "size": "0.5B",
+      "recipe": "Q4_0",
+      "gate_storage": "Q4_0",
+      "source": 102,
+      "baseline": 34,
+      "source_losses": 69,
+      "baseline_bytes": 360662880,
+      "added_bytes": 12529664,
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            11
+          ],
+          "singles": [
+            37,
+            37
+          ],
+          "correct": 41,
+          "gain": 7,
+          "fixed": 8,
+          "lost": 1,
+          "recovered": 8,
+          "pair_only": 3,
+          "interaction": 1
+        },
+        {
+          "blocks": [
+            2,
+            13
+          ],
+          "singles": [
+            37,
+            33
+          ],
+          "correct": 38,
+          "gain": 4,
+          "fixed": 4,
+          "lost": 0,
+          "recovered": 4,
+          "pair_only": 1,
+          "interaction": 2
+        },
+        {
+          "blocks": [
+            7,
+            18
+          ],
+          "singles": [
+            34,
+            33
+          ],
+          "correct": 35,
+          "gain": 1,
+          "fixed": 3,
+          "lost": 2,
+          "recovered": 3,
+          "pair_only": 0,
+          "interaction": 2
+        },
+        {
+          "blocks": [
+            12,
+            23
+          ],
+          "singles": [
+            29,
+            34
+          ],
+          "correct": 30,
+          "gain": -4,
+          "fixed": 2,
+          "lost": 6,
+          "recovered": 2,
+          "pair_only": 0,
+          "interaction": 1
+        }
+      ],
+      "target": {
+        "gain": {
+          "answers": 7.0,
+          "range_95": [
+            2.0,
+            13.0
+          ]
+        },
+        "vs_mean_control": {
+          "answers": 6.67,
+          "range_95": [
+            1.67,
+            12.0
+          ]
+        },
+        "interaction": {
+          "answers": 1.0,
+          "range_95": [
+            -5.0,
+            7.0
+          ]
+        }
+      },
+      "reference_fixes_already_correct": 0
+    },
+    "small-mixed": {
+      "size": "0.5B",
+      "recipe": "Q4_K_M",
+      "gate_storage": "Q5_0",
+      "source": 102,
+      "baseline": 102,
+      "source_losses": 4,
+      "baseline_bytes": 491400032,
+      "added_bytes": 11440128,
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            11
+          ],
+          "singles": [
+            102,
+            101
+          ],
+          "correct": 102,
+          "gain": 0,
+          "fixed": 1,
+          "lost": 1,
+          "recovered": 0,
+          "pair_only": 0,
+          "interaction": 1
+        },
+        {
+          "blocks": [
+            2,
+            13
+          ],
+          "singles": [
+            101,
+            103
+          ],
+          "correct": 102,
+          "gain": 0,
+          "fixed": 1,
+          "lost": 1,
+          "recovered": 1,
+          "pair_only": 0,
+          "interaction": 0
+        },
+        {
+          "blocks": [
+            7,
+            18
+          ],
+          "singles": [
+            101,
+            103
+          ],
+          "correct": 101,
+          "gain": -1,
+          "fixed": 1,
+          "lost": 2,
+          "recovered": 1,
+          "pair_only": 0,
+          "interaction": -1
+        },
+        {
+          "blocks": [
+            12,
+            23
+          ],
+          "singles": [
+            100,
+            102
+          ],
+          "correct": 100,
+          "gain": -2,
+          "fixed": 1,
+          "lost": 3,
+          "recovered": 1,
+          "pair_only": 0,
+          "interaction": 0
+        }
+      ],
+      "target": {
+        "gain": {
+          "answers": 0.0,
+          "range_95": [
+            -3.0,
+            3.0
+          ]
+        },
+        "vs_mean_control": {
+          "answers": 1.0,
+          "range_95": [
+            -3.33,
+            5.0
+          ]
+        },
+        "interaction": {
+          "answers": 1.0,
+          "range_95": [
+            -3.0,
+            6.0
+          ]
+        }
+      },
+      "reference_fixes_already_correct": 8
+    },
+    "large-pure": {
+      "size": "1.5B",
+      "recipe": "Q4_0",
+      "gate_storage": "Q4_0",
+      "source": 118,
+      "baseline": 112,
+      "source_losses": 7,
+      "baseline_bytes": 1006060576,
+      "added_bytes": 39567360,
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            11
+          ],
+          "singles": [
+            114,
+            112
+          ],
+          "correct": 113,
+          "gain": 1,
+          "fixed": 2,
+          "lost": 1,
+          "recovered": 2,
+          "pair_only": 1,
+          "interaction": -1
+        },
+        {
+          "blocks": [
+            2,
+            13
+          ],
+          "singles": [
+            111,
+            112
+          ],
+          "correct": 110,
+          "gain": -2,
+          "fixed": 0,
+          "lost": 2,
+          "recovered": 0,
+          "pair_only": 0,
+          "interaction": -1
+        },
+        {
+          "blocks": [
+            7,
+            18
+          ],
+          "singles": [
+            110,
+            113
+          ],
+          "correct": 112,
+          "gain": 0,
+          "fixed": 1,
+          "lost": 1,
+          "recovered": 1,
+          "pair_only": 0,
+          "interaction": 1
+        },
+        {
+          "blocks": [
+            12,
+            23
+          ],
+          "singles": [
+            113,
+            114
+          ],
+          "correct": 114,
+          "gain": 2,
+          "fixed": 2,
+          "lost": 0,
+          "recovered": 2,
+          "pair_only": 0,
+          "interaction": -1
+        }
+      ],
+      "target": {
+        "gain": {
+          "answers": 1.0,
+          "range_95": [
+            -2.0,
+            4.0
+          ]
+        },
+        "vs_mean_control": {
+          "answers": 1.0,
+          "range_95": [
+            -2.0,
+            4.33
+          ]
+        },
+        "interaction": {
+          "answers": -1.0,
+          "range_95": [
+            -4.0,
+            2.0
+          ]
+        }
+      },
+      "reference_fixes_already_correct": 7
+    },
+    "large-mixed": {
+      "size": "1.5B",
+      "recipe": "Q4_K_M",
+      "gate_storage": "Q4_K",
+      "source": 118,
+      "baseline": 117,
+      "source_losses": 3,
+      "baseline_bytes": 1117320736,
+      "added_bytes": 39567360,
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            11
+          ],
+          "singles": [
+            118,
+            115
+          ],
+          "correct": 117,
+          "gain": 0,
+          "fixed": 1,
+          "lost": 1,
+          "recovered": 1,
+          "pair_only": 0,
+          "interaction": 1
+        },
+        {
+          "blocks": [
+            2,
+            13
+          ],
+          "singles": [
+            118,
+            118
+          ],
+          "correct": 117,
+          "gain": 0,
+          "fixed": 1,
+          "lost": 1,
+          "recovered": 1,
+          "pair_only": 0,
+          "interaction": -2
+        },
+        {
+          "blocks": [
+            7,
+            18
+          ],
+          "singles": [
+            115,
+            117
+          ],
+          "correct": 116,
+          "gain": -1,
+          "fixed": 1,
+          "lost": 2,
+          "recovered": 1,
+          "pair_only": 0,
+          "interaction": 1
+        },
+        {
+          "blocks": [
+            12,
+            23
+          ],
+          "singles": [
+            117,
+            116
+          ],
+          "correct": 117,
+          "gain": 0,
+          "fixed": 1,
+          "lost": 1,
+          "recovered": 1,
+          "pair_only": 0,
+          "interaction": 1
+        }
+      ],
+      "target": {
+        "gain": {
+          "answers": 0.0,
+          "range_95": [
+            -3.0,
+            3.0
+          ]
+        },
+        "vs_mean_control": {
+          "answers": 0.33,
+          "range_95": [
+            0.0,
+            1.0
+          ]
+        },
+        "interaction": {
+          "answers": 1.0,
+          "range_95": [
+            0.0,
+            3.0
+          ]
+        }
+      },
+      "reference_fixes_already_correct": 8
+    }
+  },
+  "paired_differences": {
+    "small-mixed minus small-pure": {
+      "gain": {
+        "answers": -7.0,
+        "range_95": [
+          -13.0,
+          -1.0
+        ]
+      },
+      "vs_mean_control": {
+        "answers": -5.67,
+        "range_95": [
+          -12.33,
+          1.0
+        ]
+      },
+      "interaction": {
+        "answers": 0.0,
+        "range_95": [
+          -7.0,
+          7.0
+        ]
+      }
+    },
+    "large-mixed minus large-pure": {
+      "gain": {
+        "answers": -1.0,
+        "range_95": [
+          -5.0,
+          3.0
+        ]
+      },
+      "vs_mean_control": {
+        "answers": -0.67,
+        "range_95": [
+          -4.33,
+          3.0
+        ]
+      },
+      "interaction": {
+        "answers": 2.0,
+        "range_95": [
+          -2.0,
+          7.0
+        ]
+      }
+    },
+    "large-pure minus small-pure": {
+      "gain": {
+        "answers": -6.0,
+        "range_95": [
+          -13.0,
+          0.0
+        ]
+      },
+      "vs_mean_control": {
+        "answers": -5.67,
+        "range_95": [
+          -11.67,
+          0.33
+        ]
+      },
+      "interaction": {
+        "answers": -2.0,
+        "range_95": [
+          -9.0,
+          5.0
+        ]
+      }
+    },
+    "large-mixed minus small-mixed": {
+      "gain": {
+        "answers": 0.0,
+        "range_95": [
+          -4.0,
+          4.0
+        ]
+      },
+      "vs_mean_control": {
+        "answers": -0.67,
+        "range_95": [
+          -4.67,
+          3.67
+        ]
+      },
+      "interaction": {
+        "answers": 0.0,
+        "range_95": [
+          -5.0,
+          4.0
+        ]
+      }
+    }
+  }
+}

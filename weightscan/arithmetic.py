@@ -15,6 +15,7 @@ SUITE = "arithmetic-60-v1"
 CONTROL_SUITE = "arithmetic-90-v1"
 HOLDOUT_SUITE = "arithmetic-holdout-60-v1"
 INTERACTION_SUITE = "arithmetic-interaction-120-v1"
+REPLICATION_SUITE = "arithmetic-replication-120-v1"
 REPORT_SCHEMA = "weightscan-math-report-1"
 MAX_RUN_BYTES = 64 * 1024
 
@@ -119,8 +120,50 @@ INTERACTION_PROBLEMS = tuple(
     )
     for i, pair in enumerate(pairs, 1)
 )
+
+
+# Frozen with seed 202611 before recording the matched controls.
+REPLICATION_PROBLEMS = tuple(
+    (f"replication-{group}-{i}", op, list(pair))
+    for group, op, pairs in (
+        ("plain", "add", [
+            (73, 20), (11, 47), (10, 41), (24, 70), (80, 11),
+            (33, 50), (51, 26), (61, 25), (62, 21), (42, 51),
+            (64, 23), (22, 12), (82, 10), (42, 56), (44, 43),
+            (20, 68), (13, 12), (14, 64), (11, 74), (32, 36),
+            (41, 14), (13, 83), (32, 35), (63, 13), (10, 13),
+            (23, 52), (40, 47), (36, 23), (46, 40), (61, 26),
+        ]),
+        ("carry", "add", [
+            (53, 79), (99, 42), (28, 63), (93, 78), (57, 73),
+            (45, 66), (52, 69), (81, 38), (67, 99), (75, 32),
+            (76, 99), (34, 16), (80, 43), (39, 33), (92, 65),
+            (60, 68), (84, 97), (45, 71), (82, 75), (52, 56),
+            (37, 85), (73, 78), (32, 71), (94, 20), (21, 49),
+            (98, 45), (32, 73), (59, 83), (76, 60), (63, 18),
+        ]),
+        ("long", "add", [
+            (2324, 9390), (1453, 9919), (6930, 4995), (7459, 8089), (6554, 3447),
+            (4675, 1962), (4227, 1294), (4129, 1758), (2725, 9627), (6651, 9112),
+            (9076, 3804), (7188, 4904), (7515, 8071), (3518, 3898), (6887, 8900),
+            (4802, 4264), (6495, 1986), (3559, 9077), (5558, 6113), (5754, 4237),
+            (8951, 7277), (6484, 3251), (3279, 3067), (6650, 8425), (7738, 2047),
+            (5481, 1396), (1290, 4499), (8240, 4284), (7547, 6285), (5172, 4854),
+        ]),
+        ("product", "multiply", [
+            (18, 9), (29, 2), (43, 7), (19, 2), (20, 2),
+            (36, 2), (43, 6), (42, 8), (22, 4), (30, 5),
+            (48, 7), (17, 5), (44, 2), (30, 4), (14, 6),
+            (17, 7), (37, 2), (15, 4), (17, 4), (15, 5),
+            (33, 4), (19, 8), (44, 9), (40, 9), (19, 5),
+            (29, 6), (36, 9), (48, 4), (21, 5), (33, 2),
+        ]),
+    )
+    for i, pair in enumerate(pairs, 1)
+)
 SUITES = {SUITE: PAIRED_PROBLEMS, CONTROL_SUITE: PAIRED_PROBLEMS + CONTROLS,
-          HOLDOUT_SUITE: HOLDOUT, INTERACTION_SUITE: INTERACTION_PROBLEMS}
+          HOLDOUT_SUITE: HOLDOUT, INTERACTION_SUITE: INTERACTION_PROBLEMS,
+          REPLICATION_SUITE: REPLICATION_PROBLEMS}
 
 
 def template(digest, protocol=None, *, suite=SUITE):

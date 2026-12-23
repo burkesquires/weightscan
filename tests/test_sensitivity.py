@@ -11,7 +11,8 @@ import unittest
 from unittest.mock import patch
 
 from tests.test_regressions import info, write_gguf, write_st
-from weightscan.arithmetic import CONTROL_SUITE, HOLDOUT_SUITE, INTERACTION_SUITE, SUITE, SUITES, template
+from weightscan.arithmetic import (CONTROL_SUITE, HOLDOUT_SUITE, INTERACTION_SUITE,
+                                   REPLICATION_SUITE, SUITE, SUITES, template)
 from weightscan.cli import main
 
 
@@ -193,6 +194,37 @@ class SensitivityTests(unittest.TestCase):
         self.assertEqual(scores["multiply"]["total"], 20)
         self.assertNotIn("sqrt", scores)
         self.assertEqual(scores["all"]["source_losses"], 0)
+
+    def test_matched_replication_template(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(main(["audit-math", str(self.x), "--template", "--replication"]), 0)
+        run = json.loads(out.getvalue())
+        self.assertEqual(run["suite"], REPLICATION_SUITE)
+        questions = [(c["id"], c["operation"], c["operands"]) for c in run["cases"]]
+        self.assertEqual(hashlib.sha256(json.dumps(questions).encode()).hexdigest(),
+                         "9e04e719cfd2cbd732207b10561b2b4029fe4e6fedc50c2b02ee21229ef4e55b")
+        previous = {(op, tuple(sorted(args))) for suite, cases in SUITES.items() if suite != REPLICATION_SUITE
+                    for _, op, args in cases}
+        self.assertEqual(len({(op, tuple(sorted(args))) for _, op, args in questions} - previous), 120)
+        for key, op, (a, b) in questions:
+            group = key.split("-")[1]
+            if group == "product":
+                self.assertTrue(op == "multiply" and 11 <= a <= 49 and 2 <= b <= 9)
+            else:
+                digits = 4 if group == "long" else 2
+                self.assertEqual((op, len(str(a)), len(str(b))), ("add", digits, digits))
+                self.assertEqual(any(int(x) + int(y) >= 10 for x, y in zip(str(a), str(b))), group != "plain")
+        for path in (self.source, self.baseline, self.x):
+            run = template(hashlib.sha256(path.read_bytes()).hexdigest(), self.protocol, suite=REPLICATION_SUITE)
+            for case in run["cases"]:
+                case["answer"] = 0
+            path.with_suffix(".json").write_text(json.dumps(run))
+        scores = self.invoke(self.x)["variants"]["x"]["scores"]
+        for label in ("replication_plain", "replication_carry", "replication_long", "multiply"):
+            self.assertEqual(scores[label]["total"], 30)
+        self.record(self.x)
+        self.invoke(self.x, fail=True)
 
     def test_interaction_dispatch_and_fixed_strata(self):
         out = io.StringIO()

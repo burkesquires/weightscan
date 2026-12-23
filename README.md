@@ -21,10 +21,11 @@ weightscan --version
 
 ```sh
 python tools/demo_arithmetic.py
-python tools/check_sensitivity_pilot.py
+python tools/check_sensitivity_pilot.py --replication docs/pilot/replication
+python tools/analyze_transfer.py --check
 ```
 
-The first demo shows why a correct answer can still fail an audit. Both `512 × 252` and `504 × 256` give `129024`. Weightscan flags the calculator call that used the wrong inputs. The second command checks the published answer keys, record hashes and score changes. Rechecking the model bytes requires the [original checkpoints](docs/pilot/interaction/README.md#reproduce-the-runs-locally).
+The demo shows why a correct answer can still fail an audit. Both `512 × 252` and `504 × 256` give `129024`. Weightscan flags the calculator call that used the wrong inputs. The next two commands check the answer keys, record hashes and scores, then recompute the [transfer study](docs/pilot/transfer/README.md). Rechecking the model bytes requires the [original checkpoints](docs/pilot/interaction/README.md#reproduce-the-runs-locally).
 
 | What do you want to check? | Command | What to look for |
 | --- | --- | --- |
@@ -81,10 +82,13 @@ The [single-tensor study](docs/pilot/sensitivity/README.md) tested **44 of 170**
 | [Original questions and easier controls](docs/pilot/interaction/controls.json) | 46/90 | 12/90 | 15/90 | 15/90 | 15/90 |
 | [Earlier follow-up](docs/pilot/interaction/holdout.json) | 53/60 | 34/60 | 35/60 | 36/60 | 37/60 |
 | [New validation questions](docs/pilot/interaction/interaction.json) | 99/120 | 36/120 | 36/120 | 38/120 | **44/120** |
+| [Matched-control replication](docs/pilot/replication/pair-0-11-report.json) | 102/120 | 34/120 | 37/120 | 37/120 | **41/120** |
 
-On the first set, both gates fixed the same three mistakes. On the new set, the pair fixed nine mistakes and lost one correct answer. **Five additions stumped the baseline and both single-gate models.** The pair solved all five. For example, the baseline and each single gate answered `28 + 21` with `28`. The pair answered `49`.
+On the first set, both gates fixed the same three mistakes. On the first 120-question set, the pair fixed nine mistakes and lost one correct answer. **Five additions stumped the baseline and both single-gate models.** The pair solved all five. For example, the baseline and each single gate answered `28 + 21` with `28`. The pair answered `49`.
 
-The first two sets informed the choice of gates. We fixed the 120 new questions before testing the pair on them. The sets differ in difficulty, so compare models within a row. These results describe one model, conversion and prompting protocol. They cannot establish how the model reasons.
+The first two sets informed the choice of gates. We fixed each subsequent set before testing it. The sets differ in difficulty, so compare models within a row. These scores measure direct answers and cannot establish how the model reasons.
+
+**How far did the seven-answer gain carry?** On those same 120 replication questions, the 1.5B Q4_0 model gained one answer. Neither mixed-precision model gained any overall. Both mixed baselines already solved all eight problems the original pair had fixed. [Compare both model sizes and conversion recipes](docs/pilot/transfer/README.md).
 
 [Read the interaction study](docs/pilot/interaction/README.md) · [Understand the original 20/60 score](docs/pilot/calibration.md)
 
@@ -94,7 +98,7 @@ These proposed priorities focus first on validating the results. Release dates a
 
 | Priority | Work | How to evaluate it |
 | --- | --- | --- |
-| Next | Replicate the two-gate experiment | Choose the questions and comparison gates in advance. Test another model size and a mixed-precision conversion. Publish per-question gains, losses and storage costs. |
+| Next | Test the gates on harder, fresh questions | The [larger mixed model](docs/pilot/transfer/README.md) already scored 117/120. Calibrate difficulty on separate examples, then freeze a new test set. Compare the pair with gate 0 alone and three equally sized control pairs. |
 | Next | Measure false alarms in the scanner | Expand the [pinned corpus](docs/corpus.json) across formats and quantizers. Report false positives per model and per GiB alongside detection rates on controlled changes. |
 | Then | Extend the sensitivity map | Test the remaining 126 converted matrices in the pilot. Compare promising pairs with pairs that add the same number of bytes. Validate selections on fresh questions. |
 | Later | Broaden local file support | Add numerical comparisons for more packed GGUF layouts and resolve local Ollama manifests. Test each against known files, malformed inputs and unsupported layouts. |
@@ -112,6 +116,18 @@ These proposed priorities focus first on validating the results. Release dates a
 [![Answer comparison across the four runs. The pair solved five additions missed by the baseline and both single gates, but lost the correct answer to 46 × 4 from gate 11.](docs/pilot/interaction/interaction.png)](docs/pilot/interaction/interaction.png)
 
 *These 13 questions out of 120 changed between correct and incorrect across the four runs. Green cells show correct answers. Gray cells show the actual wrong answers.* [Explore the paired results](docs/pilot/interaction/README.md)
+
+### Did the result carry over to fresh questions?
+
+[![Blocks 0 and 11 gained seven correct answers, compared with four, one and minus four for the matched controls.](docs/pilot/replication/comparison.png)](docs/pilot/replication/comparison.png)
+
+*On 120 separate questions the target scored best among four equally sized pairs. The combined gain exceeded the sum of its individual gains by one answer, down from six in the earlier experiment.* [Read the replication study](docs/pilot/replication/README.md)
+
+### Did it carry over to other models and conversions?
+
+[![The pair gained seven correct answers on 0.5B Q4_0, one on 1.5B Q4_0 and zero on both mixed models.](docs/pilot/transfer/transfer.png)](docs/pilot/transfer/transfer.png)
+
+*The target beat every matched control only on the original 0.5B Q4_0 conversion. The three follow-ups used the same 120 questions.* [Explore the transfer study](docs/pilot/transfer/README.md)
 
 ## Audit recorded arithmetic
 

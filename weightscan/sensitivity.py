@@ -113,9 +113,10 @@ def _groups(suite):
     elif suite == arithmetic.HOLDOUT_SUITE:
         for label in ("add", "carry"):
             groups[f"holdout_{label}"] = [k for k, _, _ in problems if k.startswith(f"holdout-{label}-")]
-    elif suite == arithmetic.INTERACTION_SUITE:
+    elif suite in (arithmetic.INTERACTION_SUITE, arithmetic.REPLICATION_SUITE):
+        prefix = "interaction" if suite == arithmetic.INTERACTION_SUITE else "replication"
         for label in ("plain", "carry", "long"):
-            groups[f"interaction_{label}"] = [k for k, _, _ in problems if k.startswith(f"interaction-{label}-")]
+            groups[f"{prefix}_{label}"] = [k for k, _, _ in problems if k.startswith(f"{prefix}-{label}-")]
     for op in dict.fromkeys(op for _, op, _ in problems):
         groups[op] = [k for k, operation, _ in problems if operation == op]
     return groups

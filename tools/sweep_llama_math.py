@@ -14,8 +14,10 @@ from weightscan.formats import parse_gguf
 ROLES = ("attn_q", "attn_k", "attn_v", "attn_output", "ffn_gate", "ffn_up", "ffn_down")
 
 
-def convert(quantizer, source, dest, *targets):
-    flags = []
+def convert(quantizer, source, dest, *targets, recipe="Q4_0"):
+    if recipe not in ("Q4_0", "Q4_K_M"):
+        raise ValueError("Expected Q4_0 or Q4_K_M")
+    flags = ["--pure"] if recipe == "Q4_0" else []
     for target in targets:
         if target == "output.weight":
             flags += ["--leave-output-tensor"]
@@ -23,7 +25,7 @@ def convert(quantizer, source, dest, *targets):
             flags += ["--token-embedding-type", "f16"]
         else:
             flags += ["--tensor-type", f"^{re.escape(target)}$=f16"]
-    subprocess.run([str(quantizer), "--pure", *flags, str(source), str(dest), "Q4_0", "4"],
+    subprocess.run([str(quantizer), *flags, str(source), str(dest), recipe, "4"],
                    check=True, stdout=sys.stderr)
 
 

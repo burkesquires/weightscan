@@ -107,6 +107,7 @@ Use the same paired suite throughout an experiment. These templates also work wi
 | `--controls` | `arithmetic-90-v1` | Original 60 followed by 30 easier controls |
 | `--holdout` | `arithmetic-holdout-60-v1` | 20 single-digit sums, 20 single-digit products and 20 four-digit sums with carrying |
 | `--interaction` | `arithmetic-interaction-120-v1` | 30 each of two-digit sums without and with carrying, four-digit sums with carrying, and two-digit by single-digit products |
+| `--replication` | `arithmetic-replication-120-v1` | 120 separate questions with the same four groups as the interaction suite. Used for [matched controls](pilot/replication/README.md) and the [transfer study](pilot/transfer/README.md). |
 
 The holdout questions were separate from the first [pilot map](pilot/sensitivity/README.md). They are public now. Use fresh questions for future validation if you select tensors or tune settings on these results.
 

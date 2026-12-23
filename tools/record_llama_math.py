@@ -12,7 +12,8 @@ import tempfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from weightscan.arithmetic import CONTROL_SUITE, HOLDOUT_SUITE, INTERACTION_SUITE, SUITE, expression, template
+from weightscan.arithmetic import (CONTROL_SUITE, HOLDOUT_SUITE, INTERACTION_SUITE,
+                                   REPLICATION_SUITE, SUITE, expression, template)
 from weightscan.formats import parse_gguf
 
 
@@ -87,6 +88,8 @@ def main():
                          help="use 60 separate addition and multiplication questions")
     choices.add_argument("--interaction", dest="suite", action="store_const", const=INTERACTION_SUITE,
                          help="use the 120-question interaction validation set")
+    choices.add_argument("--replication", dest="suite", action="store_const", const=REPLICATION_SUITE,
+                         help="use the 120-question matched-control replication set")
     args = parser.parse_args()
     run = run_model(args.model, args.server, args.suite or SUITE)
     print(json.dumps(run, indent=2))
