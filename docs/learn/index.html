@@ -9,14 +9,16 @@
   <meta property="og:title" content="Why did the answer change? A guide to Weightscan">
   <meta property="og:description" content="Explore how changing two groups of weights affected a model’s answers to 120 math problems.">
   <meta property="og:image" content="https://burkesquires.github.io/weightscan/preview.png?v=@@edition@@">
-  <meta property="og:image:alt" content="Why did the answer change? A calculator with two orange keys displays 129024.">
+  <meta property="og:image:alt" content="Weightscan. A cyan scanning plane passes through an array of teal, violet and gold cubes.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#102935">
+  <meta name="theme-color" content="#0b1524">
   <style>@@style@@</style>
 </head>
 <body>
   <header class="top">
-    <a class="wordmark" href="#start">Weightscan</a>
+    <a class="wordmark" href="#start">Weightscan<span>Learning guide</span></a>
     <nav aria-label="Guide tools">
       <button id="share" type="button">Copy link</button>
       <a href="weightscan.pdf?v=@@edition@@" download>PDF</a>
@@ -26,16 +28,16 @@
   <main id="lesson" aria-label="Weightscan learning guide">
     <noscript>Enable JavaScript for the interactive examples or <a href="weightscan.pdf?v=@@edition@@">read the PDF guide</a>.</noscript>
     <section id="start" class="cover">
+      <img src="weightscan.jpg?v=@@edition@@" width="2720" height="1530"
+           alt="Weightscan. A cyan scanning plane passes through an array of teal, violet and gold cubes.">
       <div>
-        <p class="eyebrow">Weightscan</p>
         <h1>Why did the answer change?</h1>
-        <p>What happens when we make an AI model smaller, then put back two parts of the original?</p>
+        <p>We made an AI model smaller, then put back two groups of weights. See which math problems it solved.</p>
         <button class="primary screen" id="begin">Start the guide <span aria-hidden="true">→</span></button>
         <a class="print online" href="https://burkesquires.github.io/weightscan/">Open the interactive guide</a>
       </div>
-      <img src="calculator.jpg?v=@@edition@@" alt="A calculator displays 129024 above a grid of 16 keys. Two keys are orange.">
     </section>
-    <section id="audit" data-ref="tools/demo_arithmetic.py" data-source="Calculator demonstration">
+    <section id="audit" data-chapter="Checking answers" data-ref="tools/demo_arithmetic.py" data-source="Calculator demonstration">
       <h2>Can a correct answer hide a mistake?</h2>
       <p>Someone asked for <strong>512 × 252</strong>. The system returned <strong>129,024</strong>. Which calculator record matches the request?</p>
       <div class="choices" id="quiz">
@@ -46,7 +48,7 @@
       <p class="print">Both products equal 129,024. Only the second uses the numbers in the question.</p>
       <p class="take">This is a made-up example. Weightscan checks both the answer and the inputs in the calculator record.</p>
     </section>
-    <section id="evidence" data-ref="docs/ARITHMETIC.md#read-the-result" data-source="What the audit can check">
+    <section id="evidence" data-chapter="Checking answers" data-ref="docs/ARITHMETIC.md#read-the-result" data-source="What the audit can check">
       <h2>How did it get 129,024?</h2>
       <p>The same number could come from different kinds of work. What we can check depends on what the system recorded.</p>
       <dl>
@@ -56,7 +58,7 @@
       </dl>
       <p class="take">Our model experiments use direct answers. A separate program runs the model and records them for Weightscan to check.</p>
     </section>
-    <section id="files" data-ref="README.md#inspect-and-compare" data-source="File checks">
+    <section id="files" data-chapter="Inside a model" data-ref="README.md#inspect-and-compare" data-source="File checks">
       <h2>Do the model files match?</h2>
       <p>Two downloads can have the same filename and different contents. Weightscan checks GGUF and safetensors files on your computer without running the model.</p>
       <dl>
@@ -65,7 +67,7 @@
         <div><dt>Compare versions</dt><dd>Find which groups of numbers changed. Match each file to its own answer record.</dd></div>
       </dl>
     </section>
-    <section id="weights" data-ref="docs/ARITHMETIC.md#map-single-tensor-sensitivity" data-source="How tensor comparisons work">
+    <section id="weights" data-chapter="Inside a model" data-ref="docs/ARITHMETIC.md#map-single-tensor-sensitivity" data-source="How tensor comparisons work">
       <h2>What’s inside the file?</h2>
       <p>A <strong>weight</strong> is one number a model learns during training. A <strong>tensor</strong> holds a group of numbers. Here’s a tiny example.</p>
       <div class="split">
@@ -77,25 +79,25 @@
         <p>The highlighted number is one weight. The whole table is one tensor.<br><br>One real tensor in our test holds <strong data-value="weights"></strong> weights.</p>
       </div>
     </section>
-    <section id="compression" data-ref="docs/pilot/difficulty/mixed/conversion.json" data-source="Model conversion">
+    <section id="compression" data-chapter="Inside a model" data-ref="docs/pilot/difficulty/mixed/conversion.json" data-source="Model conversion">
       <h2>How does a model get smaller?</h2>
       <p>Imagine rounding 0.62 to 0.6. You keep less detail. <strong>Quantization</strong> does something similar for model weights. Here’s how much space it saved for Qwen2.5 1.5B.</p>
       <div id="sizes" class="bars"></div>
       <p class="take">We tried two recipes. Pure four-bit uses the same precision for each table we shrink. Mixed precision gives some tables more detail than others.</p>
     </section>
-    <section id="difficulty" data-ref="docs/pilot/calibration.md" data-source="Original difficulty check">
+    <section id="difficulty" data-chapter="Choosing a test" data-ref="docs/pilot/calibration.md" data-source="Original difficulty check">
       <h2>How good is 33%?</h2>
       <p>We asked a small model, Qwen2.5 0.5B, to give just the final number. Its score depended on which questions we asked.</p>
       <div class="figures" id="oldScores"></div>
       <p class="take">The first set included problems like 512 × 252. The easier set included 3 × 4. A score only makes sense alongside the test.</p>
     </section>
-    <section id="test" data-ref="docs/pilot/difficulty/PLAN.md" data-source="How we chose the questions">
+    <section id="test" data-chapter="Choosing a test" data-ref="docs/pilot/difficulty/PLAN.md" data-source="How we chose the questions">
       <h2>What if the test is too easy?</h2>
       <p>On an earlier test, our larger mixed model got <strong data-value="prior"></strong> right. Even a perfect fix could add only <span data-value="room"></span> answers.</p>
       <div id="room" class="bars"></div>
       <p class="take">We tried ten difficulty levels, then wrote a separate test with fresh sums and products. Every version of Qwen2.5 1.5B faced the same new questions, with no calculator.</p>
     </section>
-    <section id="gates" data-ref="docs/pilot/difficulty/README.md" data-source="Gate experiment">
+    <section id="gates" data-chapter="Restoring weights" data-ref="docs/pilot/difficulty/README.md" data-source="Gate experiment">
       <h2>What happens if we put weights back?</h2>
       <p>Our model has 28 stages called <strong>blocks</strong>, numbered 0 to 27. Each has a <strong>gate</strong> that helps control which signals pass through. We put back the original weights for one or two gates.</p>
       <div class="screen demo">
@@ -111,19 +113,19 @@
       <div class="print" id="gateTable"></div>
       <p class="take">Weightscan checked that every other tensor stayed the same. Each gate added about <strong data-value="cost"></strong> to the file.</p>
     </section>
-    <section id="recipes" data-ref="docs/pilot/difficulty/README.md#the-cost-of-a-second-gate" data-source="Comparison by recipe">
+    <section id="recipes" data-chapter="Restoring weights" data-ref="docs/pilot/difficulty/README.md#the-cost-of-a-second-gate" data-source="Comparison by recipe">
       <h2>Did the second gate help?</h2>
       <p>We started with gate 0 back in place. Then we restored gate 11 as well. The answer depended on how we compressed the model.</p>
       <div id="recipesTable"></div>
       <p class="take">On pure four-bit, gate 0 fixed <strong>67 × 75</strong>. Adding gate 11 changed the correct answer of <strong data-value="answer"></strong> back to <strong data-value="wrong"></strong>.</p>
     </section>
-    <section id="controls" data-ref="docs/pilot/difficulty/README.md#the-cost-of-a-second-gate" data-source="Matched controls">
+    <section id="controls" data-chapter="Restoring weights" data-ref="docs/pilot/difficulty/README.md#the-cost-of-a-second-gate" data-source="Matched controls">
       <h2>Would any two gates work?</h2>
       <p>We tried three other pairs on the mixed model. Each added the same number of bytes. These comparisons are the <strong>controls</strong>.</p>
       <div class="bars compact" id="controlsChart"></div>
       <p class="take">Blocks 0 and 11 beat the best control by <strong data-value="lead"></strong> correct answers. We tested four pairs, so others might do better.</p>
     </section>
-    <section id="map" data-ref="docs/pilot/difficulty/README.md#which-single-gate-helped-most" data-source="Full sensitivity map">
+    <section id="map" data-chapter="Restoring weights" data-ref="docs/pilot/difficulty/README.md#which-single-gate-helped-most" data-source="Full sensitivity map">
       <h2>Which single gates mattered most?</h2>
       <p>A <strong>sensitivity map</strong> shows how the score changes when we restore one tensor at a time.<span class="screen"> Each tile shows the block number above the score change. Choose one to see the fixes and losses.</span><span class="print"> Here are four examples from the 28 gates we tested.</span></p>
       <div class="screen">
@@ -133,7 +135,7 @@
       <div class="print" id="ties"></div>
       <p class="take">Blocks 0, 2 and 14 tied for first. Gate 0 kept every previous success. Gate 2 fixed one more mistake but lost a correct answer.</p>
     </section>
-    <section id="limits" data-ref="docs/pilot/difficulty/README.md#how-much-could-the-question-mix-matter" data-source="Evidence and limitations">
+    <section id="limits" data-chapter="Interpreting the results" data-ref="docs/pilot/difficulty/README.md#how-much-could-the-question-mix-matter" data-source="Evidence and limitations">
       <h2>What can we conclude?</h2>
       <p>The mixed model went from <strong data-value="before"></strong> to <strong data-value="after"></strong> correct answers out of 120. We can check which answers changed. The scores alone can’t tell us how the model did the math.</p>
       <dl>

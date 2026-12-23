@@ -6,11 +6,12 @@ from pathlib import Path
 from matplotlib.figure import Figure
 from matplotlib.patches import FancyBboxPatch
 
+from visual_theme import AXIS, CYAN, GOLD, GRID, INK, MUTED, NAVY, PANEL, VIOLET
+
 
 ROLES = ("attn_q", "attn_k", "attn_v", "attn_output", "ffn_gate", "ffn_up", "ffn_down")
-INK, MUTED = "#142e42", "#475f72"
-COLORS = {-4: "#8b2d19", -3: "#ad4120", -2: "#de7542", -1: "#ffcfab",
-          0: "#ecf0f3", 1: "#b5e5dc", 2: "#49b3a3", 3: "#076d64"}
+COLORS = {-4: GOLD, -3: "#edaa54", -2: "#895926", -1: "#513b2c",
+          0: PANEL, 1: "#124851", 2: "#14706f", 3: CYAN}
 
 
 def draw_replication(folder, output):
@@ -24,18 +25,18 @@ def draw_replication(folder, output):
     base = reports[0]["pair"]["scores"]["all"]["baseline_correct"]
     gains = [r["pair"]["scores"]["all"]["net_correct"] for r in reports]
     contrasts = [r["pair"]["interactions"]["all"]["interaction_correct"] for r in reports]
-    fig = Figure(figsize=(10.4, 4.8), dpi=150)
+    fig = Figure(facecolor=NAVY, figsize=(10.4, 4.8), dpi=150)
     fig.text(.04, .89, "Two restored gates versus matched controls", color=INK, size=19, weight="bold")
     fig.text(.04, .81, f"Qwen2.5-0.5B-Instruct    /    {base} of 120 correct at Q4_0    /    "
              "12.53 MB added per pair", color=MUTED, size=11)
     limit = max(2, max(map(abs, gains + contrasts)) + 2)
     for i, (title, values) in enumerate((("Gain over Q4_0", gains), ("Interaction", contrasts))):
-        ax = fig.add_axes((.18 + .425*i, .235, .365, .45))
+        ax = fig.add_axes((.18 + .425*i, .235, .365, .45), facecolor=NAVY)
         ax.set_title(title, size=12, color=INK, weight="bold", pad=12)
         ax.set_xlim(-limit, limit)
         ax.set_ylim(3.55, -.55)
-        ax.axvline(0, color="#9caeba", lw=1)
-        ax.barh(range(4), values, height=.53, color=["#076d64"] + ["#68879e"]*3)
+        ax.axvline(0, color=AXIS, lw=1)
+        ax.barh(range(4), values, height=.53, color=[CYAN] + [VIOLET]*3)
         for y, v in enumerate(values):
             ax.text(v + (.35 if v >= 0 else -.35), y, f"{v:+}" if v else "0",
                     ha="left" if v >= 0 else "right", va="center", color=INK, weight="bold")
@@ -50,7 +51,7 @@ def draw_replication(folder, output):
              size=10, color=INK)
     fig.text(.04, .063, "A pair can have a positive interaction even if its accuracy falls. Read both columns together.",
              size=10, color=MUTED)
-    fig.savefig(output, facecolor="white")
+    fig.savefig(output, facecolor=NAVY)
 
 
 def draw_pair(report, output):
@@ -66,16 +67,15 @@ def draw_pair(report, output):
     totals = [sum(x == y for x, y in zip(column, expected)) for column in answers]
     changes = [i for i, y in enumerate(expected) if len({v[i] == y for v in answers}) > 1]
     height = 344 + 38 * len(changes)
-    fig = Figure(figsize=(11.2, height / 100), dpi=150)
+    fig = Figure(facecolor=NAVY, figsize=(11.2, height / 100), dpi=150)
     ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 1120), ylim=(height, 0))
     ax.set_axis_off()
-    green = "#076d64"
 
     def text(x, y, label, size=10, color=INK, bold=False, center=False):
         ax.text(x, y, label, fontsize=size, color=color, weight="bold" if bold else "normal",
                 ha="center" if center else "left", va="center", fontfamily="DejaVu Sans")
 
-    text(42, 37, "QWEN2.5  0.5B INSTRUCT     /     Q4_0  +  FP16 FEED-FORWARD GATES", 10, green, True)
+    text(42, 37, "QWEN2.5  0.5B INSTRUCT     /     Q4_0  +  FP16 FEED-FORWARD GATES", 10, CYAN, True)
     text(42, 83, "What changed when both gates were restored?", 21, bold=True)
     text(42, 127, f"Correct answers on {len(cases)} questions.  The table shows the {len(changes)} questions "
          "where correctness changed across the four runs.", 11, MUTED)
@@ -84,9 +84,9 @@ def draw_pair(report, output):
     text(247, 194, "Answer", 10, MUTED, True, True)
     for x, label, n in zip(xs, ("Baseline", "Gate 0", "Gate 11", "Both gates"), totals):
         text(x, 173, label, 10, MUTED, True, True)
-        text(x, 205, f"{n}/{len(cases)}", 14, green if x == xs[-1] else INK, True, True)
+        text(x, 205, f"{n}/{len(cases)}", 14, CYAN if x == xs[-1] else INK, True, True)
     text(919, 194, "Combined result", 10, MUTED, True)
-    ax.plot([42, 1078], [231, 231], color="#cedbe1", lw=1)
+    ax.plot([42, 1078], [231, 231], color=GRID, lw=1)
     effects = pair["interactions"]["all"]
     for j, i in enumerate(changes):
         y = 259 + j * 38
@@ -96,23 +96,23 @@ def draw_pair(report, output):
         for x, column in zip(xs, answers):
             correct = column[i] == target
             ax.add_patch(FancyBboxPatch((x-73, y-16), 146, 32, boxstyle="round,pad=0,rounding_size=4",
-                                        facecolor=green if correct else "#edf1f4", edgecolor="none"))
-            text(x, y, f"{column[i]}", 11, "white" if correct else MUTED, correct, True)
+                                        facecolor=CYAN if correct else PANEL, edgecolor="none"))
+            text(x, y, f"{column[i]}", 11, NAVY if correct else MUTED, correct, True)
         if c["id"] in effects["pair_only_gains"]:
-            label, color = "Pair only", green
+            label, color = "Pair only", CYAN
         elif c["id"] in effects["lost_single_gains"]:
-            label, color = "Gain lost", "#983a16"
+            label, color = "Gain lost", GOLD
         elif c["baseline"] == target and pair["answers"][i] != target:
-            label, color = "Baseline loss", "#983a16"
+            label, color = "Baseline loss", GOLD
         elif c["baseline"] == target:
             label, color = "Baseline kept", MUTED
         else:
             label, color = "Gain kept", INK
         text(919, y, label, 10, color, True)
-    ax.plot([42, 1078], [height-64, height-64], color="#cedbe1", lw=1)
-    text(42, height-32, "Green cells are correct.  Gray cells show wrong answers.  "
+    ax.plot([42, 1078], [height-64, height-64], color=GRID, lw=1)
+    text(42, height-32, "Bold on cyan means correct.  Dark cells show errors.  "
          "“Pair only” means the baseline and both single-gate runs missed it.", 10, MUTED)
-    fig.savefig(output, facecolor="white")
+    fig.savefig(output, facecolor=NAVY)
 
 
 def draw(report, output):
@@ -122,7 +122,7 @@ def draw(report, output):
     if report["suite"] != "arithmetic-90-v1" or report["analysis_status"] != "complete":
         raise ValueError("Expected a completed 90-question Qwen map")
     base = next(iter(rows.values()))["scores"]["all"]["baseline_correct"]
-    fig = Figure(figsize=(12, 8), dpi=150)
+    fig = Figure(facecolor=NAVY, figsize=(12, 8), dpi=150)
     ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 1200), ylim=(800, 0))
     ax.set_axis_off()
 
@@ -142,9 +142,9 @@ def draw(report, output):
                                     facecolor=fill, edgecolor="none"))
         mark = "*" if scores["lost"] and n == 0 else ""
         value = f"{n:+d}" if n else "0"
-        label(x, y, value + mark, 13, "white" if n >= 3 or n <= -3 else INK, True, True)
+        label(x, y, value + mark, 13, NAVY if n >= 3 or n <= -3 else INK, True, True)
 
-    label(48, 42, "QWEN2.5  0.5B INSTRUCT     /     Q4_0  →  ONE FP16 MATRIX", 10, "#076d64", True)
+    label(48, 42, "QWEN2.5  0.5B INSTRUCT     /     Q4_0  →  ONE FP16 MATRIX", 10, CYAN, True)
     label(48, 89, "How much does restoring one matrix change the score?", 21, bold=True)
     label(48, 134, f"Cells show the net change in correct answers from a baseline of {base}/90.  "
           "Each cell is a separate model run.", 12, MUTED)
@@ -157,7 +157,7 @@ def draw(report, output):
         label(48, y, f"Block {block}", 11, bold=True)
         for j, role in enumerate(ROLES):
             cell(207+109*j, y, 101, f"blk.{block}.{role}.weight")
-    ax.plot([929, 929], [228, 412], color="#cbd6dd", lw=1)
+    ax.plot([929, 929], [228, 412], color=GRID, lw=1)
     for i, (name, title) in enumerate((("token_embd", "Embedding"), ("output", "Output"))):
         label(958, 286+54*i, title, 11)
         cell(1115, 286+54*i, 78, name+".weight")
@@ -169,11 +169,11 @@ def draw(report, output):
         cell(x, y, 75, f"blk.{block}.ffn_gate.weight")
     label(48, 557, "FFN gate", 11, bold=True)
     label(48, 651, "FFN gate", 11, bold=True)
-    ax.plot([48, 1152], [706, 706], color="#cbd6dd", lw=1)
+    ax.plot([48, 1152], [706, 706], color=GRID, lw=1)
     label(48, 738, "0*  A gain and a loss canceled out.     0  No change in which answers were correct.     "
           "—  Untested.", 10, MUTED)
     label(48, 767, "The lower panel repeats blocks 0, 11 and 22. The other 21 gates were selected after the first sweep.", 10, MUTED)
-    fig.savefig(output, facecolor="white")
+    fig.savefig(output, facecolor=NAVY)
 
 
 if __name__ == "__main__":

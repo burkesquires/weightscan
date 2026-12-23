@@ -6,10 +6,10 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import MultipleLocator
 
 from analyze_difficulty import summarize
+from visual_theme import AXIS, CYAN, GOLD, GRID, INK, MUTED, NAVY, PANEL, VIOLET
 
 
-INK, MUTED, GRID = "#142e42", "#475f72", "#e2e9ef"
-GAIN, LOSS, OTHER = "#026e67", "#b44327", "#5577b4"
+GAIN, LOSS, OTHER = CYAN, GOLD, VIOLET
 
 
 def signed(n):
@@ -17,9 +17,10 @@ def signed(n):
 
 
 def axis(ax):
+    ax.set_facecolor(NAVY)
     ax.set_axisbelow(True)
     ax.grid(axis="x", color=GRID)
-    ax.axvline(0, color="#79949e", lw=1.2, zorder=0.8)
+    ax.axvline(0, color=AXIS, lw=1.2, zorder=0.8)
     ax.set_yticks([])
     ax.tick_params(axis="x", labelsize=9, length=0, colors=MUTED)
     for side in ax.spines.values():
@@ -27,7 +28,7 @@ def axis(ax):
 
 
 def comparison(results, output):
-    fig = Figure(figsize=(12, 5.6), dpi=150)
+    fig = Figure(facecolor=NAVY, figsize=(12, 5.6), dpi=150)
     fig.text(.045, .90, "Does adding the second gate help?", fontsize=22, color=INK, weight="bold")
     fig.text(.045, .83, "Qwen2.5-1.5B-Instruct   /   120 fresh problems   /   Difference in correct answers",
              fontsize=12, color=MUTED)
@@ -39,7 +40,7 @@ def comparison(results, output):
     for i, (_, title) in enumerate(rows):
         fig.text(.045, .627 - .115*i, title, color=INK, fontsize=12, va="center",
                  weight="bold" if i == 2 else "normal")
-    for j, (name, label, color) in enumerate([("pure", "Q4_0", "#315678"), ("mixed", "Q4_K_M", GAIN)]):
+    for j, (name, label, color) in enumerate([("pure", "Q4_0", VIOLET), ("mixed", "Q4_K_M", GAIN)]):
         condition = results[name]
         ax = fig.add_axes((.275 + .36*j, .225, .30, .46))
         axis(ax)
@@ -52,19 +53,19 @@ def comparison(results, output):
             entry = condition["effects"][metric]
             point = entry["answers"]
             ax.plot(entry["range_95"], [i, i], color=color, lw=3, solid_capstyle="round")
-            ax.scatter(point, i, color=color, s=55, edgecolors="white", zorder=4)
+            ax.scatter(point, i, color=color, s=55, edgecolors=NAVY, zorder=4)
             ax.annotate(signed(point), (point, i), xytext=(0, 9), textcoords="offset points",
                         ha="center", color=color, fontsize=10, weight="bold",
-                        bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
+                        bbox=dict(facecolor=NAVY, edgecolor="none", pad=0.8))
     fig.text(.045, .09, "The pair restores gates 0 and 11. Each control pair adds the same number of bytes.",
              fontsize=10.5, color=INK)
     fig.text(.045, .038, "Dots show observed differences. Lines cover the central 95% of 20,000 paired question resamples.",
              fontsize=10.5, color=MUTED)
-    fig.savefig(output, facecolor="white")
+    fig.savefig(output, facecolor=NAVY)
 
 
 def gate_map(results, output):
-    fig = Figure(figsize=(12, 8), dpi=150)
+    fig = Figure(facecolor=NAVY, figsize=(12, 8), dpi=150)
     data = results["mixed"]
     gates = data["gates"]
     fig.text(.04, .925, "Which gates changed the most answers?", fontsize=22, color=INK, weight="bold")
@@ -92,13 +93,13 @@ def gate_map(results, output):
             net = row["gain"]
             weight = "bold" if block in ("0", "11") else "normal"
             if i % 2 == 0:
-                ax.axhspan(i-.5, i+.5, color="#f5f8fa", zorder=-1)
+                ax.axhspan(i-.5, i+.5, color=PANEL, zorder=-1)
             for start, width, color in [(0, -row["lost"], LOSS), (0, row["recovered"], GAIN),
                                         (row["recovered"], row["fixed"]-row["recovered"], OTHER)]:
                 if width:
                     ax.barh(i, width, left=start, height=.59, color=color)
                     ax.text(start + width/2, i, str(abs(width)), ha="center", va="center",
-                            color="white", size=9, weight="bold")
+                            color=NAVY, size=9, weight="bold")
             for x, label, color in [(-.14, block, INK), (1.145, signed(net),
                                        GAIN if net > 0 else LOSS if net < 0 else MUTED)]:
                 ax.text(x, i, label, transform=ax.get_yaxis_transform(), ha="center", va="center",
@@ -107,7 +108,7 @@ def gate_map(results, output):
              fontsize=10, color=INK)
     fig.text(.04, .022, "Only changes between correct and incorrect count. This exploratory scan uses the same 120 questions across all 28 blocks.",
              fontsize=10, color=MUTED)
-    fig.savefig(output, facecolor="white")
+    fig.savefig(output, facecolor=NAVY)
 
 
 if __name__ == "__main__":

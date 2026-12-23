@@ -93,7 +93,7 @@ for (const [k, g] of gates) {
   const button = node('button');
   button.dataset.block = k;
   button.setAttribute('aria-label', 'Block ' + k + ', change ' + delta(g.gain));
-  button.style.setProperty('--gain', Math.abs(g.gain) * 0.09 + 0.10);
+  button.style.setProperty('--gain', Math.min(.3, Math.abs(g.gain) * .046));
   if (g.gain < 0) button.className = 'loss';
   button.append(node('span', k), node('strong', delta(g.gain)));
   button.addEventListener('click', () => inspect(k));
@@ -108,6 +108,8 @@ pages.forEach((page, i) => {
   const title = page.querySelector('h1,h2').textContent;
   $('topics').add(new Option((i+1) + '. ' + title, page.id));
   if (!i) return;
+  const chapter = node('p', page.dataset.chapter, 'chapter');
+  page.prepend(chapter);
   const source = node('a', page.dataset.source);
   source.href = 'https://github.com/burkesquires/weightscan/blob/main/' + page.dataset.ref;
   const footer = node('div', undefined, 'source');

@@ -1,4 +1,4 @@
-# Weightscan
+[![Weightscan](docs/learn/weightscan.jpg)](https://burkesquires.github.io/weightscan/)
 
 Weightscan checks **safetensors and GGUF** files offline. Use it to verify a download against a trusted copy, find which tensors changed between checkpoints, or check how those changes affected recorded arithmetic answers.
 
@@ -122,7 +122,7 @@ These proposed priorities focus first on validating the results. Release dates a
 
 [![Answer comparison across the four runs. The pair solved five additions missed by the baseline and both single gates, but lost the correct answer to 46 × 4 from gate 11.](docs/pilot/interaction/interaction.png)](docs/pilot/interaction/interaction.png)
 
-*These 13 questions out of 120 changed between correct and incorrect across the four runs. Green cells show correct answers. Gray cells show the actual wrong answers.* [Explore the paired results](docs/pilot/interaction/README.md)
+*These 13 questions out of 120 changed between correct and incorrect across the four runs. Bold numbers on cyan show correct answers. Dark cells show what the model answered incorrectly.* [Explore the paired results](docs/pilot/interaction/README.md)
 
 ### Did the result carry over to fresh questions?
 

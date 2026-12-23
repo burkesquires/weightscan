@@ -8,12 +8,14 @@ from shutil import copyfile
 from analyze_difficulty import STUDY, summarize
 from analyze_transfer import PILOT, summarize as transfer_summary
 from check_sensitivity_pilot import load_report, validated_records
+from visual_theme import css_colors
 from weightscan import __version__
 from weightscan.difficulty import CHALLENGE
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "docs" / "learn"
+COVER = TEMPLATE / "weightscan.jpg"
 
 
 def verified_data():
@@ -64,6 +66,7 @@ def build(output):
     html = (TEMPLATE / "index.html").read_text(encoding="utf-8")
     for token, value in {
             "@@style@@": (TEMPLATE / "style.css").read_text(encoding="utf-8"),
+            "@@colors@@": css_colors(),
             "@@code@@": (TEMPLATE / "guide.js").read_text(encoding="utf-8"),
             "@@evidence@@": json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c"),
     }.items():
@@ -72,11 +75,11 @@ def build(output):
         html = html.replace(token, value)
     # Keep stable download paths while refreshing cached covers and handouts.
     edition = hashlib.sha256(html.encode("utf-8"))
-    edition.update((TEMPLATE / "calculator.jpg").read_bytes())
+    edition.update(COVER.read_bytes())
     html = html.replace("@@edition@@", edition.hexdigest()[:12])
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(html, encoding="utf-8")
-    copyfile(TEMPLATE / "calculator.jpg", output / "calculator.jpg")
+    copyfile(COVER, output / COVER.name)
 
 
 if __name__ == "__main__":

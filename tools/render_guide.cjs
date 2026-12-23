@@ -22,9 +22,20 @@ async function run(browser) {
   const ids = await page.locator('section').evaluateAll(nodes => nodes.map(n => n.id));
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(await page.locator('#topics option').count(), ids.length);
-  assert(await page.locator('.cover img').evaluate(img => img.naturalWidth > 0));
+  const artwork = page.locator('.cover img');
+  assert(await artwork.evaluate(img => img.naturalWidth > 0 && img.naturalWidth * 9 === img.naturalHeight * 16));
   if (!online) {
-    await page.locator('.cover').screenshot({path:path.join(root,'preview.png')});
+    // Use the full artwork for social cards without interactive controls.
+    const card = await browser.newPage({viewport:{width:1200, height:675}});
+    const src = await artwork.evaluate(img => img.src);
+    await card.goto(src);
+    await card.locator('img').evaluate(async img => {
+      await img.decode();
+      img.style.cssText = 'display:block;width:100vw;height:auto;margin:0';
+      document.body.style.margin = '0';
+    });
+    await card.screenshot({path:path.join(root,'preview.png')});
+    await card.close();
     await page.emulateMedia({media:'print'});
     const layout = await page.locator('section').evaluateAll(pages => pages.map(s => {
       const box = s.getBoundingClientRect();
@@ -46,6 +57,16 @@ async function run(browser) {
     for (const id of ids) {
       await page.selectOption('#topics', id);
       await page.waitForSelector('#' + id + ':visible', {timeout:4000});
+      if (id === 'start') {
+        const img = await artwork.boundingBox();
+        const title = await page.locator('h1').boundingBox();
+        const begin = await page.locator('#begin').boundingBox();
+        assert(Math.abs(img.width * 9/16 - img.height) < 1, 'Cover aspect ratio at ' + width);
+        assert(title.y >= img.y + img.height * (width > 800 ? .58 : .99),
+               'Title overlaps the Weightscan wordmark at ' + width);
+        assert(begin.y + begin.height <= (await page.locator('.bottom').boundingBox()).y,
+               'Cover navigation overlaps the call to action at ' + width);
+      }
       const metrics = await page.evaluate(() => {
         const visible = [...document.querySelectorAll('main section')].filter(s => s.offsetHeight);
         const s = visible[0];
@@ -58,7 +79,7 @@ async function run(browser) {
       assert(metrics[0] <= width && metrics[1] === 1 && metrics[2] >= -1,
              'Screen overflow or overlap on ' + id + ' at ' + width + ' ' + metrics);
       if (preview && [1280,390].includes(width)) {
-        await page.screenshot({path:path.join(preview, width+'-'+id+'.png'),fullPage:true});
+        await page.screenshot({path:path.join(preview, width+'-'+id+'.png'),fullPage:id !== 'start'});
       }
     }
   }
