@@ -7,6 +7,7 @@ from math import isqrt
 from pathlib import Path
 
 from . import __version__
+from .difficulty import CALIBRATION, CALIBRATION_SUITE, CHALLENGE, CHALLENGE_SUITE
 from .formats import unique_object
 
 RUN_SCHEMA = "weightscan-math-run-1"
@@ -163,7 +164,8 @@ REPLICATION_PROBLEMS = tuple(
 )
 SUITES = {SUITE: PAIRED_PROBLEMS, CONTROL_SUITE: PAIRED_PROBLEMS + CONTROLS,
           HOLDOUT_SUITE: HOLDOUT, INTERACTION_SUITE: INTERACTION_PROBLEMS,
-          REPLICATION_SUITE: REPLICATION_PROBLEMS}
+          REPLICATION_SUITE: REPLICATION_PROBLEMS, CALIBRATION_SUITE: CALIBRATION,
+          CHALLENGE_SUITE: CHALLENGE}
 
 
 def template(digest, protocol=None, *, suite=SUITE):

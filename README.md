@@ -2,6 +2,10 @@
 
 Weightscan checks **safetensors and GGUF** files offline. Use it to verify a download against a trusted copy, find which tensors changed between checkpoints, or check how those changes affected recorded arithmetic answers.
 
+**[Start the interactive guide](https://burkesquires.github.io/weightscan/)** · [Download the illustrated PDF](https://burkesquires.github.io/weightscan/weightscan.pdf) · [Try the gate experiment](https://burkesquires.github.io/weightscan/#gates)
+
+New to model weights? Check a calculator record, switch between recorded model runs and explore all 28 gates. The guide runs in your browser without a model download.
+
 The command-line tool reads files and **never runs the model**. The optional [research recorder](tools/record_llama_math.py) runs a trusted local GGUF to collect answers separately.
 
 **Alpha · 0.2.0** · [Quick start](#quick-start) · [Integrity checks](#inspect-and-compare) · [Research results](#what-the-arithmetic-pilot-found) · [Roadmap](#roadmap) · [Charts](#the-experiments-in-pictures) · [Format support](docs/FORMAT_SUPPORT.md)
@@ -23,9 +27,10 @@ weightscan --version
 python tools/demo_arithmetic.py
 python tools/check_sensitivity_pilot.py --replication docs/pilot/replication
 python tools/analyze_transfer.py --check
+python tools/analyze_difficulty.py --check
 ```
 
-The demo shows why a correct answer can still fail an audit. Both `512 × 252` and `504 × 256` give `129024`. Weightscan flags the calculator call that used the wrong inputs. The next two commands check the answer keys, record hashes and scores, then recompute the [transfer study](docs/pilot/transfer/README.md). Rechecking the model bytes requires the [original checkpoints](docs/pilot/interaction/README.md#reproduce-the-runs-locally).
+The demo shows why a correct answer can still fail an audit. Both `512 × 252` and `504 × 256` give `129024`. Weightscan flags the calculator call that used the wrong inputs. The remaining commands recheck the recorded answers, hashes, scores and sensitivity maps. Rechecking the model bytes requires the [original checkpoints](docs/pilot/interaction/README.md#reproduce-the-runs-locally).
 
 | What do you want to check? | Command | What to look for |
 | --- | --- | --- |
@@ -90,6 +95,8 @@ The first two sets informed the choice of gates. We fixed each subsequent set be
 
 **How far did the seven-answer gain carry?** On those same 120 replication questions, the 1.5B Q4_0 model gained one answer. Neither mixed-precision model gained any overall. Both mixed baselines already solved all eight problems the original pair had fixed. [Compare both model sizes and conversion recipes](docs/pilot/transfer/README.md).
 
+**What changed on harder problems?** On [120 fresh questions](docs/pilot/difficulty/README.md), the same 1.5B mixed model went from **78 to 88 correct** with both gates restored. Gate 0 alone scored 84. On pure Q4_0 the pair went from 71 to 72, two behind gate 0 alone. The benefit of the second gate depended on the conversion and the questions.
+
 [Read the interaction study](docs/pilot/interaction/README.md) · [Understand the original 20/60 score](docs/pilot/calibration.md)
 
 ## Roadmap
@@ -98,7 +105,7 @@ These proposed priorities focus first on validating the results. Release dates a
 
 | Priority | Work | How to evaluate it |
 | --- | --- | --- |
-| Next | Test the gates on harder, fresh questions | The [larger mixed model](docs/pilot/transfer/README.md) already scored 117/120. Calibrate difficulty on separate examples, then freeze a new test set. Compare the pair with gate 0 alone and three equally sized control pairs. |
+| Next | Validate the [1.5B gate map](docs/pilot/difficulty/README.md) | Freeze the candidate gates before collecting another set of answers. Test whether their gains persist across fresh questions and a second prompt. Report regressions and storage costs. |
 | Next | Measure false alarms in the scanner | Expand the [pinned corpus](docs/corpus.json) across formats and quantizers. Report false positives per model and per GiB alongside detection rates on controlled changes. |
 | Then | Extend the sensitivity map | Test the remaining 126 converted matrices in the pilot. Compare promising pairs with pairs that add the same number of bytes. Validate selections on fresh questions. |
 | Later | Broaden local file support | Add numerical comparisons for more packed GGUF layouts and resolve local Ollama manifests. Test each against known files, malformed inputs and unsupported layouts. |
@@ -128,6 +135,12 @@ These proposed priorities focus first on validating the results. Release dates a
 [![The pair gained seven correct answers on 0.5B Q4_0, one on 1.5B Q4_0 and zero on both mixed models.](docs/pilot/transfer/transfer.png)](docs/pilot/transfer/transfer.png)
 
 *The target beat every matched control only on the original 0.5B Q4_0 conversion. The three follow-ups used the same 120 questions.* [Explore the transfer study](docs/pilot/transfer/README.md)
+
+### Was a second gate worth the extra storage on harder questions?
+
+[![On 120 harder problems, adding gate 11 to gate 0 gained four correct answers on mixed precision and lost two on pure Q4_0.](docs/pilot/difficulty/comparison.png)](docs/pilot/difficulty/comparison.png)
+
+*The 1.5B study used separate questions to select difficulty. Each restored gate cost about 19.8 MB.* [Explore the 28-gate map and the matched controls](docs/pilot/difficulty/README.md)
 
 ## Audit recorded arithmetic
 

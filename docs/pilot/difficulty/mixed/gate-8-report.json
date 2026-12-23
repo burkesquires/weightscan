@@ -1,0 +1,1171 @@
+{
+  "schema_version": "weightscan-sensitivity-1",
+  "tool_version": "0.2.0",
+  "errors": [],
+  "execution_verified": false,
+  "suite": "arithmetic-challenge-120-v1",
+  "protocol": {
+    "runtime": "llama-server b1-39febd2ad sha256=00089aaa72646759fbaae9fa38ab0e47a984b40cf9e3d544dcea9db455d4e154 --offline --no-webui --no-agent --no-jinja --no-cache-prompt --no-warmup --parallel 1 --ctx-size 512 --threads 4 --device none --gpu-layers 0",
+    "prompt_template": "<|im_start|>system\nAnswer with just the nonnegative integer, no commas or explanation.<|im_end|>\n<|im_start|>user\nWhat is {question}?<|im_end|>\n<|im_start|>assistant\n",
+    "decoding": "{\"cache_prompt\": false, \"grammar\": \"root ::= [0-9]{1,18}\", \"n_predict\": 20, \"seed\": 42, \"temperature\": 0}",
+    "tools": "disabled"
+  },
+  "source": {
+    "model_sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+    "record_sha256": "f0e3017bcf2e55827e37f5bfb43e916b2efbe0efb1805beca57762f771a9ff43",
+    "size_bytes": 3560416288,
+    "format": "gguf",
+    "tensor_count": 339
+  },
+  "baseline": {
+    "model_sha256": "93bca95df5e97f277ffabf7a7dbd075c35aa5d7b8e4780dc7e13acc119ce144f",
+    "record_sha256": "1e968d3e3a1296e05de1e077e5ddb1f96e4efd741f3b7d921cd5414372daf864",
+    "size_bytes": 1117320736,
+    "format": "gguf",
+    "tensor_count": 339
+  },
+  "baseline_repeat": {
+    "record_sha256": "1e968d3e3a1296e05de1e077e5ddb1f96e4efd741f3b7d921cd5414372daf864",
+    "answers_match": true
+  },
+  "changed_tensors": 198,
+  "tested_tensors": 1,
+  "cases": [
+    {
+      "id": "challenge-a6-1",
+      "question": "292063 + 404372",
+      "expected": 696435,
+      "source": 696435,
+      "baseline": 696435
+    },
+    {
+      "id": "challenge-a6-2",
+      "question": "854709 + 577668",
+      "expected": 1432377,
+      "source": 1432377,
+      "baseline": 1432377
+    },
+    {
+      "id": "challenge-a6-3",
+      "question": "266697 + 805183",
+      "expected": 1071880,
+      "source": 1071880,
+      "baseline": 1071880
+    },
+    {
+      "id": "challenge-a6-4",
+      "question": "970453 + 140537",
+      "expected": 1110990,
+      "source": 1110990,
+      "baseline": 984480
+    },
+    {
+      "id": "challenge-a6-5",
+      "question": "681565 + 115727",
+      "expected": 797292,
+      "source": 797292,
+      "baseline": 692732
+    },
+    {
+      "id": "challenge-a6-6",
+      "question": "709746 + 642103",
+      "expected": 1351849,
+      "source": 1351849,
+      "baseline": 1351849
+    },
+    {
+      "id": "challenge-a6-7",
+      "question": "977559 + 737267",
+      "expected": 1714826,
+      "source": 1714826,
+      "baseline": 1714826
+    },
+    {
+      "id": "challenge-a6-8",
+      "question": "645244 + 853568",
+      "expected": 1498812,
+      "source": 1498812,
+      "baseline": 1498812
+    },
+    {
+      "id": "challenge-a6-9",
+      "question": "842901 + 416758",
+      "expected": 1259659,
+      "source": 1259659,
+      "baseline": 884579
+    },
+    {
+      "id": "challenge-a6-10",
+      "question": "659130 + 191839",
+      "expected": 850969,
+      "source": 850969,
+      "baseline": 850969
+    },
+    {
+      "id": "challenge-a6-11",
+      "question": "935886 + 515391",
+      "expected": 1451277,
+      "source": 1451277,
+      "baseline": 1451277
+    },
+    {
+      "id": "challenge-a6-12",
+      "question": "929666 + 208006",
+      "expected": 1137672,
+      "source": 950476,
+      "baseline": 940466
+    },
+    {
+      "id": "challenge-a6-13",
+      "question": "677188 + 874593",
+      "expected": 1551781,
+      "source": 1551781,
+      "baseline": 1551781
+    },
+    {
+      "id": "challenge-a6-14",
+      "question": "584196 + 670603",
+      "expected": 1254799,
+      "source": 1254799,
+      "baseline": 1254799
+    },
+    {
+      "id": "challenge-a6-15",
+      "question": "354300 + 725810",
+      "expected": 1080110,
+      "source": 1079910,
+      "baseline": 1070110
+    },
+    {
+      "id": "challenge-a6-16",
+      "question": "653973 + 950431",
+      "expected": 1604404,
+      "source": 1604404,
+      "baseline": 1604404
+    },
+    {
+      "id": "challenge-a6-17",
+      "question": "790826 + 294091",
+      "expected": 1084917,
+      "source": 1084917,
+      "baseline": 1084917
+    },
+    {
+      "id": "challenge-a6-18",
+      "question": "433585 + 692507",
+      "expected": 1126092,
+      "source": 1126092,
+      "baseline": 1126092
+    },
+    {
+      "id": "challenge-a6-19",
+      "question": "352538 + 725097",
+      "expected": 1077635,
+      "source": 1077635,
+      "baseline": 1077635
+    },
+    {
+      "id": "challenge-a6-20",
+      "question": "229631 + 260626",
+      "expected": 490257,
+      "source": 480257,
+      "baseline": 480257
+    },
+    {
+      "id": "challenge-a6-21",
+      "question": "181505 + 354766",
+      "expected": 536271,
+      "source": 536271,
+      "baseline": 536271
+    },
+    {
+      "id": "challenge-a6-22",
+      "question": "901238 + 210774",
+      "expected": 1112012,
+      "source": 111192,
+      "baseline": 1111912
+    },
+    {
+      "id": "challenge-a6-23",
+      "question": "379236 + 936120",
+      "expected": 1315356,
+      "source": 1315356,
+      "baseline": 1315356
+    },
+    {
+      "id": "challenge-a6-24",
+      "question": "649025 + 313337",
+      "expected": 962362,
+      "source": 962362,
+      "baseline": 680252
+    },
+    {
+      "id": "challenge-a6-25",
+      "question": "344684 + 186987",
+      "expected": 531671,
+      "source": 531671,
+      "baseline": 531671
+    },
+    {
+      "id": "challenge-a6-26",
+      "question": "227783 + 288088",
+      "expected": 515871,
+      "source": 515871,
+      "baseline": 515871
+    },
+    {
+      "id": "challenge-a6-27",
+      "question": "971137 + 484446",
+      "expected": 1455583,
+      "source": 1455583,
+      "baseline": 1455583
+    },
+    {
+      "id": "challenge-a6-28",
+      "question": "489095 + 531171",
+      "expected": 1020266,
+      "source": 1020266,
+      "baseline": 1020166
+    },
+    {
+      "id": "challenge-a6-29",
+      "question": "681008 + 835440",
+      "expected": 1516448,
+      "source": 1516448,
+      "baseline": 1516548
+    },
+    {
+      "id": "challenge-a6-30",
+      "question": "900643 + 311899",
+      "expected": 1212542,
+      "source": 1212542,
+      "baseline": 1212542
+    },
+    {
+      "id": "challenge-a5-1",
+      "question": "64074 + 21087",
+      "expected": 85161,
+      "source": 85161,
+      "baseline": 85161
+    },
+    {
+      "id": "challenge-a5-2",
+      "question": "42815 + 69950",
+      "expected": 112765,
+      "source": 112765,
+      "baseline": 112165
+    },
+    {
+      "id": "challenge-a5-3",
+      "question": "97966 + 70057",
+      "expected": 168023,
+      "source": 167023,
+      "baseline": 167023
+    },
+    {
+      "id": "challenge-a5-4",
+      "question": "89047 + 98874",
+      "expected": 187921,
+      "source": 187921,
+      "baseline": 187921
+    },
+    {
+      "id": "challenge-a5-5",
+      "question": "93720 + 69563",
+      "expected": 163283,
+      "source": 163283,
+      "baseline": 163283
+    },
+    {
+      "id": "challenge-a5-6",
+      "question": "92081 + 65734",
+      "expected": 157815,
+      "source": 97654,
+      "baseline": 98654
+    },
+    {
+      "id": "challenge-a5-7",
+      "question": "31576 + 10037",
+      "expected": 41613,
+      "source": 41613,
+      "baseline": 32583
+    },
+    {
+      "id": "challenge-a5-8",
+      "question": "37351 + 84359",
+      "expected": 121710,
+      "source": 121710,
+      "baseline": 121710
+    },
+    {
+      "id": "challenge-a5-9",
+      "question": "65050 + 79319",
+      "expected": 144369,
+      "source": 144369,
+      "baseline": 144369
+    },
+    {
+      "id": "challenge-a5-10",
+      "question": "26229 + 41883",
+      "expected": 68112,
+      "source": 68112,
+      "baseline": 68112
+    },
+    {
+      "id": "challenge-a5-11",
+      "question": "76933 + 56935",
+      "expected": 133868,
+      "source": 133868,
+      "baseline": 133868
+    },
+    {
+      "id": "challenge-a5-12",
+      "question": "99327 + 92382",
+      "expected": 191709,
+      "source": 191719,
+      "baseline": 191709
+    },
+    {
+      "id": "challenge-a5-13",
+      "question": "90239 + 37029",
+      "expected": 127268,
+      "source": 127328,
+      "baseline": 93941
+    },
+    {
+      "id": "challenge-a5-14",
+      "question": "16666 + 36641",
+      "expected": 53307,
+      "source": 53307,
+      "baseline": 53307
+    },
+    {
+      "id": "challenge-a5-15",
+      "question": "22563 + 90308",
+      "expected": 112871,
+      "source": 112841,
+      "baseline": 112841
+    },
+    {
+      "id": "challenge-a5-16",
+      "question": "69680 + 73729",
+      "expected": 143409,
+      "source": 143409,
+      "baseline": 143409
+    },
+    {
+      "id": "challenge-a5-17",
+      "question": "26853 + 26971",
+      "expected": 53824,
+      "source": 53824,
+      "baseline": 53824
+    },
+    {
+      "id": "challenge-a5-18",
+      "question": "62644 + 47722",
+      "expected": 110366,
+      "source": 110366,
+      "baseline": 110366
+    },
+    {
+      "id": "challenge-a5-19",
+      "question": "28006 + 15418",
+      "expected": 43424,
+      "source": 43424,
+      "baseline": 43424
+    },
+    {
+      "id": "challenge-a5-20",
+      "question": "55294 + 54373",
+      "expected": 109667,
+      "source": 110667,
+      "baseline": 110667
+    },
+    {
+      "id": "challenge-a5-21",
+      "question": "53128 + 24539",
+      "expected": 77667,
+      "source": 77667,
+      "baseline": 77667
+    },
+    {
+      "id": "challenge-a5-22",
+      "question": "49754 + 30477",
+      "expected": 80231,
+      "source": 70231,
+      "baseline": 70231
+    },
+    {
+      "id": "challenge-a5-23",
+      "question": "70326 + 99303",
+      "expected": 169629,
+      "source": 170629,
+      "baseline": 179629
+    },
+    {
+      "id": "challenge-a5-24",
+      "question": "70404 + 31004",
+      "expected": 101408,
+      "source": 101408,
+      "baseline": 101408
+    },
+    {
+      "id": "challenge-a5-25",
+      "question": "17281 + 63764",
+      "expected": 81045,
+      "source": 81075,
+      "baseline": 81055
+    },
+    {
+      "id": "challenge-a5-26",
+      "question": "35478 + 69119",
+      "expected": 104597,
+      "source": 104597,
+      "baseline": 104597
+    },
+    {
+      "id": "challenge-a5-27",
+      "question": "17436 + 95392",
+      "expected": 112828,
+      "source": 112828,
+      "baseline": 112828
+    },
+    {
+      "id": "challenge-a5-28",
+      "question": "11504 + 19577",
+      "expected": 31081,
+      "source": 31081,
+      "baseline": 31081
+    },
+    {
+      "id": "challenge-a5-29",
+      "question": "46103 + 86529",
+      "expected": 132632,
+      "source": 132632,
+      "baseline": 132632
+    },
+    {
+      "id": "challenge-a5-30",
+      "question": "80887 + 70955",
+      "expected": 151842,
+      "source": 151842,
+      "baseline": 151842
+    },
+    {
+      "id": "challenge-m22-1",
+      "question": "65 * 31",
+      "expected": 2015,
+      "source": 2015,
+      "baseline": 2065
+    },
+    {
+      "id": "challenge-m22-2",
+      "question": "47 * 31",
+      "expected": 1457,
+      "source": 1467,
+      "baseline": 1517
+    },
+    {
+      "id": "challenge-m22-3",
+      "question": "50 * 81",
+      "expected": 4050,
+      "source": 4050,
+      "baseline": 4050
+    },
+    {
+      "id": "challenge-m22-4",
+      "question": "98 * 55",
+      "expected": 5390,
+      "source": 5390,
+      "baseline": 5290
+    },
+    {
+      "id": "challenge-m22-5",
+      "question": "59 * 68",
+      "expected": 4012,
+      "source": 3992,
+      "baseline": 3892
+    },
+    {
+      "id": "challenge-m22-6",
+      "question": "79 * 78",
+      "expected": 6162,
+      "source": 6042,
+      "baseline": 6242
+    },
+    {
+      "id": "challenge-m22-7",
+      "question": "20 * 88",
+      "expected": 1760,
+      "source": 1760,
+      "baseline": 1760
+    },
+    {
+      "id": "challenge-m22-8",
+      "question": "51 * 46",
+      "expected": 2346,
+      "source": 2346,
+      "baseline": 2326
+    },
+    {
+      "id": "challenge-m22-9",
+      "question": "41 * 77",
+      "expected": 3157,
+      "source": 3157,
+      "baseline": 3137
+    },
+    {
+      "id": "challenge-m22-10",
+      "question": "53 * 38",
+      "expected": 2014,
+      "source": 1994,
+      "baseline": 2014
+    },
+    {
+      "id": "challenge-m22-11",
+      "question": "47 * 26",
+      "expected": 1222,
+      "source": 1222,
+      "baseline": 1222
+    },
+    {
+      "id": "challenge-m22-12",
+      "question": "21 * 52",
+      "expected": 1092,
+      "source": 1092,
+      "baseline": 1092
+    },
+    {
+      "id": "challenge-m22-13",
+      "question": "31 * 85",
+      "expected": 2635,
+      "source": 2635,
+      "baseline": 2545
+    },
+    {
+      "id": "challenge-m22-14",
+      "question": "26 * 98",
+      "expected": 2548,
+      "source": 2558,
+      "baseline": 2548
+    },
+    {
+      "id": "challenge-m22-15",
+      "question": "16 * 91",
+      "expected": 1456,
+      "source": 1456,
+      "baseline": 1456
+    },
+    {
+      "id": "challenge-m22-16",
+      "question": "17 * 67",
+      "expected": 1139,
+      "source": 1139,
+      "baseline": 1139
+    },
+    {
+      "id": "challenge-m22-17",
+      "question": "21 * 17",
+      "expected": 357,
+      "source": 357,
+      "baseline": 357
+    },
+    {
+      "id": "challenge-m22-18",
+      "question": "94 * 55",
+      "expected": 5170,
+      "source": 5190,
+      "baseline": 5090
+    },
+    {
+      "id": "challenge-m22-19",
+      "question": "53 * 56",
+      "expected": 2968,
+      "source": 2928,
+      "baseline": 2928
+    },
+    {
+      "id": "challenge-m22-20",
+      "question": "71 * 82",
+      "expected": 5822,
+      "source": 5882,
+      "baseline": 5942
+    },
+    {
+      "id": "challenge-m22-21",
+      "question": "79 * 25",
+      "expected": 1975,
+      "source": 1975,
+      "baseline": 1975
+    },
+    {
+      "id": "challenge-m22-22",
+      "question": "60 * 33",
+      "expected": 1980,
+      "source": 1980,
+      "baseline": 1980
+    },
+    {
+      "id": "challenge-m22-23",
+      "question": "44 * 79",
+      "expected": 3476,
+      "source": 3416,
+      "baseline": 3416
+    },
+    {
+      "id": "challenge-m22-24",
+      "question": "67 * 75",
+      "expected": 5025,
+      "source": 4925,
+      "baseline": 5025
+    },
+    {
+      "id": "challenge-m22-25",
+      "question": "76 * 82",
+      "expected": 6232,
+      "source": 6272,
+      "baseline": 6272
+    },
+    {
+      "id": "challenge-m22-26",
+      "question": "29 * 66",
+      "expected": 1914,
+      "source": 1854,
+      "baseline": 1854
+    },
+    {
+      "id": "challenge-m22-27",
+      "question": "79 * 22",
+      "expected": 1738,
+      "source": 1738,
+      "baseline": 1738
+    },
+    {
+      "id": "challenge-m22-28",
+      "question": "70 * 96",
+      "expected": 6720,
+      "source": 6720,
+      "baseline": 6720
+    },
+    {
+      "id": "challenge-m22-29",
+      "question": "47 * 85",
+      "expected": 3995,
+      "source": 3955,
+      "baseline": 3965
+    },
+    {
+      "id": "challenge-m22-30",
+      "question": "28 * 30",
+      "expected": 840,
+      "source": 840,
+      "baseline": 840
+    },
+    {
+      "id": "challenge-m41-1",
+      "question": "3248 * 8",
+      "expected": 25984,
+      "source": 26384,
+      "baseline": 26384
+    },
+    {
+      "id": "challenge-m41-2",
+      "question": "8559 * 6",
+      "expected": 51354,
+      "source": 51354,
+      "baseline": 51354
+    },
+    {
+      "id": "challenge-m41-3",
+      "question": "6222 * 6",
+      "expected": 37332,
+      "source": 37332,
+      "baseline": 37332
+    },
+    {
+      "id": "challenge-m41-4",
+      "question": "7541 * 9",
+      "expected": 67869,
+      "source": 68079,
+      "baseline": 67879
+    },
+    {
+      "id": "challenge-m41-5",
+      "question": "3757 * 4",
+      "expected": 15028,
+      "source": 15030,
+      "baseline": 15030
+    },
+    {
+      "id": "challenge-m41-6",
+      "question": "8526 * 2",
+      "expected": 17052,
+      "source": 17052,
+      "baseline": 17052
+    },
+    {
+      "id": "challenge-m41-7",
+      "question": "5400 * 7",
+      "expected": 37800,
+      "source": 37800,
+      "baseline": 37800
+    },
+    {
+      "id": "challenge-m41-8",
+      "question": "9387 * 8",
+      "expected": 75096,
+      "source": 75196,
+      "baseline": 75196
+    },
+    {
+      "id": "challenge-m41-9",
+      "question": "4186 * 6",
+      "expected": 25116,
+      "source": 25116,
+      "baseline": 25116
+    },
+    {
+      "id": "challenge-m41-10",
+      "question": "2066 * 2",
+      "expected": 4132,
+      "source": 4132,
+      "baseline": 4132
+    },
+    {
+      "id": "challenge-m41-11",
+      "question": "2342 * 6",
+      "expected": 14052,
+      "source": 14052,
+      "baseline": 14052
+    },
+    {
+      "id": "challenge-m41-12",
+      "question": "7435 * 7",
+      "expected": 52045,
+      "source": 52045,
+      "baseline": 51945
+    },
+    {
+      "id": "challenge-m41-13",
+      "question": "3645 * 5",
+      "expected": 18225,
+      "source": 18225,
+      "baseline": 18225
+    },
+    {
+      "id": "challenge-m41-14",
+      "question": "7976 * 4",
+      "expected": 31904,
+      "source": 31896,
+      "baseline": 31896
+    },
+    {
+      "id": "challenge-m41-15",
+      "question": "4085 * 2",
+      "expected": 8170,
+      "source": 8170,
+      "baseline": 8170
+    },
+    {
+      "id": "challenge-m41-16",
+      "question": "8894 * 4",
+      "expected": 35576,
+      "source": 35576,
+      "baseline": 35576
+    },
+    {
+      "id": "challenge-m41-17",
+      "question": "3472 * 5",
+      "expected": 17360,
+      "source": 17360,
+      "baseline": 17360
+    },
+    {
+      "id": "challenge-m41-18",
+      "question": "7954 * 9",
+      "expected": 71586,
+      "source": 71586,
+      "baseline": 71586
+    },
+    {
+      "id": "challenge-m41-19",
+      "question": "4560 * 2",
+      "expected": 9120,
+      "source": 9120,
+      "baseline": 9120
+    },
+    {
+      "id": "challenge-m41-20",
+      "question": "5106 * 6",
+      "expected": 30636,
+      "source": 30636,
+      "baseline": 30636
+    },
+    {
+      "id": "challenge-m41-21",
+      "question": "1615 * 4",
+      "expected": 6460,
+      "source": 6460,
+      "baseline": 6460
+    },
+    {
+      "id": "challenge-m41-22",
+      "question": "2283 * 2",
+      "expected": 4566,
+      "source": 4566,
+      "baseline": 4566
+    },
+    {
+      "id": "challenge-m41-23",
+      "question": "2892 * 6",
+      "expected": 17352,
+      "source": 17352,
+      "baseline": 17352
+    },
+    {
+      "id": "challenge-m41-24",
+      "question": "4388 * 7",
+      "expected": 30716,
+      "source": 30716,
+      "baseline": 30716
+    },
+    {
+      "id": "challenge-m41-25",
+      "question": "3123 * 6",
+      "expected": 18738,
+      "source": 18738,
+      "baseline": 18738
+    },
+    {
+      "id": "challenge-m41-26",
+      "question": "2530 * 3",
+      "expected": 7590,
+      "source": 7590,
+      "baseline": 7590
+    },
+    {
+      "id": "challenge-m41-27",
+      "question": "1415 * 2",
+      "expected": 2830,
+      "source": 2830,
+      "baseline": 2830
+    },
+    {
+      "id": "challenge-m41-28",
+      "question": "1915 * 8",
+      "expected": 15320,
+      "source": 15320,
+      "baseline": 15320
+    },
+    {
+      "id": "challenge-m41-29",
+      "question": "5650 * 7",
+      "expected": 39550,
+      "source": 39550,
+      "baseline": 40050
+    },
+    {
+      "id": "challenge-m41-30",
+      "question": "7021 * 3",
+      "expected": 21063,
+      "source": 21063,
+      "baseline": 21063
+    }
+  ],
+  "variants": {
+    "blk.8.ffn_gate.weight": {
+      "model_sha256": "aab47863af7b058bf8fa71ee32df7a4d9ffdb8dbb03311eceb054e7f2ab271b9",
+      "record_sha256": "2a8a4393a2057b58b8b7b06c98295cd12476545f4b76d935b62d22a99a275ad6",
+      "size_bytes": 1137104416,
+      "format": "gguf",
+      "tensor_count": 339,
+      "scores": {
+        "all": {
+          "total": 120,
+          "source_correct": 89,
+          "baseline_correct": 78,
+          "variant_correct": 79,
+          "net_correct": 1,
+          "source_losses": 15,
+          "recovered": [
+            "challenge-m41-29"
+          ],
+          "other_gains": [
+            "challenge-a5-20"
+          ],
+          "lost": [
+            "challenge-a5-21"
+          ],
+          "wrong_to_wrong": [
+            "challenge-a6-12",
+            "challenge-m22-5",
+            "challenge-m22-6",
+            "challenge-m22-25",
+            "challenge-m41-1",
+            "challenge-m41-8"
+          ],
+          "changed_answers": 9
+        },
+        "challenge_a6": {
+          "total": 30,
+          "source_correct": 26,
+          "baseline_correct": 20,
+          "variant_correct": 20,
+          "net_correct": 0,
+          "source_losses": 6,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "challenge-a6-12"
+          ],
+          "changed_answers": 1
+        },
+        "challenge_a5": {
+          "total": 30,
+          "source_correct": 21,
+          "baseline_correct": 20,
+          "variant_correct": 20,
+          "net_correct": 0,
+          "source_losses": 2,
+          "recovered": [],
+          "other_gains": [
+            "challenge-a5-20"
+          ],
+          "lost": [
+            "challenge-a5-21"
+          ],
+          "wrong_to_wrong": [],
+          "changed_answers": 2
+        },
+        "challenge_m22": {
+          "total": 30,
+          "source_correct": 17,
+          "baseline_correct": 15,
+          "variant_correct": 15,
+          "net_correct": 0,
+          "source_losses": 5,
+          "recovered": [],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "challenge-m22-5",
+            "challenge-m22-6",
+            "challenge-m22-25"
+          ],
+          "changed_answers": 3
+        },
+        "challenge_m41": {
+          "total": 30,
+          "source_correct": 25,
+          "baseline_correct": 23,
+          "variant_correct": 24,
+          "net_correct": 1,
+          "source_losses": 2,
+          "recovered": [
+            "challenge-m41-29"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "challenge-m41-1",
+            "challenge-m41-8"
+          ],
+          "changed_answers": 3
+        },
+        "add": {
+          "total": 60,
+          "source_correct": 47,
+          "baseline_correct": 40,
+          "variant_correct": 40,
+          "net_correct": 0,
+          "source_losses": 8,
+          "recovered": [],
+          "other_gains": [
+            "challenge-a5-20"
+          ],
+          "lost": [
+            "challenge-a5-21"
+          ],
+          "wrong_to_wrong": [
+            "challenge-a6-12"
+          ],
+          "changed_answers": 3
+        },
+        "multiply": {
+          "total": 60,
+          "source_correct": 42,
+          "baseline_correct": 38,
+          "variant_correct": 39,
+          "net_correct": 1,
+          "source_losses": 7,
+          "recovered": [
+            "challenge-m41-29"
+          ],
+          "other_gains": [],
+          "lost": [],
+          "wrong_to_wrong": [
+            "challenge-m22-5",
+            "challenge-m22-6",
+            "challenge-m22-25",
+            "challenge-m41-1",
+            "challenge-m41-8"
+          ],
+          "changed_answers": 6
+        }
+      },
+      "answers": [
+        696435,
+        1432377,
+        1071880,
+        984480,
+        692732,
+        1351849,
+        1714826,
+        1498812,
+        884579,
+        850969,
+        1451277,
+        950476,
+        1551781,
+        1254799,
+        1070110,
+        1604404,
+        1084917,
+        1126092,
+        1077635,
+        480257,
+        536271,
+        1111912,
+        1315356,
+        680252,
+        531671,
+        515871,
+        1455583,
+        1020166,
+        1516548,
+        1212542,
+        85161,
+        112165,
+        167023,
+        187921,
+        163283,
+        98654,
+        32583,
+        121710,
+        144369,
+        68112,
+        133868,
+        191709,
+        93941,
+        53307,
+        112841,
+        143409,
+        53824,
+        110366,
+        43424,
+        109667,
+        55581,
+        70231,
+        179629,
+        101408,
+        81055,
+        104597,
+        112828,
+        31081,
+        132632,
+        151842,
+        2065,
+        1517,
+        4050,
+        5290,
+        3992,
+        6222,
+        1760,
+        2326,
+        3137,
+        2014,
+        1222,
+        1092,
+        2545,
+        2548,
+        1456,
+        1139,
+        357,
+        5090,
+        2928,
+        5942,
+        1975,
+        1980,
+        3416,
+        5025,
+        6392,
+        1854,
+        1738,
+        6720,
+        3965,
+        840,
+        26030,
+        51354,
+        37332,
+        67879,
+        15030,
+        17052,
+        37800,
+        74996,
+        25116,
+        4132,
+        14052,
+        51945,
+        18225,
+        31896,
+        8170,
+        35576,
+        17360,
+        71586,
+        9120,
+        30636,
+        6460,
+        4566,
+        17352,
+        30716,
+        18738,
+        7590,
+        2830,
+        15320,
+        39550,
+        21063
+      ],
+      "source_tensor": {
+        "dtype": "F16",
+        "shape": [
+          1536,
+          8960
+        ],
+        "nbytes": 27525120
+      },
+      "baseline_tensor": {
+        "dtype": "GGML_TYPE_12",
+        "shape": [
+          1536,
+          8960
+        ],
+        "nbytes": 7741440
+      },
+      "restored_tensor_sha256": "99314bd25f95c1c40f15730e4526d4e8aedfb968e06bcc074ff354e387fcaa15",
+      "baseline_tensor_sha256": "a63e11c1fea860278f9be6f46aaa7a7e82a20d821d4805ebc592476376437ae9",
+      "tensor_bytes_added": 19783680,
+      "source_to_baseline": {
+        "status": "unsupported"
+      }
+    }
+  },
+  "analysis_status": "complete",
+  "decision": {
+    "exit_code": 0,
+    "reasons": [
+      "isolated_restorations"
+    ]
+  },
+  "processing_bytes_read": 11629624959
+}

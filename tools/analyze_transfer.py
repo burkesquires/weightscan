@@ -36,7 +36,7 @@ SEED = 202611
 RESAMPLES = 20000
 
 
-def load_cell(folder, key):
+def load_cell(folder, key, *, suite=REPLICATION_SUITE):
     """Validate the records and ensure we compare matched interventions."""
     size, recipe = CELLS[key]
     blocks = 24 if size == "0.5B" else 28
@@ -48,7 +48,7 @@ def load_cell(folder, key):
         report = load_report(folder / f"{label}-report.json")
         validated_records(report)
         names = {f"blk.{i}.ffn_gate.weight" for i in (start, start + 11)}
-        if (report["suite"] != REPLICATION_SUITE or "pair" not in report
+        if (report["suite"] != suite or "pair" not in report
                 or set(report["variants"]) != names
                 or report["source"]["model_sha256"] != SOURCES[size]
                 or report["changed_tensors"] != 7 * blocks + 2):
@@ -102,11 +102,11 @@ def load_cell(folder, key):
     return reports
 
 
-def sample_indices():
+def sample_indices(problems=REPLICATION_PROBLEMS):
     """Use the same question indices across every condition, including all controls."""
     rng = np.random.RandomState(SEED)
     groups = {}
-    for i, (name, _, _) in enumerate(REPLICATION_PROBLEMS):
+    for i, (name, _, _) in enumerate(problems):
         groups.setdefault(name.split("-")[1], []).append(i)
     if len(groups) != 4 or any(len(ids) != 30 for ids in groups.values()):
         raise ValueError("Expected four groups of 30 questions")

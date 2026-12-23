@@ -108,6 +108,8 @@ Use the same paired suite throughout an experiment. These templates also work wi
 | `--holdout` | `arithmetic-holdout-60-v1` | 20 single-digit sums, 20 single-digit products and 20 four-digit sums with carrying |
 | `--interaction` | `arithmetic-interaction-120-v1` | 30 each of two-digit sums without and with carrying, four-digit sums with carrying, and two-digit by single-digit products |
 | `--replication` | `arithmetic-replication-120-v1` | 120 separate questions with the same four groups as the interaction suite. Used for [matched controls](pilot/replication/README.md) and the [transfer study](pilot/transfer/README.md). |
+| `--difficulty` | `arithmetic-difficulty-120-v1` | 12 problems at each of ten addition and multiplication difficulty levels. Used only to select the challenge bands. |
+| `--challenge` | `arithmetic-challenge-120-v1` | 30 fresh problems per selected band. Includes five- and six-digit sums with carrying, two-digit by two-digit products and four-digit by one-digit products. See the [study design](pilot/difficulty/PLAN.md). |
 
 The holdout questions were separate from the first [pilot map](pilot/sensitivity/README.md). They are public now. Use fresh questions for future validation if you select tensors or tune settings on these results.
 

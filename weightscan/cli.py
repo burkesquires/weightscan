@@ -474,7 +474,8 @@ def main(argv=None):
     suites = audit.add_mutually_exclusive_group()
     for flag, suite in (("expanded", arithmetic.SUITE), ("controls", arithmetic.CONTROL_SUITE),
                         ("holdout", arithmetic.HOLDOUT_SUITE), ("interaction", arithmetic.INTERACTION_SUITE),
-                        ("replication", arithmetic.REPLICATION_SUITE)):
+                        ("replication", arithmetic.REPLICATION_SUITE),
+                        ("difficulty", arithmetic.CALIBRATION_SUITE), ("challenge", arithmetic.CHALLENGE_SUITE)):
         suites.add_argument("--" + flag, dest="suite", action="store_const", const=suite,
                             help=f"with --template, create the {suite} paired record")
     compare = sub.add_parser("compare-math", help="compare checkpoint tensors and paired arithmetic outcomes")

@@ -1,0 +1,14 @@
+{
+  "size": "1.5B",
+  "recipe": "Q4_K_M",
+  "blocks": 28,
+  "quantizer_sha256": "5f21ae9cec6bc4e5c9cb8ebb56c283777e079d5ace64d21ff124ed4e2c0fadb3",
+  "server_sha256": "00089aaa72646759fbaae9fa38ab0e47a984b40cf9e3d544dcea9db455d4e154",
+  "source_sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+  "baseline_sha256": "93bca95df5e97f277ffabf7a7dbd075c35aa5d7b8e4780dc7e13acc119ce144f",
+  "storage_counts": {
+    "F32": 141,
+    "GGML_TYPE_12": 169,
+    "GGML_TYPE_14": 29
+  }
+}

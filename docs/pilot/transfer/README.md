@@ -56,6 +56,6 @@ Q4_K_M is a conversion recipe. With this quantizer the smaller mixed model store
 - The controls were chosen deliberately. We kept the literal block numbers from the 24-block model when testing the 28-block model. Block 11 therefore sits at a different relative depth. Changing checkpoints also changes more than parameter count.
 - Weightscan checked the restored tensor bytes against FP16 and the remaining tensors against the baseline. Each baseline and joint run reproduced all 120 answers in a fresh process. Repeats add no independent questions. The model gave direct integer answers with tools disabled. These scores cannot identify its internal arithmetic procedure.
 
-**Next experiment.** Calibrate difficulty on separate examples, then freeze fresh problems that leave room for gains and losses on the larger models. Keep the same controls and report both regressions and fixes. Treat gate 0 alone as a comparison because it costs half as much as the pair.
+The [calibrated follow-up](../difficulty/README.md) tested the same 1.5B checkpoints on harder questions. It compared the pair with gate 0 alone at half the cost, kept the matched controls and mapped all 28 mixed-model gates.
 
 [Design](PLAN.md) · [Reproduce or verify](REPRODUCE.md) · [Scores, ranges and paired differences](summary.json) · [Analysis code](../../../tools/analyze_transfer.py)

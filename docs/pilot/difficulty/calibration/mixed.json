@@ -1,0 +1,1333 @@
+{
+  "schema_version": "weightscan-math-run-2",
+  "model_sha256": "93bca95df5e97f277ffabf7a7dbd075c35aa5d7b8e4780dc7e13acc119ce144f",
+  "cases": [
+    {
+      "id": "calibration-a5-1",
+      "operation": "add",
+      "operands": [
+        65435,
+        64805
+      ],
+      "answer": 120240,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-2",
+      "operation": "add",
+      "operands": [
+        51729,
+        85801
+      ],
+      "answer": 137530,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-3",
+      "operation": "add",
+      "operands": [
+        49819,
+        93104
+      ],
+      "answer": 142923,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-4",
+      "operation": "add",
+      "operands": [
+        93752,
+        10095
+      ],
+      "answer": 94857,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-5",
+      "operation": "add",
+      "operands": [
+        96418,
+        92798
+      ],
+      "answer": 189216,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-6",
+      "operation": "add",
+      "operands": [
+        55345,
+        89689
+      ],
+      "answer": 145034,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-7",
+      "operation": "add",
+      "operands": [
+        18972,
+        88113
+      ],
+      "answer": 107085,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-8",
+      "operation": "add",
+      "operands": [
+        54535,
+        81180
+      ],
+      "answer": 135715,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-9",
+      "operation": "add",
+      "operands": [
+        91738,
+        29945
+      ],
+      "answer": 121683,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-10",
+      "operation": "add",
+      "operands": [
+        98679,
+        27842
+      ],
+      "answer": 126521,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-11",
+      "operation": "add",
+      "operands": [
+        22227,
+        47861
+      ],
+      "answer": 70088,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a5-12",
+      "operation": "add",
+      "operands": [
+        96239,
+        85853
+      ],
+      "answer": 182112,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-1",
+      "operation": "add",
+      "operands": [
+        443232,
+        973294
+      ],
+      "answer": 1416626,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-2",
+      "operation": "add",
+      "operands": [
+        870738,
+        224765
+      ],
+      "answer": 1095503,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-3",
+      "operation": "add",
+      "operands": [
+        360757,
+        402243
+      ],
+      "answer": 762990,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-4",
+      "operation": "add",
+      "operands": [
+        545551,
+        664277
+      ],
+      "answer": 1209828,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-5",
+      "operation": "add",
+      "operands": [
+        769109,
+        912364
+      ],
+      "answer": 1681473,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-6",
+      "operation": "add",
+      "operands": [
+        649763,
+        965534
+      ],
+      "answer": 1615307,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-7",
+      "operation": "add",
+      "operands": [
+        426316,
+        939364
+      ],
+      "answer": 1365680,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-8",
+      "operation": "add",
+      "operands": [
+        852912,
+        504370
+      ],
+      "answer": 1357282,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-9",
+      "operation": "add",
+      "operands": [
+        272241,
+        886014
+      ],
+      "answer": 1158255,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-10",
+      "operation": "add",
+      "operands": [
+        210174,
+        446577
+      ],
+      "answer": 656751,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-11",
+      "operation": "add",
+      "operands": [
+        218754,
+        674212
+      ],
+      "answer": 892956,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a6-12",
+      "operation": "add",
+      "operands": [
+        265468,
+        471126
+      ],
+      "answer": 736594,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-1",
+      "operation": "add",
+      "operands": [
+        6028426,
+        8518526
+      ],
+      "answer": 14546952,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-2",
+      "operation": "add",
+      "operands": [
+        6694480,
+        7832267
+      ],
+      "answer": 14526747,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-3",
+      "operation": "add",
+      "operands": [
+        2578421,
+        6811376
+      ],
+      "answer": 9389797,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-4",
+      "operation": "add",
+      "operands": [
+        9421966,
+        4518209
+      ],
+      "answer": 13930175,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-5",
+      "operation": "add",
+      "operands": [
+        1721961,
+        6209781
+      ],
+      "answer": 8932742,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-6",
+      "operation": "add",
+      "operands": [
+        3383783,
+        4613712
+      ],
+      "answer": 7997495,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-7",
+      "operation": "add",
+      "operands": [
+        1725976,
+        5646823
+      ],
+      "answer": 7372799,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-8",
+      "operation": "add",
+      "operands": [
+        8941358,
+        3055601
+      ],
+      "answer": 11996969,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-9",
+      "operation": "add",
+      "operands": [
+        5101402,
+        7780925
+      ],
+      "answer": 12882327,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-10",
+      "operation": "add",
+      "operands": [
+        9858138,
+        5117239
+      ],
+      "answer": 14975377,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-11",
+      "operation": "add",
+      "operands": [
+        8666595,
+        2336178
+      ],
+      "answer": 10902773,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a7-12",
+      "operation": "add",
+      "operands": [
+        4286308,
+        7005753
+      ],
+      "answer": 11292061,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-1",
+      "operation": "add",
+      "operands": [
+        48867075,
+        92274728
+      ],
+      "answer": 141141703,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-2",
+      "operation": "add",
+      "operands": [
+        28246693,
+        60890406
+      ],
+      "answer": 89137099,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-3",
+      "operation": "add",
+      "operands": [
+        50147309,
+        87616400
+      ],
+      "answer": 137763709,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-4",
+      "operation": "add",
+      "operands": [
+        93488197,
+        31955744
+      ],
+      "answer": 125443941,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-5",
+      "operation": "add",
+      "operands": [
+        51725648,
+        31692005
+      ],
+      "answer": 83417653,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-6",
+      "operation": "add",
+      "operands": [
+        56829635,
+        45998222
+      ],
+      "answer": 102827857,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-7",
+      "operation": "add",
+      "operands": [
+        38164795,
+        63461948
+      ],
+      "answer": 101626743,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-8",
+      "operation": "add",
+      "operands": [
+        33439429,
+        34931717
+      ],
+      "answer": 68371146,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-9",
+      "operation": "add",
+      "operands": [
+        20783506,
+        19924631
+      ],
+      "answer": 40708137,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-10",
+      "operation": "add",
+      "operands": [
+        63949762,
+        68237347
+      ],
+      "answer": 132187109,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-11",
+      "operation": "add",
+      "operands": [
+        93931609,
+        42991021
+      ],
+      "answer": 136922630,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a8-12",
+      "operation": "add",
+      "operands": [
+        91177969,
+        51668038
+      ],
+      "answer": 142845907,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-1",
+      "operation": "add",
+      "operands": [
+        4996939649,
+        2010091666
+      ],
+      "answer": 6006921315,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-2",
+      "operation": "add",
+      "operands": [
+        6931306927,
+        5233549872
+      ],
+      "answer": 12164856800,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-3",
+      "operation": "add",
+      "operands": [
+        5314113189,
+        8670320570
+      ],
+      "answer": 13984433669,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-4",
+      "operation": "add",
+      "operands": [
+        5393501156,
+        2841903264
+      ],
+      "answer": 8235404420,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-5",
+      "operation": "add",
+      "operands": [
+        3313317895,
+        9295157126
+      ],
+      "answer": 12606488025,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-6",
+      "operation": "add",
+      "operands": [
+        8288220713,
+        6544011294
+      ],
+      "answer": 14832232007,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-7",
+      "operation": "add",
+      "operands": [
+        3316207760,
+        5384371057
+      ],
+      "answer": 8700578817,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-8",
+      "operation": "add",
+      "operands": [
+        2310250086,
+        8779389949
+      ],
+      "answer": 11089639935,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-9",
+      "operation": "add",
+      "operands": [
+        9336710091,
+        3271686218
+      ],
+      "answer": 12598396209,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-10",
+      "operation": "add",
+      "operands": [
+        6876294289,
+        8138865116
+      ],
+      "answer": 14915120305,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-11",
+      "operation": "add",
+      "operands": [
+        7777355525,
+        2599741773
+      ],
+      "answer": 10377097308,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-a10-12",
+      "operation": "add",
+      "operands": [
+        6242035587,
+        7988940814
+      ],
+      "answer": 14231985701,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-1",
+      "operation": "multiply",
+      "operands": [
+        70,
+        4
+      ],
+      "answer": 280,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-2",
+      "operation": "multiply",
+      "operands": [
+        72,
+        8
+      ],
+      "answer": 576,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-3",
+      "operation": "multiply",
+      "operands": [
+        60,
+        5
+      ],
+      "answer": 300,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-4",
+      "operation": "multiply",
+      "operands": [
+        77,
+        5
+      ],
+      "answer": 385,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-5",
+      "operation": "multiply",
+      "operands": [
+        85,
+        2
+      ],
+      "answer": 170,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-6",
+      "operation": "multiply",
+      "operands": [
+        83,
+        4
+      ],
+      "answer": 332,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-7",
+      "operation": "multiply",
+      "operands": [
+        62,
+        2
+      ],
+      "answer": 124,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-8",
+      "operation": "multiply",
+      "operands": [
+        80,
+        6
+      ],
+      "answer": 480,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-9",
+      "operation": "multiply",
+      "operands": [
+        61,
+        9
+      ],
+      "answer": 549,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-10",
+      "operation": "multiply",
+      "operands": [
+        96,
+        4
+      ],
+      "answer": 384,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-11",
+      "operation": "multiply",
+      "operands": [
+        94,
+        2
+      ],
+      "answer": 188,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m21-12",
+      "operation": "multiply",
+      "operands": [
+        61,
+        8
+      ],
+      "answer": 488,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-1",
+      "operation": "multiply",
+      "operands": [
+        805,
+        6
+      ],
+      "answer": 4830,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-2",
+      "operation": "multiply",
+      "operands": [
+        961,
+        8
+      ],
+      "answer": 7688,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-3",
+      "operation": "multiply",
+      "operands": [
+        211,
+        8
+      ],
+      "answer": 1688,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-4",
+      "operation": "multiply",
+      "operands": [
+        589,
+        8
+      ],
+      "answer": 4712,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-5",
+      "operation": "multiply",
+      "operands": [
+        544,
+        9
+      ],
+      "answer": 4896,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-6",
+      "operation": "multiply",
+      "operands": [
+        497,
+        2
+      ],
+      "answer": 994,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-7",
+      "operation": "multiply",
+      "operands": [
+        858,
+        2
+      ],
+      "answer": 1716,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-8",
+      "operation": "multiply",
+      "operands": [
+        971,
+        6
+      ],
+      "answer": 5826,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-9",
+      "operation": "multiply",
+      "operands": [
+        735,
+        9
+      ],
+      "answer": 6615,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-10",
+      "operation": "multiply",
+      "operands": [
+        203,
+        8
+      ],
+      "answer": 1624,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-11",
+      "operation": "multiply",
+      "operands": [
+        552,
+        5
+      ],
+      "answer": 2760,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m31-12",
+      "operation": "multiply",
+      "operands": [
+        279,
+        5
+      ],
+      "answer": 1395,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-1",
+      "operation": "multiply",
+      "operands": [
+        1727,
+        6
+      ],
+      "answer": 10362,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-2",
+      "operation": "multiply",
+      "operands": [
+        2188,
+        7
+      ],
+      "answer": 15326,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-3",
+      "operation": "multiply",
+      "operands": [
+        4681,
+        4
+      ],
+      "answer": 18724,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-4",
+      "operation": "multiply",
+      "operands": [
+        1788,
+        9
+      ],
+      "answer": 16092,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-5",
+      "operation": "multiply",
+      "operands": [
+        2988,
+        9
+      ],
+      "answer": 26892,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-6",
+      "operation": "multiply",
+      "operands": [
+        9590,
+        4
+      ],
+      "answer": 38360,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-7",
+      "operation": "multiply",
+      "operands": [
+        7514,
+        4
+      ],
+      "answer": 30056,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-8",
+      "operation": "multiply",
+      "operands": [
+        6354,
+        2
+      ],
+      "answer": 12708,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-9",
+      "operation": "multiply",
+      "operands": [
+        8675,
+        7
+      ],
+      "answer": 60725,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-10",
+      "operation": "multiply",
+      "operands": [
+        9703,
+        3
+      ],
+      "answer": 29109,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-11",
+      "operation": "multiply",
+      "operands": [
+        9717,
+        3
+      ],
+      "answer": 29151,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m41-12",
+      "operation": "multiply",
+      "operands": [
+        6116,
+        4
+      ],
+      "answer": 24464,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-1",
+      "operation": "multiply",
+      "operands": [
+        51,
+        76
+      ],
+      "answer": 3896,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-2",
+      "operation": "multiply",
+      "operands": [
+        13,
+        94
+      ],
+      "answer": 1222,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-3",
+      "operation": "multiply",
+      "operands": [
+        80,
+        43
+      ],
+      "answer": 3440,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-4",
+      "operation": "multiply",
+      "operands": [
+        86,
+        47
+      ],
+      "answer": 4062,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-5",
+      "operation": "multiply",
+      "operands": [
+        26,
+        78
+      ],
+      "answer": 1968,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-6",
+      "operation": "multiply",
+      "operands": [
+        44,
+        71
+      ],
+      "answer": 3104,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-7",
+      "operation": "multiply",
+      "operands": [
+        31,
+        46
+      ],
+      "answer": 1426,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-8",
+      "operation": "multiply",
+      "operands": [
+        27,
+        13
+      ],
+      "answer": 351,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-9",
+      "operation": "multiply",
+      "operands": [
+        33,
+        19
+      ],
+      "answer": 627,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-10",
+      "operation": "multiply",
+      "operands": [
+        17,
+        78
+      ],
+      "answer": 1286,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-11",
+      "operation": "multiply",
+      "operands": [
+        56,
+        82
+      ],
+      "answer": 4552,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m22-12",
+      "operation": "multiply",
+      "operands": [
+        47,
+        90
+      ],
+      "answer": 4230,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-1",
+      "operation": "multiply",
+      "operands": [
+        314,
+        23
+      ],
+      "answer": 7182,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-2",
+      "operation": "multiply",
+      "operands": [
+        306,
+        43
+      ],
+      "answer": 13248,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-3",
+      "operation": "multiply",
+      "operands": [
+        724,
+        88
+      ],
+      "answer": 63392,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-4",
+      "operation": "multiply",
+      "operands": [
+        315,
+        38
+      ],
+      "answer": 11830,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-5",
+      "operation": "multiply",
+      "operands": [
+        518,
+        88
+      ],
+      "answer": 44424,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-6",
+      "operation": "multiply",
+      "operands": [
+        404,
+        11
+      ],
+      "answer": 4444,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-7",
+      "operation": "multiply",
+      "operands": [
+        623,
+        31
+      ],
+      "answer": 19503,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-8",
+      "operation": "multiply",
+      "operands": [
+        845,
+        47
+      ],
+      "answer": 39465,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-9",
+      "operation": "multiply",
+      "operands": [
+        438,
+        37
+      ],
+      "answer": 16386,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-10",
+      "operation": "multiply",
+      "operands": [
+        667,
+        48
+      ],
+      "answer": 31972,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-11",
+      "operation": "multiply",
+      "operands": [
+        918,
+        63
+      ],
+      "answer": 57034,
+      "steps": [],
+      "calculator": null
+    },
+    {
+      "id": "calibration-m32-12",
+      "operation": "multiply",
+      "operands": [
+        963,
+        69
+      ],
+      "answer": 64897,
+      "steps": [],
+      "calculator": null
+    }
+  ],
+  "suite": "arithmetic-difficulty-120-v1",
+  "protocol": {
+    "runtime": "llama-server b1-39febd2ad sha256=00089aaa72646759fbaae9fa38ab0e47a984b40cf9e3d544dcea9db455d4e154 --offline --no-webui --no-agent --no-jinja --no-cache-prompt --no-warmup --parallel 1 --ctx-size 512 --threads 4 --device none --gpu-layers 0",
+    "prompt_template": "<|im_start|>system\nAnswer with just the nonnegative integer, no commas or explanation.<|im_end|>\n<|im_start|>user\nWhat is {question}?<|im_end|>\n<|im_start|>assistant\n",
+    "decoding": "{\"cache_prompt\": false, \"grammar\": \"root ::= [0-9]{1,18}\", \"n_predict\": 20, \"seed\": 42, \"temperature\": 0}",
+    "tools": "disabled"
+  }
+}

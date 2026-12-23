@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from weightscan.arithmetic import (CONTROL_SUITE, HOLDOUT_SUITE, INTERACTION_SUITE,
                                    REPLICATION_SUITE, SUITE, expression, template)
 from weightscan.formats import parse_gguf
+from weightscan.difficulty import CALIBRATION_SUITE, CHALLENGE_SUITE
 
 
 PROMPT = ("<|im_start|>system\nAnswer with just the nonnegative integer, no commas or explanation."
@@ -82,6 +83,10 @@ def main():
     parser.add_argument("model", type=Path, help="Qwen2.5 Instruct GGUF")
     parser.add_argument("--server", type=Path, required=True, help="path to a trusted llama-server binary")
     choices = parser.add_mutually_exclusive_group()
+    choices.add_argument("--difficulty", dest="suite", action="store_const", const=CALIBRATION_SUITE,
+                         help="use the 120 questions for selecting difficulty bands")
+    choices.add_argument("--challenge", dest="suite", action="store_const", const=CHALLENGE_SUITE,
+                         help="use the separate 120-question calibrated evaluation")
     choices.add_argument("--controls", dest="suite", action="store_const", const=CONTROL_SUITE,
                          help="append the 30 easier calibration questions")
     choices.add_argument("--holdout", dest="suite", action="store_const", const=HOLDOUT_SUITE,

@@ -28,6 +28,8 @@ The [interaction study](interaction/README.md) restores both leading gates toget
 
 The [matched-control replication](replication/README.md) compares the same two gates with three other pairs on 120 fresh questions. The [transfer study](transfer/README.md) reuses those questions across two model sizes and two conversion recipes.
 
+The [calibrated challenge](difficulty/README.md) selects difficulty on separate examples, tests the larger model on 120 fresh problems and maps all 28 feed-forward gates in the mixed conversion.
+
 I kept one matrix at FP16 in each of two additional conversions. Weightscan checked both controls against the full Q4_0 copy. In each pair, 290 tensors matched byte for byte, the reported metadata matched and only the named matrix changed storage.
 
 | Matrix retained at FP16 | Why it was selected | Answers changed from Q4_0 | Recovered correct answers |

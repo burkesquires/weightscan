@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 from weightscan.arithmetic import (CONTROL_SUITE, HOLDOUT_SUITE, INTERACTION_SUITE,
                                    REPLICATION_SUITE, SUITES, expression, template)
 from weightscan.formats import unique_object
+from weightscan.difficulty import CALIBRATION_SUITE, CHALLENGE_SUITE
 
 
 def load_report(path):
@@ -26,7 +27,8 @@ def _groups(suite):
         groups.setdefault(op, set()).add(key)
         if suite == CONTROL_SUITE:
             groups.setdefault("easy" if key.startswith("easy-") else "original", set()).add(key)
-        elif suite in (HOLDOUT_SUITE, INTERACTION_SUITE, REPLICATION_SUITE) and op == "add":
+        elif (suite in (CALIBRATION_SUITE, CHALLENGE_SUITE)
+              or (suite in (HOLDOUT_SUITE, INTERACTION_SUITE, REPLICATION_SUITE) and op == "add")):
             prefix, category, _ = key.split("-")
             groups.setdefault(f"{prefix}_{category}", set()).add(key)
     return groups

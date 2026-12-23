@@ -2,18 +2,20 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   wheel-tests:
-    runs-on: ubuntu-latest
+    # Ubuntu 26.04 no longer offers the Python 3.9 build.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         python: ['3.9', '3.10', '3.11', '3.12', '3.13']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install --upgrade pip build
@@ -21,9 +23,10 @@ jobs:
       - run: python -m pip install dist/*.whl
       - name: Verify research evidence in the source checkout
         run: |
-          python -m unittest tests.test_pilot_evidence tests.test_transfer -v
+          python -m unittest tests.test_pilot_evidence tests.test_transfer tests.test_difficulty -v
           python tools/check_sensitivity_pilot.py --replication docs/pilot/replication
           python tools/analyze_transfer.py --check
+          python tools/analyze_difficulty.py --check
       - name: Test installed wheel outside source checkout
         run: |
           cp -R tests "$RUNNER_TEMP/tests"
@@ -32,7 +35,53 @@ jobs:
           weightscan --version
           weightscan scan missing.safetensors --json > missing.json && exit 1 || test "$?" -eq 2
           python -c 'import json; r=json.load(open("missing.json")); assert len(r)==1 and r[0]["analysis_status"]=="failed" and r[0]["errors"]'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: distributions-${{ matrix.python }}
           path: dist/*
+
+  guide:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build the lesson from verified study records
+        run: |
+          python -m pip install .
+          python tools/build_guide.py
+      - name: Check the interactive guide and render the PDF
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+          if command -v google-chrome > /dev/null; then
+            export CHROME_PATH="$(command -v google-chrome)"
+          else
+            npx playwright install --only-shell chromium
+          fi
+          node tools/render_guide.cjs
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: build/guide
+
+  deploy:
+    needs: [wheel-tests, guide]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -11,7 +11,7 @@ import time
 from record_llama_math import digest, run_model
 from replicate_gates import STARTS, SOURCE
 from sweep_llama_math import convert
-from weightscan.arithmetic import REPLICATION_SUITE, read_run
+from weightscan.arithmetic import CHALLENGE_SUITE, REPLICATION_SUITE, read_run
 from weightscan.formats import parse_gguf
 
 
@@ -24,12 +24,15 @@ def write_record(path, record):
     return path
 
 
-def run_study(source, folder, quantizer, server, recipe, source_record=None):
+def run_study(source, folder, quantizer, server, recipe, source_record=None, *,
+              suite=REPLICATION_SUITE, all_gates=False):
     started = time.monotonic()
     source_sha = digest(source)
     size = next((k for k, v in SOURCES.items() if v == source_sha), None)
     if not size:
         raise ValueError("Expected a pinned Qwen2.5-Instruct FP16 source")
+    if suite == CHALLENGE_SUITE and size != "1.5B":
+        raise ValueError("The challenge study requires the 1.5B checkpoint")
     folder.mkdir(mode=0o700)
     records = folder / "records"
     records.mkdir()
@@ -38,7 +41,7 @@ def run_study(source, folder, quantizer, server, recipe, source_record=None):
         print(f"{time.monotonic() - started:.1f}s  {size}  {recipe}  {message}", flush=True)
 
     def record(path, label):
-        run = run_model(path, server, suite=REPLICATION_SUITE)
+        run = run_model(path, server, suite=suite)
         result = write_record(records / f"{label}.json", run)
         announce(label)
         return result
@@ -67,7 +70,7 @@ def run_study(source, folder, quantizer, server, recipe, source_record=None):
         if source_record:
             run, _ = read_run(source_record)
             baseline, _ = read_run(baseline_run)
-            if (run["model_sha256"] != source_sha or run.get("suite") != REPLICATION_SUITE
+            if (run["model_sha256"] != source_sha or run.get("suite") != suite
                     or run["protocol"] != baseline["protocol"]):
                 raise ValueError("Reused FP16 record differs in source, suite or protocol")
             original = write_record(records / "source.json", run)
@@ -77,6 +80,21 @@ def run_study(source, folder, quantizer, server, recipe, source_record=None):
         repeat = record(base, "baseline-repeat")
         if baseline_run.read_bytes() != repeat.read_bytes():
             raise ValueError("Unstable baseline")
+
+        def verify(label, singles, pair=None):
+            command = [sys.executable, "-B", "-m", "weightscan", "map-sensitivity", source, base,
+                       "--source-run", original, "--baseline-run", baseline_run, "--repeat-run", repeat]
+            for model, run in singles:
+                command.extend(["--variant", model, run])
+            if pair:
+                joint, joint_run, joint_repeat = pair
+                command.extend(["--pair", joint, joint_run, "--pair-repeat-run", joint_repeat])
+            result = subprocess.run([*command, "--json"], stdout=subprocess.PIPE,
+                                    check=True, cwd=Path(__file__).resolve().parent.parent)
+            with (folder / f"{label}-report.json").open("xb") as out:
+                out.write(result.stdout)
+            announce(f"Verified {label}")
+
         for start in STARTS:
             label = f"pair-{start}-{start+11}"
             names = [f"blk.{i}.ffn_gate.weight" for i in (start, start+11)]
@@ -88,14 +106,16 @@ def run_study(source, folder, quantizer, server, recipe, source_record=None):
                 joint = build(Path(trial), label, *names)
                 joint_run = record(joint, label)
                 joint_repeat = record(joint, label + "-repeat")
-                command = [sys.executable, "-B", "-m", "weightscan", "map-sensitivity", source, base,
-                           "--source-run", original, "--baseline-run", baseline_run, "--repeat-run", repeat]
-                for model, run in singles:
-                    command.extend(["--variant", model, run])
-                command.extend(["--pair", joint, joint_run, "--pair-repeat-run", joint_repeat, "--json"])
-                with (folder / f"{label}-report.json").open("x") as out:
-                    subprocess.run(command, stdout=out, check=True, cwd=Path(__file__).resolve().parent.parent)
-                announce(f"Verified {label}")
+                verify(label, singles, (joint, joint_run, joint_repeat))
+        if all_gates:
+            # Keep only one additional checkpoint on disk at a time.
+            for block in range(meta["blocks"]):
+                name = f"blk.{block}.ffn_gate.weight"
+                if name in targets:
+                    continue
+                with tempfile.TemporaryDirectory(dir=tmp) as trial:
+                    path = build(Path(trial), name, name)
+                    verify(f"gate-{block}", [(path, record(path, name))])
 
 
 if __name__ == "__main__":
@@ -104,8 +124,11 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="new directory for reports and records")
     parser.add_argument("--recipe", choices=("Q4_0", "Q4_K_M"), required=True)
     parser.add_argument("--source-record", type=Path, help="reuse this model's matching FP16 run")
+    parser.add_argument("--challenge", action="store_true", help="use the calibrated 1.5B challenge suite")
+    parser.add_argument("--all-gates", action="store_true", help="also map every remaining individual gate")
     parser.add_argument("--quantizer", type=Path, required=True)
     parser.add_argument("--server", type=Path, required=True)
     args = parser.parse_args()
     run_study(args.source.resolve(), args.output.resolve(), args.quantizer.resolve(),
-              args.server.resolve(), args.recipe, args.source_record)
+              args.server.resolve(), args.recipe, args.source_record,
+              suite=CHALLENGE_SUITE if args.challenge else REPLICATION_SUITE, all_gates=args.all_gates)

@@ -1,0 +1,942 @@
+{
+  "suite": "arithmetic-challenge-120-v1",
+  "resamples": 20000,
+  "seed": 202611,
+  "calibration": {
+    "scores": {
+      "pure": {
+        "a5": 7,
+        "a6": 8,
+        "a7": 4,
+        "a8": 7,
+        "a10": 2,
+        "m21": 12,
+        "m31": 12,
+        "m41": 9,
+        "m22": 7,
+        "m32": 1
+      },
+      "mixed": {
+        "a5": 9,
+        "a6": 8,
+        "a7": 8,
+        "a8": 10,
+        "a10": 3,
+        "m21": 12,
+        "m31": 12,
+        "m41": 11,
+        "m22": 6,
+        "m32": 1
+      }
+    },
+    "selected": [
+      "a6",
+      "a5",
+      "m22",
+      "m41"
+    ],
+    "record_sha256": {
+      "pure": "e1f9a635359f8832bb8ecfbeb1f86150958baa25fcd715a79205f58a270387b4",
+      "mixed": "723e536d3e04bdd5b862c42993f1f83d2988935b04d698a6b14f94821df2a0ee"
+    }
+  },
+  "pure": {
+    "fp16": 89,
+    "baseline": 71,
+    "source_losses": 22,
+    "fp16_by_band": {
+      "a6": 26,
+      "a5": 21,
+      "m22": 17,
+      "m41": 25
+    },
+    "baseline_by_band": {
+      "a6": 17,
+      "a5": 19,
+      "m22": 12,
+      "m41": 23
+    },
+    "bytes_per_gate": 19783680,
+    "pairs": {
+      "0+11": {
+        "correct": 72,
+        "gain": 1,
+        "fixed": 1,
+        "lost": 0,
+        "recovered": 1,
+        "by_band": {
+          "a6": 18,
+          "a5": 19,
+          "m22": 12,
+          "m41": 23
+        },
+        "interaction": -5
+      },
+      "2+13": {
+        "correct": 75,
+        "gain": 4,
+        "fixed": 4,
+        "lost": 0,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 19,
+          "m22": 13,
+          "m41": 23
+        },
+        "interaction": -1
+      },
+      "7+18": {
+        "correct": 74,
+        "gain": 3,
+        "fixed": 4,
+        "lost": 1,
+        "recovered": 2,
+        "by_band": {
+          "a6": 19,
+          "a5": 19,
+          "m22": 13,
+          "m41": 23
+        },
+        "interaction": -2
+      },
+      "12+23": {
+        "correct": 72,
+        "gain": 1,
+        "fixed": 1,
+        "lost": 0,
+        "recovered": 0,
+        "by_band": {
+          "a6": 17,
+          "a5": 19,
+          "m22": 13,
+          "m41": 23
+        },
+        "interaction": -1
+      }
+    },
+    "gates": {
+      "0": {
+        "correct": 74,
+        "gain": 3,
+        "fixed": 3,
+        "lost": 0,
+        "recovered": 2,
+        "by_band": {
+          "a6": 19,
+          "a5": 19,
+          "m22": 13,
+          "m41": 23
+        }
+      },
+      "2": {
+        "correct": 73,
+        "gain": 2,
+        "fixed": 2,
+        "lost": 0,
+        "recovered": 2,
+        "by_band": {
+          "a6": 19,
+          "a5": 19,
+          "m22": 12,
+          "m41": 23
+        }
+      },
+      "7": {
+        "correct": 74,
+        "gain": 3,
+        "fixed": 4,
+        "lost": 1,
+        "recovered": 3,
+        "by_band": {
+          "a6": 19,
+          "a5": 19,
+          "m22": 12,
+          "m41": 24
+        }
+      },
+      "11": {
+        "correct": 74,
+        "gain": 3,
+        "fixed": 3,
+        "lost": 0,
+        "recovered": 2,
+        "by_band": {
+          "a6": 18,
+          "a5": 21,
+          "m22": 12,
+          "m41": 23
+        }
+      },
+      "12": {
+        "correct": 72,
+        "gain": 1,
+        "fixed": 1,
+        "lost": 0,
+        "recovered": 0,
+        "by_band": {
+          "a6": 17,
+          "a5": 19,
+          "m22": 13,
+          "m41": 23
+        }
+      },
+      "13": {
+        "correct": 74,
+        "gain": 3,
+        "fixed": 3,
+        "lost": 0,
+        "recovered": 3,
+        "by_band": {
+          "a6": 19,
+          "a5": 20,
+          "m22": 12,
+          "m41": 23
+        }
+      },
+      "18": {
+        "correct": 73,
+        "gain": 2,
+        "fixed": 2,
+        "lost": 0,
+        "recovered": 1,
+        "by_band": {
+          "a6": 17,
+          "a5": 19,
+          "m22": 13,
+          "m41": 24
+        }
+      },
+      "23": {
+        "correct": 72,
+        "gain": 1,
+        "fixed": 1,
+        "lost": 0,
+        "recovered": 0,
+        "by_band": {
+          "a6": 17,
+          "a5": 19,
+          "m22": 13,
+          "m41": 23
+        }
+      }
+    },
+    "effects": {
+      "gain": {
+        "answers": 1.0,
+        "range_95": [
+          0.0,
+          3.0
+        ]
+      },
+      "vs_mean_control": {
+        "answers": -1.67,
+        "range_95": [
+          -4.0,
+          0.33
+        ]
+      },
+      "interaction": {
+        "answers": -5.0,
+        "range_95": [
+          -10.0,
+          -1.0
+        ]
+      },
+      "vs_gate_0": {
+        "answers": -2.0,
+        "range_95": [
+          -5.0,
+          0.0
+        ]
+      },
+      "gate_0_gain": {
+        "answers": 3.0,
+        "range_95": [
+          0.0,
+          7.0
+        ]
+      }
+    },
+    "target_changes": [
+      {
+        "id": "challenge-a6-1",
+        "question": "292063 + 404372",
+        "expected": 696435,
+        "source": 696435,
+        "baseline": 696495,
+        "gate_0": 696435,
+        "gate_11": 696435,
+        "pair": 696435
+      },
+      {
+        "id": "challenge-a6-13",
+        "question": "677188 + 874593",
+        "expected": 1551781,
+        "source": 1551781,
+        "baseline": 1551881,
+        "gate_0": 1551781,
+        "gate_11": 1551881,
+        "pair": 1551881
+      },
+      {
+        "id": "challenge-a5-2",
+        "question": "42815 + 69950",
+        "expected": 112765,
+        "source": 112765,
+        "baseline": 112761,
+        "gate_0": 112761,
+        "gate_11": 112765,
+        "pair": 112761
+      },
+      {
+        "id": "challenge-a5-6",
+        "question": "92081 + 65734",
+        "expected": 157815,
+        "source": 97654,
+        "baseline": 97615,
+        "gate_0": 97654,
+        "gate_11": 157815,
+        "pair": 97654
+      },
+      {
+        "id": "challenge-m22-24",
+        "question": "67 * 75",
+        "expected": 5025,
+        "source": 4925,
+        "baseline": 4925,
+        "gate_0": 5025,
+        "gate_11": 4925,
+        "pair": 4925
+      }
+    ]
+  },
+  "mixed": {
+    "fp16": 89,
+    "baseline": 78,
+    "source_losses": 15,
+    "fp16_by_band": {
+      "a6": 26,
+      "a5": 21,
+      "m22": 17,
+      "m41": 25
+    },
+    "baseline_by_band": {
+      "a6": 20,
+      "a5": 20,
+      "m22": 15,
+      "m41": 23
+    },
+    "bytes_per_gate": 19783680,
+    "pairs": {
+      "0+11": {
+        "correct": 88,
+        "gain": 10,
+        "fixed": 10,
+        "lost": 0,
+        "recovered": 7,
+        "by_band": {
+          "a6": 23,
+          "a5": 22,
+          "m22": 19,
+          "m41": 24
+        },
+        "interaction": -1
+      },
+      "2+13": {
+        "correct": 83,
+        "gain": 5,
+        "fixed": 7,
+        "lost": 2,
+        "recovered": 5,
+        "by_band": {
+          "a6": 20,
+          "a5": 21,
+          "m22": 18,
+          "m41": 24
+        },
+        "interaction": -4
+      },
+      "7+18": {
+        "correct": 82,
+        "gain": 4,
+        "fixed": 5,
+        "lost": 1,
+        "recovered": 5,
+        "by_band": {
+          "a6": 21,
+          "a5": 21,
+          "m22": 16,
+          "m41": 24
+        },
+        "interaction": -5
+      },
+      "12+23": {
+        "correct": 80,
+        "gain": 2,
+        "fixed": 3,
+        "lost": 1,
+        "recovered": 1,
+        "by_band": {
+          "a6": 20,
+          "a5": 19,
+          "m22": 16,
+          "m41": 25
+        },
+        "interaction": 0
+      }
+    },
+    "gates": {
+      "0": {
+        "correct": 84,
+        "gain": 6,
+        "fixed": 6,
+        "lost": 0,
+        "recovered": 4,
+        "by_band": {
+          "a6": 20,
+          "a5": 21,
+          "m22": 19,
+          "m41": 24
+        }
+      },
+      "1": {
+        "correct": 83,
+        "gain": 5,
+        "fixed": 5,
+        "lost": 0,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 18,
+          "m41": 25
+        }
+      },
+      "2": {
+        "correct": 84,
+        "gain": 6,
+        "fixed": 7,
+        "lost": 1,
+        "recovered": 5,
+        "by_band": {
+          "a6": 21,
+          "a5": 22,
+          "m22": 17,
+          "m41": 24
+        }
+      },
+      "3": {
+        "correct": 82,
+        "gain": 4,
+        "fixed": 4,
+        "lost": 0,
+        "recovered": 4,
+        "by_band": {
+          "a6": 20,
+          "a5": 21,
+          "m22": 17,
+          "m41": 24
+        }
+      },
+      "4": {
+        "correct": 82,
+        "gain": 4,
+        "fixed": 5,
+        "lost": 1,
+        "recovered": 4,
+        "by_band": {
+          "a6": 21,
+          "a5": 21,
+          "m22": 16,
+          "m41": 24
+        }
+      },
+      "5": {
+        "correct": 81,
+        "gain": 3,
+        "fixed": 4,
+        "lost": 1,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 22,
+          "m22": 16,
+          "m41": 23
+        }
+      },
+      "6": {
+        "correct": 81,
+        "gain": 3,
+        "fixed": 4,
+        "lost": 1,
+        "recovered": 2,
+        "by_band": {
+          "a6": 20,
+          "a5": 22,
+          "m22": 16,
+          "m41": 23
+        }
+      },
+      "7": {
+        "correct": 83,
+        "gain": 5,
+        "fixed": 6,
+        "lost": 1,
+        "recovered": 5,
+        "by_band": {
+          "a6": 21,
+          "a5": 20,
+          "m22": 18,
+          "m41": 24
+        }
+      },
+      "8": {
+        "correct": 79,
+        "gain": 1,
+        "fixed": 2,
+        "lost": 1,
+        "recovered": 1,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 15,
+          "m41": 24
+        }
+      },
+      "9": {
+        "correct": 81,
+        "gain": 3,
+        "fixed": 5,
+        "lost": 2,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 17,
+          "m41": 24
+        }
+      },
+      "10": {
+        "correct": 82,
+        "gain": 4,
+        "fixed": 5,
+        "lost": 1,
+        "recovered": 4,
+        "by_band": {
+          "a6": 21,
+          "a5": 22,
+          "m22": 15,
+          "m41": 24
+        }
+      },
+      "11": {
+        "correct": 83,
+        "gain": 5,
+        "fixed": 6,
+        "lost": 1,
+        "recovered": 4,
+        "by_band": {
+          "a6": 21,
+          "a5": 21,
+          "m22": 17,
+          "m41": 24
+        }
+      },
+      "12": {
+        "correct": 81,
+        "gain": 3,
+        "fixed": 3,
+        "lost": 0,
+        "recovered": 2,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 16,
+          "m41": 25
+        }
+      },
+      "13": {
+        "correct": 81,
+        "gain": 3,
+        "fixed": 4,
+        "lost": 1,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 21,
+          "m22": 16,
+          "m41": 24
+        }
+      },
+      "14": {
+        "correct": 84,
+        "gain": 6,
+        "fixed": 6,
+        "lost": 0,
+        "recovered": 4,
+        "by_band": {
+          "a6": 20,
+          "a5": 22,
+          "m22": 18,
+          "m41": 24
+        }
+      },
+      "15": {
+        "correct": 82,
+        "gain": 4,
+        "fixed": 5,
+        "lost": 1,
+        "recovered": 4,
+        "by_band": {
+          "a6": 20,
+          "a5": 21,
+          "m22": 17,
+          "m41": 24
+        }
+      },
+      "16": {
+        "correct": 83,
+        "gain": 5,
+        "fixed": 5,
+        "lost": 0,
+        "recovered": 5,
+        "by_band": {
+          "a6": 20,
+          "a5": 21,
+          "m22": 18,
+          "m41": 24
+        }
+      },
+      "17": {
+        "correct": 83,
+        "gain": 5,
+        "fixed": 5,
+        "lost": 0,
+        "recovered": 5,
+        "by_band": {
+          "a6": 21,
+          "a5": 21,
+          "m22": 17,
+          "m41": 24
+        }
+      },
+      "18": {
+        "correct": 82,
+        "gain": 4,
+        "fixed": 5,
+        "lost": 1,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 22,
+          "m22": 16,
+          "m41": 24
+        }
+      },
+      "19": {
+        "correct": 81,
+        "gain": 3,
+        "fixed": 4,
+        "lost": 1,
+        "recovered": 4,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 17,
+          "m41": 24
+        }
+      },
+      "20": {
+        "correct": 78,
+        "gain": 0,
+        "fixed": 3,
+        "lost": 3,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 14,
+          "m41": 24
+        }
+      },
+      "21": {
+        "correct": 82,
+        "gain": 4,
+        "fixed": 4,
+        "lost": 0,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 21,
+          "m22": 18,
+          "m41": 23
+        }
+      },
+      "22": {
+        "correct": 80,
+        "gain": 2,
+        "fixed": 3,
+        "lost": 1,
+        "recovered": 3,
+        "by_band": {
+          "a6": 20,
+          "a5": 21,
+          "m22": 16,
+          "m41": 23
+        }
+      },
+      "23": {
+        "correct": 77,
+        "gain": -1,
+        "fixed": 1,
+        "lost": 2,
+        "recovered": 0,
+        "by_band": {
+          "a6": 20,
+          "a5": 19,
+          "m22": 15,
+          "m41": 23
+        }
+      },
+      "24": {
+        "correct": 79,
+        "gain": 1,
+        "fixed": 3,
+        "lost": 2,
+        "recovered": 2,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 16,
+          "m41": 23
+        }
+      },
+      "25": {
+        "correct": 80,
+        "gain": 2,
+        "fixed": 2,
+        "lost": 0,
+        "recovered": 2,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 17,
+          "m41": 23
+        }
+      },
+      "26": {
+        "correct": 78,
+        "gain": 0,
+        "fixed": 1,
+        "lost": 1,
+        "recovered": 0,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 15,
+          "m41": 23
+        }
+      },
+      "27": {
+        "correct": 79,
+        "gain": 1,
+        "fixed": 2,
+        "lost": 1,
+        "recovered": 1,
+        "by_band": {
+          "a6": 20,
+          "a5": 20,
+          "m22": 16,
+          "m41": 23
+        }
+      }
+    },
+    "effects": {
+      "gain": {
+        "answers": 10.0,
+        "range_95": [
+          5.0,
+          16.0
+        ]
+      },
+      "vs_mean_control": {
+        "answers": 6.33,
+        "range_95": [
+          2.33,
+          11.0
+        ]
+      },
+      "interaction": {
+        "answers": -1.0,
+        "range_95": [
+          -6.0,
+          4.0
+        ]
+      },
+      "vs_gate_0": {
+        "answers": 4.0,
+        "range_95": [
+          1.0,
+          8.0
+        ]
+      },
+      "gate_0_gain": {
+        "answers": 6.0,
+        "range_95": [
+          2.0,
+          11.0
+        ]
+      }
+    },
+    "target_changes": [
+      {
+        "id": "challenge-a6-4",
+        "question": "970453 + 140537",
+        "expected": 1110990,
+        "source": 1110990,
+        "baseline": 984480,
+        "gate_0": 984480,
+        "gate_11": 984480,
+        "pair": 1110990
+      },
+      {
+        "id": "challenge-a6-5",
+        "question": "681565 + 115727",
+        "expected": 797292,
+        "source": 797292,
+        "baseline": 692732,
+        "gate_0": 692732,
+        "gate_11": 692732,
+        "pair": 797292
+      },
+      {
+        "id": "challenge-a6-9",
+        "question": "842901 + 416758",
+        "expected": 1259659,
+        "source": 1259659,
+        "baseline": 884579,
+        "gate_0": 842901,
+        "gate_11": 1259659,
+        "pair": 1259659
+      },
+      {
+        "id": "challenge-a5-2",
+        "question": "42815 + 69950",
+        "expected": 112765,
+        "source": 112765,
+        "baseline": 112165,
+        "gate_0": 112765,
+        "gate_11": 112165,
+        "pair": 112765
+      },
+      {
+        "id": "challenge-a5-20",
+        "question": "55294 + 54373",
+        "expected": 109667,
+        "source": 110667,
+        "baseline": 110667,
+        "gate_0": 110667,
+        "gate_11": 109667,
+        "pair": 109667
+      },
+      {
+        "id": "challenge-m22-2",
+        "question": "47 * 31",
+        "expected": 1457,
+        "source": 1467,
+        "baseline": 1517,
+        "gate_0": 1457,
+        "gate_11": 1457,
+        "pair": 1457
+      },
+      {
+        "id": "challenge-m22-4",
+        "question": "98 * 55",
+        "expected": 5390,
+        "source": 5390,
+        "baseline": 5290,
+        "gate_0": 5390,
+        "gate_11": 5390,
+        "pair": 5390
+      },
+      {
+        "id": "challenge-m22-13",
+        "question": "31 * 85",
+        "expected": 2635,
+        "source": 2635,
+        "baseline": 2545,
+        "gate_0": 2635,
+        "gate_11": 2635,
+        "pair": 2635
+      },
+      {
+        "id": "challenge-m22-14",
+        "question": "26 * 98",
+        "expected": 2548,
+        "source": 2558,
+        "baseline": 2548,
+        "gate_0": 2548,
+        "gate_11": 2558,
+        "pair": 2548
+      },
+      {
+        "id": "challenge-m22-25",
+        "question": "76 * 82",
+        "expected": 6232,
+        "source": 6272,
+        "baseline": 6272,
+        "gate_0": 6232,
+        "gate_11": 6272,
+        "pair": 6232
+      },
+      {
+        "id": "challenge-m41-29",
+        "question": "5650 * 7",
+        "expected": 39550,
+        "source": 39550,
+        "baseline": 40050,
+        "gate_0": 39550,
+        "gate_11": 39550,
+        "pair": 39550
+      }
+    ]
+  },
+  "mixed_minus_pure": {
+    "gain": {
+      "answers": 9.0,
+      "range_95": [
+        3.0,
+        15.0
+      ]
+    },
+    "vs_mean_control": {
+      "answers": 8.0,
+      "range_95": [
+        3.33,
+        13.0
+      ]
+    },
+    "interaction": {
+      "answers": 4.0,
+      "range_95": [
+        -3.0,
+        11.0
+      ]
+    },
+    "vs_gate_0": {
+      "answers": 6.0,
+      "range_95": [
+        2.0,
+        11.0
+      ]
+    },
+    "gate_0_gain": {
+      "answers": 3.0,
+      "range_95": [
+        -3.0,
+        9.0
+      ]
+    }
+  }
+}
